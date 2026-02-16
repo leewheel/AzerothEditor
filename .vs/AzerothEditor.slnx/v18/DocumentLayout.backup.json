@@ -1,0 +1,196 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\SAIEditer\\AzerothEditor\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\views\\gametelecontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\views\\gametelecontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\views\\gameobjectcontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\views\\gameobjectcontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\views\\flagsselectorwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\views\\flagsselectorwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\views\\creaturecontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\views\\creaturecontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\views\\connectionwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\views\\connectionwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\views\\connectioncontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\views\\connectioncontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\views\\welcomecontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\views\\welcomecontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\views\\questpreviewwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\views\\questpreviewwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\views\\questcontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\views\\questcontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GameTeleControl.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\GameTeleControl.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\Views\\GameTeleControl.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\GameTeleControl.xaml",
+              "RelativeToolTip": "AzerothEditor\\Views\\GameTeleControl.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-15T14:59:05.168Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GameObjectControl.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\GameObjectControl.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\Views\\GameObjectControl.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\GameObjectControl.xaml",
+              "RelativeToolTip": "AzerothEditor\\Views\\GameObjectControl.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-15T14:58:54.487Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FlagsSelectorWindow.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\FlagsSelectorWindow.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\Views\\FlagsSelectorWindow.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\FlagsSelectorWindow.xaml",
+              "RelativeToolTip": "AzerothEditor\\Views\\FlagsSelectorWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-15T14:58:49.65Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CreatureControl.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\CreatureControl.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\Views\\CreatureControl.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\CreatureControl.xaml",
+              "RelativeToolTip": "AzerothEditor\\Views\\CreatureControl.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-15T14:58:44.961Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ConnectionWindow.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\ConnectionWindow.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\Views\\ConnectionWindow.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\ConnectionWindow.xaml",
+              "RelativeToolTip": "AzerothEditor\\Views\\ConnectionWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-15T14:58:42.608Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "WelcomeControl.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\WelcomeControl.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\Views\\WelcomeControl.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\WelcomeControl.xaml",
+              "RelativeToolTip": "AzerothEditor\\Views\\WelcomeControl.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-15T14:58:36.993Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "QuestPreviewWindow.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\QuestPreviewWindow.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\Views\\QuestPreviewWindow.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\QuestPreviewWindow.xaml",
+              "RelativeToolTip": "AzerothEditor\\Views\\QuestPreviewWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-15T14:58:31.416Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "QuestControl.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\QuestControl.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\Views\\QuestControl.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\QuestControl.xaml",
+              "RelativeToolTip": "AzerothEditor\\Views\\QuestControl.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-15T14:58:27.87Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ConnectionControl.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\ConnectionControl.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\Views\\ConnectionControl.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\ConnectionControl.xaml",
+              "RelativeToolTip": "AzerothEditor\\Views\\ConnectionControl.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-15T14:58:21.587Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\MainWindow.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\MainWindow.xaml",
+              "RelativeToolTip": "AzerothEditor\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-15T00:48:46.916Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "App.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\App.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\App.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\App.xaml",
+              "RelativeToolTip": "AzerothEditor\\App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-15T00:48:44.086Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

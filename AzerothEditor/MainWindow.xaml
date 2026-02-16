@@ -1,0 +1,177 @@
+﻿<Window x:Class="AzerothEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="艾泽拉斯编辑器" Height="900" Width="1400"
+        Background="Transparent"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        ToolTipService.InitialShowDelay="500"
+        ToolTipService.ShowDuration="3000"
+        ToolTipService.BetweenShowDelay="10">
+
+    <Border x:Name="WindowBorder" 
+            BorderBrush="#9D4EDD" 
+            BorderThickness="4" 
+            CornerRadius="15"
+            Background="#0A0F23">
+        <Border.Effect>
+            <DropShadowEffect x:Name="WindowGlow" 
+                            Color="#9D4EDD" 
+                            BlurRadius="30" 
+                            ShadowDepth="0" 
+                            Opacity="0.8"/>
+        </Border.Effect>
+        <Border.Triggers>
+            <EventTrigger RoutedEvent="Loaded">
+                <BeginStoryboard>
+                    <Storyboard RepeatBehavior="Forever">
+                        <ColorAnimation Storyboard.TargetName="WindowBorder"
+                                      Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                      From="#9D4EDD" To="#C77DFF" Duration="0:0:2" AutoReverse="True"/>
+                        <DoubleAnimation Storyboard.TargetName="WindowGlow"
+                                       Storyboard.TargetProperty="BlurRadius"
+                                       From="20" To="40" Duration="0:0:2" AutoReverse="True"/>
+                        <DoubleAnimation Storyboard.TargetName="WindowGlow"
+                                       Storyboard.TargetProperty="Opacity"
+                                       From="0.6" To="1.0" Duration="0:0:2" AutoReverse="True"/>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Border.Triggers>
+
+        <Grid Margin="20,20,20,6">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <Grid x:Name="TitleBar" Grid.Row="0" Background="#0F1428" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="15,0,0,0">
+                    <TextBlock Text="艾泽拉斯编辑器" 
+                               Foreground="#00FFFF" 
+                               FontSize="18" 
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="—" Width="40" Height="40" 
+                        Background="Transparent" Foreground="#00FFFF" 
+                        BorderThickness="0" FontSize="16"
+                        Click="MinimizeButton_Click"
+                        Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                        Margin="5,0"/>
+                    <Button x:Name="btnMaximize" Content="□" Width="40" Height="40" 
+                        Background="Transparent" Foreground="#00FFFF" 
+                        BorderThickness="0" FontSize="16"
+                        Click="MaximizeButton_Click"
+                        Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                        Margin="5,0"/>
+                    <Button Content="✕" Width="40" Height="40" 
+                        Background="Transparent" Foreground="#FF5050" 
+                        BorderThickness="0" FontSize="16"
+                        Click="CloseButton_Click"
+                        Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                        Margin="5,0"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="280"/>
+                    <ColumnDefinition Width="3"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource GlowBorder}" Padding="15">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="导航菜单" Style="{StaticResource GroupTitle}"/>
+                            
+                            <Button x:Name="btnConnection" Content="数据库连接" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" Click="BtnConnection_Click" Tag="Connection"/>
+                            
+                            <TextBlock Text="基础编辑器" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                            
+                            <Button x:Name="btnCreature" Content="生物编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="Creature"/>
+                            
+                            <Button x:Name="btnGameObject" Content="游戏对象编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="GameObject"/>
+                            
+                            <Button x:Name="btnItem" Content="物品编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="Item"/>
+                            
+                            <Button x:Name="btnQuest" Content="任务编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="Quest"/>
+                            
+                            <Button x:Name="btnSmartAI" Content="SmartAI 编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="SmartAI"/>
+                            
+                            <TextBlock Text="高级编辑器" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                            
+                            <Button x:Name="btnConditions" Content="条件编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="Conditions"/>
+                            
+                            <Button x:Name="btnReferenceLoot" Content="参考掉落编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="ReferenceLoot"/>
+                            
+                            <Button x:Name="btnSpellLoot" Content="法术掉落编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="SpellLoot"/>
+                            
+                            <Button x:Name="btnFishingLoot" Content="钓鱼掉落编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="FishingLoot"/>
+                            
+                            <Button x:Name="btnMailLoot" Content="邮件掉落编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="MailLoot"/>
+                            
+                            <Button x:Name="btnBroadcastText" Content="广播文本编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="BroadcastText"/>
+                            
+                            <Button x:Name="btnNpcText" Content="NPC文本编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="NpcText"/>
+                            
+                            <Button x:Name="btnPageText" Content="页面文本编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="PageText"/>
+                            
+                            <Button x:Name="btnGossipMenu" Content="对话菜单编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="GossipMenu"/>
+                            
+                            <Button x:Name="btnSpell" Content="法术编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="Spell"/>
+                            
+                            <Button x:Name="btnGameTele" Content="传送点编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="GameTele"/>
+                            
+                            <Button x:Name="btnTrainer" Content="训练师编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="Trainer"/>
+                            
+                            <Button x:Name="btnSql" Content="SQL 编辑器" Style="{StaticResource SciFiButton}" 
+                                Height="40" Margin="0,0,0,10" IsEnabled="False" Click="BtnEditor_Click" Tag="Sql"/>
+                            
+                            <Border Margin="0,20,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="连接状态：" Style="{StaticResource SciFiLabel}"/>
+                                    <TextBlock x:Name="txtStatus" Text="未连接" Style="{StaticResource StatusLabel}"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <GridSplitter Grid.Column="1" Width="3" Background="#00FFFF" HorizontalAlignment="Stretch"/>
+
+                <Border Grid.Column="2" Style="{StaticResource GlowBorder}" Padding="15">
+                    <ContentControl x:Name="MainContent" />
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

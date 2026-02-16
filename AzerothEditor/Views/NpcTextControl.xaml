@@ -1,0 +1,131 @@
+<UserControl x:Class="AzerothEditor.Views.NpcTextControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#050A14">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button x:Name="btnNew" Content="新建 / New" Style="{StaticResource SciFiButton}" Height="35" Width="120" Margin="0,0,10,0" Click="BtnNew_Click"/>
+            <Button x:Name="btnSearch" Content="搜索 / Search" Style="{StaticResource SciFiButton}" Height="35" Width="120" Margin="0,0,10,0" Click="BtnSearch_Click"/>
+            <Button x:Name="btnSave" Content="保存 / Save" Style="{StaticResource SciFiButton}" Height="35" Width="120" Margin="0,0,10,0" Click="BtnSave_Click"/>
+            <Button x:Name="btnGenerateSql" Content="生成SQL" Style="{StaticResource SciFiButton}" Height="35" Width="120" Click="BtnGenerateSql_Click"/>
+        </StackPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="280"/><ColumnDefinition Width="5"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#00FFFF" ShowsPreview="True"/>
+            <Border Grid.Column="0" Style="{StaticResource GlowBorder}" Padding="10">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <TextBox x:Name="txtSearch" Grid.Row="0" Style="{StaticResource SciFiTextBox}" Height="28" Margin="0,0,0,8"/>
+                    <ListBox x:Name="lstItems" Grid.Row="1" Background="#050A14" Foreground="#DCF0FF" BorderBrush="#00FFFF" BorderThickness="1" SelectionChanged="lstItems_SelectionChanged" VirtualizingStackPanel.IsVirtualizing="True">
+                        <ListBox.ItemTemplate><DataTemplate><StackPanel Margin="0,1">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="[" Foreground="#888" FontSize="10"/><TextBlock Text="{Binding Id}" Foreground="#0FF" FontSize="10"/><TextBlock Text="]" Foreground="#888" FontSize="10"/></StackPanel>
+                            <TextBlock Text="{Binding TextPreview}" Foreground="#DCF" FontSize="11" Margin="3,0,0,0" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel></DataTemplate></ListBox.ItemTemplate>
+                    </ListBox>
+                    <Button x:Name="btnLoadMore" Grid.Row="2" Content="加载更多 / Load More" Style="{StaticResource SciFiButton}" Height="28" Margin="0,8,0,0" Click="BtnLoadMore_Click" Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource GlowBorder}" Padding="10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="NPC文本信息 / NPC Text Info" Style="{StaticResource GroupTitle}"/>
+                        <StackPanel Margin="0,5,0,10"><TextBlock Text="ID" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtId" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                        <TabControl Background="#0A1428" BorderBrush="#00FFFF" BorderThickness="1">
+                            <TabItem Header="文本0 / Text0" Foreground="#0FF" Background="#0A1428">
+                                <StackPanel Margin="5">
+                                    <TextBlock Text="Text00 (英文/English)" Style="{StaticResource SciFiLabel}"/>
+                                    <TextBox x:Name="txtText00" Style="{StaticResource SciFiTextBox}" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Text00 (中文/Chinese)" Style="{StaticResource SciFiLabel}"/>
+                                    <TextBox x:Name="txtText00Locale" Style="{StaticResource SciFiTextBox}" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,5" IsReadOnly="True" Background="#0A0F1A"/>
+                                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,5,0"><TextBlock Text="Lang0 / 语言" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtLang0" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0"><TextBlock Text="Probability0 / 概率" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtProb0" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                    </Grid>
+                                    <Grid Margin="0,5,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,3,0"><TextBlock Text="Em00 / 表情0" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtEm00" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="3,0,3,0"><TextBlock Text="Em01 / 表情1" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtEm01" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                        <StackPanel Grid.Column="2" Margin="3,0,0,0"><TextBlock Text="Em02 / 表情2" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtEm02" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </TabItem>
+                            <TabItem Header="文本1 / Text1" Foreground="#0FF" Background="#0A1428">
+                                <StackPanel Margin="5">
+                                    <TextBlock Text="Text01 (英文/English)" Style="{StaticResource SciFiLabel}"/>
+                                    <TextBox x:Name="txtText01" Style="{StaticResource SciFiTextBox}" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Text01 (中文/Chinese)" Style="{StaticResource SciFiLabel}"/>
+                                    <TextBox x:Name="txtText01Locale" Style="{StaticResource SciFiTextBox}" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,5" IsReadOnly="True" Background="#0A0F1A"/>
+                                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,5,0"><TextBlock Text="Lang1 / 语言" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtLang1" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0"><TextBlock Text="Probability1 / 概率" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtProb1" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                    </Grid>
+                                    <Grid Margin="0,5,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,3,0"><TextBlock Text="Em03 / 表情0" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtEm03" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="3,0,3,0"><TextBlock Text="Em04 / 表情1" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtEm04" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                        <StackPanel Grid.Column="2" Margin="3,0,0,0"><TextBlock Text="Em05 / 表情2" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtEm05" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </TabItem>
+                            <TabItem Header="文本2 / Text2" Foreground="#0FF" Background="#0A1428">
+                                <StackPanel Margin="5">
+                                    <TextBlock Text="Text02 (英文/English)" Style="{StaticResource SciFiLabel}"/>
+                                    <TextBox x:Name="txtText02" Style="{StaticResource SciFiTextBox}" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Text02 (中文/Chinese)" Style="{StaticResource SciFiLabel}"/>
+                                    <TextBox x:Name="txtText02Locale" Style="{StaticResource SciFiTextBox}" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,5" IsReadOnly="True" Background="#0A0F1A"/>
+                                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,5,0"><TextBlock Text="Lang2 / 语言" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtLang2" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0"><TextBlock Text="Probability2 / 概率" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtProb2" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                    </Grid>
+                                    <Grid Margin="0,5,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,3,0"><TextBlock Text="Em06 / 表情0" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtEm06" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="3,0,3,0"><TextBlock Text="Em07 / 表情1" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtEm07" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                        <StackPanel Grid.Column="2" Margin="3,0,0,0"><TextBlock Text="Em08 / 表情2" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtEm08" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </TabItem>
+                            <TabItem Header="文本3 / Text3" Foreground="#0FF" Background="#0A1428">
+                                <StackPanel Margin="5">
+                                    <TextBlock Text="Text03 (英文/English)" Style="{StaticResource SciFiLabel}"/>
+                                    <TextBox x:Name="txtText03" Style="{StaticResource SciFiTextBox}" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Text03 (中文/Chinese)" Style="{StaticResource SciFiLabel}"/>
+                                    <TextBox x:Name="txtText03Locale" Style="{StaticResource SciFiTextBox}" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,5" IsReadOnly="True" Background="#0A0F1A"/>
+                                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,5,0"><TextBlock Text="Lang3 / 语言" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtLang3" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="5,0,0,0"><TextBlock Text="Probability3 / 概率" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtProb3" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                    </Grid>
+                                    <Grid Margin="0,5,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,3,0"><TextBlock Text="Em09 / 表情0" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtEm09" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="3,0,3,0"><TextBlock Text="Em10 / 表情1" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtEm10" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                        <StackPanel Grid.Column="2" Margin="3,0,0,0"><TextBlock Text="Em11 / 表情2" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtEm11" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </TabItem>
+                            <TabItem Header="文本4-7 / Text4-7" Foreground="#0FF" Background="#0A1428">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <StackPanel Margin="5">
+                                        <TextBlock Text="Text04 (英文)" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtText04" Style="{StaticResource SciFiTextBox}" Height="50" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,3"/>
+                                        <TextBlock Text="Text05 (英文)" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtText05" Style="{StaticResource SciFiTextBox}" Height="50" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,3"/>
+                                        <TextBlock Text="Text06 (英文)" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtText06" Style="{StaticResource SciFiTextBox}" Height="50" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,3"/>
+                                        <TextBlock Text="Text07 (英文)" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtText07" Style="{StaticResource SciFiTextBox}" Height="50" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,5"/>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Margin="0,0,3,0"><TextBlock Text="Lang4 / 语言" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtLang4" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                            <StackPanel Grid.Column="1" Margin="3,0,3,0"><TextBlock Text="Lang5 / 语言" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtLang5" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                            <StackPanel Grid.Column="2" Margin="3,0,3,0"><TextBlock Text="Lang6 / 语言" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtLang6" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                            <StackPanel Grid.Column="3" Margin="3,0,0,0"><TextBlock Text="Lang7 / 语言" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtLang7" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                        </Grid>
+                                        <Grid Margin="0,5,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Margin="0,0,3,0"><TextBlock Text="Prob4 / 概率" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtProb4" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                            <StackPanel Grid.Column="1" Margin="3,0,3,0"><TextBlock Text="Prob5 / 概率" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtProb5" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                            <StackPanel Grid.Column="2" Margin="3,0,3,0"><TextBlock Text="Prob6 / 概率" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtProb6" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                            <StackPanel Grid.Column="3" Margin="3,0,0,0"><TextBlock Text="Prob7 / 概率" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtProb7" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </TabItem>
+                        </TabControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,82 @@
+<Window x:Class="AzerothEditor.Views.SmartActionEditorDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="编辑动作" Height="800" Width="700"
+        Background="#050A14" WindowStartupLocation="CenterOwner"
+        FontFamily="Consolas, Microsoft YaHei">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        
+        <Border Grid.Row="0" Background="#0A1428" BorderBrush="#2196F3" BorderThickness="0,0,0,2" Padding="10">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="选择动作类型" Foreground="#2196F3" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtSearch" Grid.Column="1" Width="200" Style="{StaticResource SciFiTextBox}" Height="28" TextChanged="txtSearch_TextChanged"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            
+            <Border Grid.Column="0" Background="#0A0F1A" BorderBrush="#1A3A5A" BorderThickness="0,0,1,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="icGroups">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="3">
+                                    <TextBlock Text="{Binding Name}" Foreground="#888" FontSize="10" FontWeight="Bold" Margin="0,3,0,2"/>
+                                    <ItemsControl ItemsSource="{Binding Actions}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button Content="{Binding NameReadable}" Tag="{Binding Id}" Click="btnAction_Click"
+                                                        Style="{StaticResource SciFiButton}" Height="26" Margin="0,1" HorizontalContentAlignment="Left" FontSize="11"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="10">
+                <StackPanel x:Name="pnlEditor">
+                    <TextBlock x:Name="txtActionName" Foreground="#2196F3" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="txtActionDescription" Foreground="#AAA" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,15"/>
+                    
+                    <TextBlock Text="动作参数" Foreground="#00FFFF" FontSize="13" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <Grid x:Name="gridParams">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    </Grid>
+                    
+                    <TextBlock Text="目标设置" Foreground="#9C27B0" FontSize="13" FontWeight="Bold" Margin="0,15,0,8"/>
+                    <ComboBox x:Name="cboTarget" Style="{StaticResource SciFiComboBox}" Height="28" SelectionChanged="cboTarget_SelectionChanged" Margin="0,0,0,8"/>
+                    <TextBlock x:Name="txtTargetDescription" Foreground="#888" FontSize="10" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    <Grid x:Name="gridTargetParams">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    </Grid>
+                    
+                    <TextBlock Text="目标坐标" Foreground="#9C27B0" FontSize="13" FontWeight="Bold" Margin="0,15,0,8"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,5,0"><TextBlock Text="X" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtTargetX" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                        <StackPanel Grid.Column="1" Margin="5,0,5,0"><TextBlock Text="Y" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtTargetY" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                        <StackPanel Grid.Column="2" Margin="5,0,5,0"><TextBlock Text="Z" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtTargetZ" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                        <StackPanel Grid.Column="3" Margin="5,0,0,0"><TextBlock Text="O" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtTargetO" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                    </Grid>
+                    
+                    <TextBlock Text="注释" Foreground="#00FFFF" FontSize="13" FontWeight="Bold" Margin="0,15,0,8"/>
+                    <TextBox x:Name="txtComment" Style="{StaticResource SciFiTextBox}" Height="50" TextWrapping="Wrap" AcceptsReturn="True"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <Border Grid.Row="2" Background="#0A1428" BorderBrush="#00FFFF" BorderThickness="0,1,0,0" Padding="10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnOK" Content="确定" Style="{StaticResource SciFiButton}" Height="32" Width="80" Click="btnOK_Click"/>
+                <Button x:Name="btnCancel" Content="取消" Style="{StaticResource SciFiButton}" Height="32" Width="80" Margin="10,0,0,0" Click="btnCancel_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

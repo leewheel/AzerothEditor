@@ -1,0 +1,50 @@
+<UserControl x:Class="AzerothEditor.Views.FishingLootControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#050A14">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button x:Name="btnNew" Content="新建" Style="{StaticResource SciFiButton}" Height="35" Width="100" Margin="0,0,10,0" Click="BtnNew_Click"/>
+            <Button x:Name="btnSearch" Content="搜索" Style="{StaticResource SciFiButton}" Height="35" Width="100" Margin="0,0,10,0" Click="BtnSearch_Click"/>
+            <Button x:Name="btnSave" Content="保存" Style="{StaticResource SciFiButton}" Height="35" Width="100" Margin="0,0,10,0" Click="BtnSave_Click"/>
+            <Button x:Name="btnGenerateSql" Content="生成SQL" Style="{StaticResource SciFiButton}" Height="35" Width="120" Click="BtnGenerateSql_Click"/>
+        </StackPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="280"/><ColumnDefinition Width="5"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#00FFFF" ShowsPreview="True"/>
+            <Border Grid.Column="0" Style="{StaticResource GlowBorder}" Padding="10">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <TextBox x:Name="txtSearch" Grid.Row="0" Style="{StaticResource SciFiTextBox}" Height="28" Margin="0,0,0,8"/>
+                    <ListBox x:Name="lstLoots" Grid.Row="1" Background="#050A14" Foreground="#DCF0FF" BorderBrush="#00FFFF" BorderThickness="1" SelectionChanged="lstLoots_SelectionChanged" VirtualizingStackPanel.IsVirtualizing="True">
+                        <ListBox.ItemTemplate><DataTemplate><StackPanel Margin="0,1">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="[" Foreground="#888" FontSize="10"/><TextBlock Text="{Binding Entry}" Foreground="#0FF" FontSize="10"/><TextBlock Text="]" Foreground="#888" FontSize="10"/><TextBlock Text="{Binding Item}" Foreground="#FD0" FontSize="10" Margin="3,0,0,0"/></StackPanel>
+                            <TextBlock Text="{Binding ItemNameLocale}" Foreground="#DCF" FontSize="11" Margin="3,0,0,0"/>
+                        </StackPanel></DataTemplate></ListBox.ItemTemplate>
+                    </ListBox>
+                    <Button x:Name="btnLoadMore" Grid.Row="2" Content="加载更多" Style="{StaticResource SciFiButton}" Height="28" Margin="0,8,0,0" Click="BtnLoadMore_Click" Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource GlowBorder}" Padding="10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="钓鱼掉落信息" Style="{StaticResource GroupTitle}"/>
+                        <Grid Margin="0,5,0,10">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,5,5"><TextBlock Text="Entry (区域ID)" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtEntry" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="5,0,0,5"><TextBlock Text="Item (物品ID)" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtItem" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,5,5"><TextBlock Text="Chance (几率%)" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtChance" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="1" Margin="5,0,0,5"><TextBlock Text="GroupId (组ID)" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtGroupId" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                            <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,5,5"><TextBlock Text="MinCount" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtMinCount" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                            <StackPanel Grid.Row="2" Grid.Column="1" Margin="5,0,0,5"><TextBlock Text="MaxCount" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtMaxCount" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                        </Grid>
+                        <TextBlock Text="注释" Style="{StaticResource SciFiLabel}"/>
+                        <TextBox x:Name="txtComment" Style="{StaticResource SciFiTextBox}" Height="50" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,5,0,10"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

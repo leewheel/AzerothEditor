@@ -1,0 +1,227 @@
+<UserControl x:Class="AzerothEditor.Views.SmartAiControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1000">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button x:Name="btnNew" Content="新建 (New)" Style="{StaticResource SciFiButton}" 
+                Height="35" Width="120" Margin="0,0,10,0" Click="BtnNew_Click"/>
+            <Button x:Name="btnSearch" Content="搜索 (Search)" Style="{StaticResource SciFiButton}" 
+                Height="35" Width="120" Margin="0,0,10,0" Click="BtnSearch_Click"/>
+            <Button x:Name="btnSave" Content="保存 (Save)" Style="{StaticResource SciFiButton}" 
+                Height="35" Width="120" Margin="0,0,10,0" Click="BtnSave_Click"/>
+            <Button x:Name="btnGenerateSql" Content="生成 SQL (Generate SQL)" Style="{StaticResource SciFiButton}" 
+                Height="35" Width="160" Click="BtnGenerateSql_Click"/>
+            <Button x:Name="btnTogglePreview" Content="预览 (Preview)" Style="{StaticResource SciFiButton}" 
+                Height="35" Width="120" Margin="10,0,0,0" Click="BtnTogglePreview_Click"/>
+            <Button x:Name="btnAdvancedEditor" Content="SAI高级编辑器" Style="{StaticResource SciFiButton}" 
+                Height="35" Width="130" Margin="10,0,0,0" Click="BtnAdvancedEditor_Click"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource GlowBorder}" Padding="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                        <TextBox x:Name="txtSearch" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                    </StackPanel>
+
+                    <ListBox x:Name="lstSmartAis" Grid.Row="1" 
+                             Background="#050A14"
+                             Foreground="#DCF0FF"
+                             BorderBrush="#00FFFF"
+                             BorderThickness="1"
+                             SelectionChanged="lstSmartAis_SelectionChanged"
+                             VirtualizingStackPanel.IsVirtualizing="True"
+                             VirtualizingStackPanel.VirtualizationMode="Recycling"
+                             ScrollViewer.CanContentScroll="True">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,2">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="[" Foreground="#888888" FontSize="11"/>
+                                        <TextBlock Text="{Binding EntryOrGuid}" Foreground="#00FFFF" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock Text="] " Foreground="#888888" FontSize="11"/>
+                                        <TextBlock Text="{Binding SourceTypeName}" Foreground="#FFD700" FontSize="11"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding DisplayName}" Foreground="#DCF0FF" FontSize="12" TextWrapping="Wrap" Margin="5,0,0,0"/>
+                                    <TextBlock Text="{Binding Comment}" Foreground="#888888" FontSize="10" TextWrapping="Wrap" Margin="5,0,0,0"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <Button x:Name="btnLoadMore" Grid.Row="2" Content="加载更多 (Load More)" 
+                            Style="{StaticResource SciFiButton}" Height="30" Margin="0,10,0,0"
+                            Click="BtnLoadMore_Click" Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource GlowBorder}" Padding="15">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="基础信息 (Basic Info)" Style="{StaticResource GroupTitle}"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="EntryOrGuid (条目/GUID):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtEntryOrGuid" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="SourceType (源类型):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtSourceType" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Id (ID):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtId" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Link (链接):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtLink" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Comment (注释):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtComment" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <TextBlock Text="事件设置 (Event Settings)" Style="{StaticResource GroupTitle}" Margin="0,20,0,0"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="EventType (事件类型):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtEventType" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="EventPhaseMask (事件相位掩码):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtEventPhaseMask" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="EventChance (事件几率):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtEventChance" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="EventFlags (事件标志):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtEventFlags" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="EventParam1 (事件参数1):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtEventParam1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="EventParam2 (事件参数2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtEventParam2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="EventParam3 (事件参数3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtEventParam3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="EventParam4 (事件参数4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtEventParam4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <TextBlock Text="动作设置 (Action Settings)" Style="{StaticResource GroupTitle}" Margin="0,20,0,0"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="ActionType (动作类型):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtActionType" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="ActionParam1 (动作参数1):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtActionParam1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="ActionParam2 (动作参数2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtActionParam2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="ActionParam3 (动作参数3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtActionParam3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="ActionParam4 (动作参数4):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtActionParam4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="ActionParam5 (动作参数5):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtActionParam5" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="ActionParam6 (动作参数6):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtActionParam6" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <TextBlock Text="目标设置 (Target Settings)" Style="{StaticResource GroupTitle}" Margin="0,20,0,0"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="TargetType (目标类型):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtTargetType" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="TargetParam1 (目标参数1):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtTargetParam1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="TargetParam2 (目标参数2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtTargetParam2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="TargetParam3 (目标参数3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtTargetParam3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="TargetX (目标X):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtTargetX" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="TargetY (目标Y):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtTargetY" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="TargetZ (目标Z):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtTargetZ" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="TargetO (目标朝向):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtTargetO" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

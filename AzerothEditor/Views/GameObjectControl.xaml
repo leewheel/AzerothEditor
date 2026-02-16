@@ -1,0 +1,230 @@
+<UserControl x:Class="AzerothEditor.Views.GameObjectControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1000">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button x:Name="btnNew" Content="新建 (New)" Style="{StaticResource SciFiButton}" 
+                Height="35" Width="120" Margin="0,0,10,0" Click="BtnNew_Click"/>
+            <Button x:Name="btnSearch" Content="搜索 (Search)" Style="{StaticResource SciFiButton}" 
+                Height="35" Width="120" Margin="0,0,10,0" Click="BtnSearch_Click"/>
+            <Button x:Name="btnSave" Content="保存 (Save)" Style="{StaticResource SciFiButton}" 
+                Height="35" Width="120" Margin="0,0,10,0" Click="BtnSave_Click"/>
+            <Button x:Name="btnGenerateSql" Content="生成 SQL (Generate SQL)" Style="{StaticResource SciFiButton}" 
+                Height="35" Width="160" Click="BtnGenerateSql_Click"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource GlowBorder}" Padding="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                        <TextBox x:Name="txtSearch" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                    </StackPanel>
+
+                    <ListBox x:Name="lstGameObjects" Grid.Row="1" 
+                             Background="#050A14"
+                             Foreground="#DCF0FF"
+                             BorderBrush="#00FFFF"
+                             BorderThickness="1"
+                             SelectionChanged="lstGameObjects_SelectionChanged"
+                             VirtualizingStackPanel.IsVirtualizing="True"
+                             VirtualizingStackPanel.VirtualizationMode="Recycling"
+                             ScrollViewer.CanContentScroll="True">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Entry}" Foreground="#00FFFF" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Name}" Foreground="#DCF0FF"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    
+                    <Button x:Name="btnLoadMore" Grid.Row="2" Content="加载更多 (Load More)" 
+                        Style="{StaticResource SciFiButton}" Height="30" Margin="0,10,0,0" Click="BtnLoadMore_Click"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource GlowBorder}" Padding="15">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="基础信息 (Basic Info)" Style="{StaticResource GroupTitle}"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Entry (条目ID):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtEntry" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Name (英文名称):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtName" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Name (中文名称):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtNameLocale" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="IconName (图标名称):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtIconName" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="CastBarCaption (英文施法条标题):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtCastBarCaption" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="CastBarCaption (中文施法条标题):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtCastBarCaptionLocale" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Unk1 (未知字段1):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtUnk1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Unk1 (中文未知字段1):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtUnk1Locale" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Size (大小):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtSize" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Type (类型):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtType" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="DisplayId (显示ID):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtDisplayId" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="AiName (AI名称):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtAiName" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="ScriptName (脚本名称):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtScriptName" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="VerifiedBuild (验证构建):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtVerifiedBuild" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <TextBlock Text="数据字段 (Data Fields)" Style="{StaticResource GroupTitle}" Margin="0,20,0,0"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Data0:" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtData0" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data1:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data2:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data3:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data4:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data5:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData5" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Data6:" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtData6" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data7:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData7" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data8:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData8" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data9:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData9" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data10:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData10" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data11:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData11" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <Grid Margin="0,20,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Data12:" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtData12" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data13:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData13" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data14:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData14" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data15:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData15" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data16:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData16" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data17:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData17" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Data18:" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtData18" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data19:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData19" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data20:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData20" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data21:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData21" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data22:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData22" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Data23:" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtData23" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

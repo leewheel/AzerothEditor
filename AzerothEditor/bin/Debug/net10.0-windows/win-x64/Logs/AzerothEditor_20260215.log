@@ -1,0 +1,41 @@
+[2026-02-15 09:05:07.976] [INFO] ========================================
+[2026-02-15 09:05:07.976] [INFO] 艾泽拉斯编辑器 - App构造函数执行
+[2026-02-15 09:05:07.976] [INFO] 当前目录: D:\SAIEditer\AzerothEditor\AzerothEditor\bin\Debug\net10.0-windows\win-x64\
+[2026-02-15 09:05:07.987] [INFO] ========================================
+[2026-02-15 09:05:07.987] [INFO] 艾泽拉斯编辑器启动中...
+[2026-02-15 09:05:07.988] [INFO] 当前目录: D:\SAIEditer\AzerothEditor\AzerothEditor\bin\Debug\net10.0-windows\win-x64\
+[2026-02-15 09:05:07.988] [INFO] 日志目录: D:\SAIEditer\AzerothEditor\AzerothEditor\bin\Debug\net10.0-windows\win-x64\logs
+[2026-02-15 09:05:07.988] [INFO] App.OnStartup 基类调用完成
+[2026-02-15 09:05:07.988] [INFO] 事件监听器已注册
+[2026-02-15 09:05:07.989] [INFO] 准备显示主窗口...
+[2026-02-15 09:05:08.016] [INFO] MainWindow 构造函数开始执行...
+[2026-02-15 09:05:08.016] [INFO] 调用 InitializeComponent...
+[2026-02-15 09:05:08.029] [ERROR] MainWindow 构造函数执行失败
+Exception: FileNotFoundException
+Message: Could not load file or assembly 'AzerothEditor, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'. 系统找不到指定的文件。
+StackTrace:    at System.Reflection.RuntimeAssembly.InternalLoad(AssemblyName assemblyName, StackCrawlMark& stackMark, AssemblyLoadContext assemblyLoadContext, RuntimeAssembly requestingAssembly, Boolean throwOnFileNotFound)
+   at System.Reflection.Assembly.Load(AssemblyName assemblyRef)
+   at System.Windows.Navigation.BaseUriHelper.GetLoadedAssembly(String assemblyName, String assemblyVersion, String assemblyKey)
+   at MS.Internal.AppModel.ResourceContainer.GetResourceManagerWrapper(Uri uri, String& partName, Boolean& isContentFile)
+   at MS.Internal.AppModel.ResourceContainer.GetPartCore(Uri uri)
+   at System.IO.Packaging.Package.GetPartHelper(Uri partUri)
+   at System.IO.Packaging.Package.GetPart(Uri partUri)
+   at System.Windows.Application.GetResourceOrContentPart(Uri uri)
+   at System.Windows.Application.LoadComponent(Object component, Uri resourceLocator)
+   at AzerothEditor.MainWindow.InitializeComponent()
+   at AzerothEditor.MainWindow..ctor()
+[2026-02-15 09:05:08.029] [ERROR] 启动过程发生异常
+Exception: FileNotFoundException
+Message: Could not load file or assembly 'AzerothEditor, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'. 系统找不到指定的文件。
+StackTrace:    at System.Reflection.RuntimeAssembly.InternalLoad(AssemblyName assemblyName, StackCrawlMark& stackMark, AssemblyLoadContext assemblyLoadContext, RuntimeAssembly requestingAssembly, Boolean throwOnFileNotFound)
+   at System.Reflection.Assembly.Load(AssemblyName assemblyRef)
+   at System.Windows.Navigation.BaseUriHelper.GetLoadedAssembly(String assemblyName, String assemblyVersion, String assemblyKey)
+   at MS.Internal.AppModel.ResourceContainer.GetResourceManagerWrapper(Uri uri, String& partName, Boolean& isContentFile)
+   at MS.Internal.AppModel.ResourceContainer.GetPartCore(Uri uri)
+   at System.IO.Packaging.Package.GetPartHelper(Uri partUri)
+   at System.IO.Packaging.Package.GetPart(Uri partUri)
+   at System.Windows.Application.GetResourceOrContentPart(Uri uri)
+   at System.Windows.Application.LoadComponent(Object component, Uri resourceLocator)
+   at AzerothEditor.MainWindow.InitializeComponent()
+   at AzerothEditor.MainWindow..ctor()
+   at AzerothEditor.App.OnStartup(StartupEventArgs e)

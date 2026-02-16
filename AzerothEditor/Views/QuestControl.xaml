@@ -1,0 +1,535 @@
+<UserControl x:Class="AzerothEditor.Views.QuestControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1000">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button x:Name="btnNew" Content="新建 (New)" Style="{StaticResource SciFiButton}" 
+                Height="35" Width="120" Margin="0,0,10,0" Click="BtnNew_Click"/>
+            <Button x:Name="btnSearch" Content="搜索 (Search)" Style="{StaticResource SciFiButton}" 
+                Height="35" Width="120" Margin="0,0,10,0" Click="BtnSearch_Click"/>
+            <Button x:Name="btnSave" Content="保存 (Save)" Style="{StaticResource SciFiButton}" 
+                Height="35" Width="120" Margin="0,0,10,0" Click="BtnSave_Click"/>
+            <Button x:Name="btnGenerateSql" Content="生成 SQL (Generate SQL)" Style="{StaticResource SciFiButton}" 
+                Height="35" Width="160" Click="BtnGenerateSql_Click"/>
+            <Button x:Name="btnTogglePreview" Content="预览 (Preview)" Style="{StaticResource SciFiButton}" 
+                Height="35" Width="120" Margin="10,0,0,0" Click="BtnTogglePreview_Click"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <GridSplitter Grid.Column="1" Width="5" 
+                          HorizontalAlignment="Stretch" 
+                          VerticalAlignment="Stretch"
+                          Background="#00FFFF"
+                          ShowsPreview="True"/>
+
+            <Border Grid.Column="0" Style="{StaticResource GlowBorder}" Padding="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                        <TextBox x:Name="txtSearch" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                    </StackPanel>
+
+                    <ListBox x:Name="lstQuests" Grid.Row="1" 
+                             Background="#050A14"
+                             Foreground="#DCF0FF"
+                             BorderBrush="#00FFFF"
+                             BorderThickness="1"
+                             SelectionChanged="lstQuests_SelectionChanged"
+                             VirtualizingStackPanel.IsVirtualizing="True"
+                             VirtualizingStackPanel.VirtualizationMode="Recycling"
+                             ScrollViewer.CanContentScroll="True">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding ID}" Foreground="#00FFFF" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding LogTitle}" Foreground="#DCF0FF"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    
+                    <Button x:Name="btnLoadMore" Grid.Row="2" Content="加载更多 (Load More)" 
+                        Style="{StaticResource SciFiButton}" Height="30" Margin="0,10,0,0" Click="BtnLoadMore_Click"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource GlowBorder}" Padding="15">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="基础信息 (Basic Info)" Style="{StaticResource GroupTitle}"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Id (任务ID):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5" ToolTip="唯一的任务标识符"/>
+                                <TextBox x:Name="txtId" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Title (英文标题):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="任务的英文标题"/>
+                                <TextBox x:Name="txtTitle" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="Title (中文标题):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5" ToolTip="任务的中文标题"/>
+                                <TextBox x:Name="txtTitleLocale" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="QuestType (任务类型):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="任务的类型（例如：普通、组队、精英等）"/>
+                                <TextBox x:Name="txtMethod" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="QuestLevel (任务等级):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="任务的推荐等级"/>
+                                <TextBox x:Name="txtLevel" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="MinLevel (最小等级):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="接受任务所需的最小等级"/>
+                                <TextBox x:Name="txtMinLevel" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="QuestSortID (任务分类ID):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="任务在日志中的分类"/>
+                                <TextBox x:Name="txtQuestSortId" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="QuestInfoID (任务信息ID):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="任务的交互类型"/>
+                                <TextBox x:Name="txtQuestType" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="SuggestedGroupNum (建议玩家数):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="建议组队完成的玩家数量"/>
+                                <TextBox x:Name="txtSuggestedPlayers" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="TimeAllowed (时限):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="任务的时间限制（秒），0表示无限"/>
+                                <TextBox x:Name="txtLimitTime" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="AllowableRaces (需求种族):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="可以接受此任务的种族位掩码"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="txtRequiredRaces" Grid.Column="0" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                    <Button x:Name="btnSelectRaces" Grid.Column="2" Content="..." Style="{StaticResource SciFiButton}" 
+                                            Width="30" Height="30" Click="BtnSelectRaces_Click"/>
+                                </Grid>
+                                
+                                <TextBlock Text="Flags (标志):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="任务的特殊标志位"/>
+                                <TextBox x:Name="txtFlags" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredFactionId1 (需求阵营1):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="所需声望阵营ID"/>
+                                <TextBox x:Name="txtRequiredFactionId1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredFactionId2 (需求阵营2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="所需声望阵营ID"/>
+                                <TextBox x:Name="txtRequiredFactionId2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredFactionValue1 (需求阵营值1):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="所需的最低声望值"/>
+                                <TextBox x:Name="txtRequiredFactionValue1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredFactionValue2 (需求阵营值2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="所需的最低声望值"/>
+                                <TextBox x:Name="txtRequiredFactionValue2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="StartItem (起始物品):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="开始任务时给予玩家的物品ID"/>
+                                <TextBox x:Name="txtStartItem" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredPlayerKills (需求玩家击杀):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="需要击杀的玩家数量（PvP任务）"/>
+                                <TextBox x:Name="txtRequiredPlayerKills" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="RewardNextQuest (奖励后续任务):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5" ToolTip="完成此任务后自动接取的后续任务ID"/>
+                                <TextBox x:Name="txtRewardNextQuestId" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardXPDifficulty (奖励经验难度):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="基于等级的经验奖励乘数"/>
+                                <TextBox x:Name="txtRewardXPDifficulty" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardMoney (奖励金币):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="完成任务奖励的铜数量"/>
+                                <TextBox x:Name="txtRewardMoney" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardMoneyDifficulty (奖励金币难度):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="基于等级的金币奖励乘数"/>
+                                <TextBox x:Name="txtRewardMoneyDifficulty" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardDisplaySpell (奖励显示法术):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="完成任务时显示的法术视觉效果"/>
+                                <TextBox x:Name="txtRewardDisplaySpell" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardSpell (奖励法术):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="完成任务时学习的法术ID"/>
+                                <TextBox x:Name="txtRewardSpell" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardHonor (奖励荣誉):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="完成任务奖励的荣誉点数"/>
+                                <TextBox x:Name="txtRewardHonor" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardKillHonor (奖励击杀荣誉):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="完成任务奖励的击杀荣誉点数"/>
+                                <TextBox x:Name="txtRewardKillHonor" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardTitle (奖励称号):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="完成任务获得的称号ID"/>
+                                <TextBox x:Name="txtRewardTitleId" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardTalents (奖励天赋):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="完成任务奖励的天赋点数"/>
+                                <TextBox x:Name="txtRewardTalents" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardArenaPoints (奖励竞技场点数):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="完成任务奖励的竞技场点数"/>
+                                <TextBox x:Name="txtRewardArenaPoints" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="POIContinent (地点地图):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="任务完成地点所在的地图ID"/>
+                                <TextBox x:Name="txtPOIContinent" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="POIx (地点X):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="任务完成地点的X坐标"/>
+                                <TextBox x:Name="txtPOIx" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="POIy (地点Y):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="任务完成地点的Y坐标"/>
+                                <TextBox x:Name="txtPOIy" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="POIPriority (地点优先级):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="任务完成地点标记的显示优先级"/>
+                                <TextBox x:Name="txtPOIPriority" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="VerifiedBuild (验证构建):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5" ToolTip="验证此数据的客户端构建版本"/>
+                                <TextBox x:Name="txtVerifiedBuild" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <TextBlock Text="文本信息 (Text Info)" Style="{StaticResource GroupTitle}" Margin="0,20,0,0"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="LogDescription (英文目标文本):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtObjectiveText" Style="{StaticResource SciFiTextBox}" 
+                                         Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                
+                                <TextBlock Text="Objectives (中文目标):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtObjectivesLocale" Style="{StaticResource SciFiTextBox}" 
+                                         Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                
+                                <TextBlock Text="QuestDescription (英文详情):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtDetails" Style="{StaticResource SciFiTextBox}" 
+                                         Height="80" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                
+                                <TextBlock Text="Details (中文详情):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtDetailsLocale" Style="{StaticResource SciFiTextBox}" 
+                                         Height="80" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                
+                                <TextBlock Text="AreaDescription (英文结束文本):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtEndText" Style="{StaticResource SciFiTextBox}" 
+                                         Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                
+                                <TextBlock Text="EndText (中文结束文本):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtEndTextLocale" Style="{StaticResource SciFiTextBox}" 
+                                         Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                
+                                <TextBlock Text="QuestCompletionLog (英文奖励文本):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtOfferRewardText" Style="{StaticResource SciFiTextBox}" 
+                                         Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                
+                                <TextBlock Text="CompletedText (中文完成文本):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtCompletedTextLocale" Style="{StaticResource SciFiTextBox}" 
+                                         Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="ObjectiveText1 (目标文本1):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtObjectiveText1" Style="{StaticResource SciFiTextBox}" 
+                                         Height="50" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                
+                                <TextBlock Text="ObjectiveText1 (中文目标1):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtObjectiveText1Locale" Style="{StaticResource SciFiTextBox}" 
+                                         Height="50" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                
+                                <TextBlock Text="ObjectiveText2 (目标文本2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtObjectiveText2" Style="{StaticResource SciFiTextBox}" 
+                                         Height="50" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                
+                                <TextBlock Text="ObjectiveText2 (中文目标2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtObjectiveText2Locale" Style="{StaticResource SciFiTextBox}" 
+                                         Height="50" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                
+                                <TextBlock Text="ObjectiveText3 (目标文本3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtObjectiveText3" Style="{StaticResource SciFiTextBox}" 
+                                         Height="50" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                
+                                <TextBlock Text="ObjectiveText3 (中文目标3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtObjectiveText3Locale" Style="{StaticResource SciFiTextBox}" 
+                                         Height="50" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                
+                                <TextBlock Text="ObjectiveText4 (目标文本4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtObjectiveText4" Style="{StaticResource SciFiTextBox}" 
+                                         Height="50" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                
+                                <TextBlock Text="ObjectiveText4 (中文目标4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtObjectiveText4Locale" Style="{StaticResource SciFiTextBox}" 
+                                         Height="50" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                                
+                                <TextBlock Text="Unknown0 (未知0):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtUnknown0" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <TextBlock Text="奖励物品 (Reward Items)" Style="{StaticResource GroupTitle}" Margin="0,20,0,0"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="RewardChoiceItemID1 (选择奖励物品ID1):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtRewardChoiceItemId1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardChoiceItemQuantity1 (选择奖励物品数量1):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardChoiceItemCount1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardChoiceItemID2 (选择奖励物品ID2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardChoiceItemId2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardChoiceItemQuantity2 (选择奖励物品数量2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardChoiceItemCount2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardChoiceItemID3 (选择奖励物品ID3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardChoiceItemId3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardChoiceItemQuantity3 (选择奖励物品数量3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardChoiceItemCount3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardChoiceItemID4 (选择奖励物品ID4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardChoiceItemId4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardChoiceItemQuantity4 (选择奖励物品数量4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardChoiceItemCount4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardChoiceItemID5 (选择奖励物品ID5):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardChoiceItemId5" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardChoiceItemQuantity5 (选择奖励物品数量5):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardChoiceItemCount5" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardChoiceItemID6 (选择奖励物品ID6):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardChoiceItemId6" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardChoiceItemQuantity6 (选择奖励物品数量6):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardChoiceItemCount6" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="RewardItem1 (奖励物品ID1):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtRewardItemId1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardAmount1 (奖励物品数量1):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardItemCount1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardItem2 (奖励物品ID2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardItemId2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardAmount2 (奖励物品数量2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardItemCount2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardItem3 (奖励物品ID3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardItemId3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardAmount3 (奖励物品数量3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardItemCount3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardItem4 (奖励物品ID4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardItemId4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardAmount4 (奖励物品数量4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardItemCount4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <TextBlock Text="物品掉落 (Item Drops)" Style="{StaticResource GroupTitle}" Margin="0,20,0,0"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="ItemDrop1 (物品掉落ID1):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtItemDrop1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="ItemDropQuantity1 (物品掉落数量1):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtItemDropQuantity1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="ItemDrop2 (物品掉落ID2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtItemDrop2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="ItemDropQuantity2 (物品掉落数量2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtItemDropQuantity2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="ItemDrop3 (物品掉落ID3):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtItemDrop3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="ItemDropQuantity3 (物品掉落数量3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtItemDropQuantity3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="ItemDrop4 (物品掉落ID4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtItemDrop4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="ItemDropQuantity4 (物品掉落数量4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtItemDropQuantity4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <TextBlock Text="奖励声望 (Reward Reputation)" Style="{StaticResource GroupTitle}" Margin="0,20,0,0"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="RewardFactionID1 (奖励声望阵营1):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtRewardFactionId1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardFactionValue1 (奖励声望值1):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardFactionValue1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardFactionOverride1 (奖励声望覆盖1):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardFactionOverride1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardFactionID2 (奖励声望阵营2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardFactionId2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardFactionValue2 (奖励声望值2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardFactionValue2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardFactionOverride2 (奖励声望覆盖2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardFactionOverride2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardFactionID3 (奖励声望阵营3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardFactionId3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardFactionValue3 (奖励声望值3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardFactionValue3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="RewardFactionOverride3 (奖励声望覆盖3):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtRewardFactionOverride3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardFactionID4 (奖励声望阵营4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardFactionId4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardFactionValue4 (奖励声望值4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardFactionValue4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardFactionOverride4 (奖励声望覆盖4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardFactionOverride4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardFactionID5 (奖励声望阵营5):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardFactionId5" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardFactionValue5 (奖励声望值5):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardFactionValue5" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RewardFactionOverride5 (奖励声望覆盖5):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRewardFactionOverride5" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <TextBlock Text="需求目标 (Required Objectives)" Style="{StaticResource GroupTitle}" Margin="0,20,0,0"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="RequiredNpcOrGo1 (需求NPC/GO1):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtRequiredNpcOrGo1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredNpcOrGoCount1 (需求NPC/GO数量1):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredNpcOrGoCount1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredNpcOrGo2 (需求NPC/GO2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredNpcOrGo2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredNpcOrGoCount2 (需求NPC/GO数量2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredNpcOrGoCount2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredNpcOrGo3 (需求NPC/GO3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredNpcOrGo3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredNpcOrGoCount3 (需求NPC/GO数量3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredNpcOrGoCount3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredNpcOrGo4 (需求NPC/GO4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredNpcOrGo4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredNpcOrGoCount4 (需求NPC/GO数量4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredNpcOrGoCount4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="RequiredItemId1 (需求物品ID1):" Style="{StaticResource SciFiLabel}" Margin="0,5,0,5"/>
+                                <TextBox x:Name="txtRequiredItemId1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredItemCount1 (需求物品数量1):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredItemCount1" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredItemId2 (需求物品ID2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredItemId2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredItemCount2 (需求物品数量2):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredItemCount2" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredItemId3 (需求物品ID3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredItemId3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredItemCount3 (需求物品数量3):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredItemCount3" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredItemId4 (需求物品ID4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredItemId4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredItemCount4 (需求物品数量4):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredItemCount4" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredItemId5 (需求物品ID5):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredItemId5" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredItemCount5 (需求物品数量5):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredItemCount5" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredItemId6 (需求物品ID6):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredItemId6" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                                
+                                <TextBlock Text="RequiredItemCount6 (需求物品数量6):" Style="{StaticResource SciFiLabel}" Margin="0,15,0,5"/>
+                                <TextBox x:Name="txtRequiredItemCount6" Style="{StaticResource SciFiTextBox}" Height="30"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
