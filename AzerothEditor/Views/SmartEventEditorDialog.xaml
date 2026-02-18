@@ -28,7 +28,7 @@
                                     <ItemsControl ItemsSource="{Binding Events}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Button Content="{Binding NameReadable}" Tag="{Binding Id}" Click="btnEvent_Click"
+                                                <Button Content="{Binding DisplayName}" Tag="{Binding Id}" Click="btnEvent_Click"
                                                         Style="{StaticResource SciFiButton}" Height="28" Margin="0,2" HorizontalContentAlignment="Left"/>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>

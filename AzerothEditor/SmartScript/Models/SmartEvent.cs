@@ -74,15 +74,14 @@ namespace AzerothEditor.SmartScript.Models
 
         protected override string GenerateReadable()
         {
+            var cnName = SmartDataManager.Instance.GetCnReadableName(SmartType.SmartEvent, Id);
+            if (!string.IsNullOrEmpty(cnName))
+            {
+                return $"Event {Id}({cnName})";
+            }
             var data = SmartDataManager.Instance.GetById(SmartType.SmartEvent, Id);
             if (data == null) return $"Event {Id}";
-            var readable = data.Description;
-            if (DescriptionRules != null)
-            {
-                foreach (var rule in DescriptionRules)
-                    if (!string.IsNullOrEmpty(rule.Description)) { readable = rule.Description; break; }
-            }
-            return FormatReadable(readable);
+            return $"Event {Id}({data.NameReadable})";
         }
 
         public SmartEvent Copy()

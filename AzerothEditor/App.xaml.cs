@@ -2,6 +2,7 @@
 using System.Windows.Threading;
 using System.IO;
 using AzerothEditor.Services;
+using AzerothEditor.SmartScript.Data;
 
 namespace AzerothEditor;
 
@@ -35,6 +36,10 @@ public partial class App : Application
             LoggerService.Info("艾泽拉斯编辑器启动中...");
             LoggerService.Info($"当前目录: {AppDomain.CurrentDomain.BaseDirectory}");
             LoggerService.Info($"日志目录: {Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "logs")}");
+            
+            LoggerService.Info("正在初始化 SmartDataManager...");
+            SmartDataManager.Instance.Load();
+            LoggerService.Info("SmartDataManager 初始化完成");
             
             base.OnStartup(e);
             LoggerService.Info("App.OnStartup 基类调用完成");

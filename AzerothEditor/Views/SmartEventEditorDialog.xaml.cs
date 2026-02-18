@@ -12,7 +12,13 @@ namespace AzerothEditor.Views
     public class EventGroupViewModel
     {
         public string Name { get; set; } = "";
-        public List<SmartGenericJsonData> Events { get; set; } = new();
+        public List<EventItemViewModel> Events { get; set; } = new();
+    }
+
+    public class EventItemViewModel
+    {
+        public int Id { get; set; }
+        public string DisplayName { get; set; } = "";
     }
 
     public partial class SmartEventEditorDialog : Window
@@ -62,7 +68,15 @@ namespace AzerothEditor.Views
                 foreach (var memberName in group.Members)
                 {
                     var evt = allEvents.FirstOrDefault(e => e.Name == memberName);
-                    if (evt != null) vm.Events.Add(evt);
+                    if (evt != null)
+                    {
+                        var cnName = SmartDataManager.Instance.GetCnReadableName(SmartScript.Data.SmartType.SmartEvent, evt.Id);
+                        vm.Events.Add(new EventItemViewModel 
+                        { 
+                            Id = evt.Id, 
+                            DisplayName = !string.IsNullOrEmpty(cnName) ? $"[{evt.Id}] {cnName}" : $"[{evt.Id}] {evt.NameReadable}"
+                        });
+                    }
                 }
                 if (vm.Events.Count > 0) viewModels.Add(vm);
             }
@@ -70,7 +84,14 @@ namespace AzerothEditor.Views
             var uncategorized = new EventGroupViewModel { Name = "其他 / Other" };
             var categorizedNames = groups.SelectMany(g => g.Members).ToHashSet();
             foreach (var evt in allEvents.Where(e => !categorizedNames.Contains(e.Name)))
-                uncategorized.Events.Add(evt);
+            {
+                var cnName = SmartDataManager.Instance.GetCnReadableName(SmartScript.Data.SmartType.SmartEvent, evt.Id);
+                uncategorized.Events.Add(new EventItemViewModel 
+                { 
+                    Id = evt.Id, 
+                    DisplayName = !string.IsNullOrEmpty(cnName) ? $"[{evt.Id}] {cnName}" : $"[{evt.Id}] {evt.NameReadable}"
+                });
+            }
             if (uncategorized.Events.Count > 0) viewModels.Add(uncategorized);
 
             icGroups.ItemsSource = viewModels;
@@ -81,8 +102,19 @@ namespace AzerothEditor.Views
             _selectedData = SmartDataManager.Instance.GetById(SmartScript.Data.SmartType.SmartEvent, id);
             if (_selectedData == null) return;
 
-            txtEventName.Text = $"[{id}] {_selectedData.NameReadable}";
-            txtEventDescription.Text = _selectedData.Description;
+            var cnName = SmartDataManager.Instance.GetCnReadableName(SmartScript.Data.SmartType.SmartEvent, id);
+            var cnDesc = SmartDataManager.Instance.GetCnDescription(SmartScript.Data.SmartType.SmartEvent, id);
+            
+            if (!string.IsNullOrEmpty(cnName))
+                txtEventName.Text = $"[{id}] {cnName}";
+            else
+                txtEventName.Text = $"[{id}] {_selectedData.NameReadable}";
+            
+            if (!string.IsNullOrEmpty(cnDesc))
+                txtEventDescription.Text = cnDesc;
+            else
+                txtEventDescription.Text = _selectedData.Description;
+            
             SelectedEventId = id;
 
             gridParams.Children.Clear();
@@ -118,7 +150,16 @@ namespace AzerothEditor.Views
             var search = txtSearch.Text.Trim().ToLower();
             if (string.IsNullOrEmpty(search)) { LoadGroups(); return; }
             var allEvents = SmartDataManager.Instance.Events.Where(ev => ev.Name.ToLower().Contains(search) || ev.NameReadable.ToLower().Contains(search) || ev.Id.ToString() == search).ToList();
-            icGroups.ItemsSource = new List<EventGroupViewModel> { new EventGroupViewModel { Name = "搜索结果", Events = allEvents.ToList() } };
+            var items = allEvents.Select(ev => 
+            {
+                var cnName = SmartDataManager.Instance.GetCnReadableName(SmartScript.Data.SmartType.SmartEvent, ev.Id);
+                return new EventItemViewModel
+                {
+                    Id = ev.Id,
+                    DisplayName = !string.IsNullOrEmpty(cnName) ? $"[{ev.Id}] {cnName}" : $"[{ev.Id}] {ev.NameReadable}"
+                };
+            }).ToList();
+            icGroups.ItemsSource = new List<EventGroupViewModel> { new EventGroupViewModel { Name = "搜索结果", Events = items } };
         }
 
         private void btnOK_Click(object sender, RoutedEventArgs e)

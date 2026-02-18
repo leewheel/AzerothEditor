@@ -4,11 +4,36 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using AzerothEditor.SmartScript.Models;
 
 namespace AzerothEditor.SmartScript.Data
 {
     public enum SmartType { SmartEvent = 0, SmartAction = 1, SmartTarget = 2, SmartSource = 5 }
+
+    public class SmartCnTranslation
+    {
+        [JsonPropertyName("name_readable")]
+        public string NameReadable { get; set; } = "";
+        
+        [JsonPropertyName("description")]
+        public string Description { get; set; } = "";
+    }
+
+    public class SmartCnTranslations
+    {
+        [JsonPropertyName("events")]
+        public Dictionary<string, SmartCnTranslation> Events { get; set; } = new();
+        
+        [JsonPropertyName("actions")]
+        public Dictionary<string, SmartCnTranslation> Actions { get; set; } = new();
+        
+        [JsonPropertyName("targets")]
+        public Dictionary<string, SmartCnTranslation> Targets { get; set; } = new();
+        
+        [JsonPropertyName("sourceTypes")]
+        public Dictionary<string, string> SourceTypes { get; set; } = new();
+    }
 
     public class SmartDataManager
     {
@@ -18,6 +43,7 @@ namespace AzerothEditor.SmartScript.Data
         private readonly Dictionary<SmartType, Dictionary<int, SmartGenericJsonData>> _idData = new();
         private readonly Dictionary<SmartType, Dictionary<string, SmartGenericJsonData>> _nameData = new();
         private readonly Dictionary<SmartType, List<SmartGroupsJsonData>> _groups = new();
+        private SmartCnTranslations? _cnTranslations;
         private bool _isLoaded = false;
 
         public IReadOnlyList<SmartGenericJsonData> Events => _idData.TryGetValue(SmartType.SmartEvent, out var d) ? d.Values.ToList() : new List<SmartGenericJsonData>();
@@ -40,10 +66,61 @@ namespace AzerothEditor.SmartScript.Data
                 LoadGroups(assembly, "SmartData.events_groups.json", SmartType.SmartEvent);
                 LoadGroups(assembly, "SmartData.actions_groups.json", SmartType.SmartAction);
                 LoadGroups(assembly, "SmartData.targets_groups.json", SmartType.SmartTarget);
+                LoadCnTranslations(assembly);
                 LoadSources();
                 _isLoaded = true;
             }
             catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Load error: {ex.Message}"); }
+        }
+
+        private void LoadCnTranslations(Assembly assembly)
+        {
+            try
+            {
+                var names = assembly.GetManifestResourceNames();
+                System.Diagnostics.Debug.WriteLine($"Available resources: {string.Join(", ", names)}");
+                var fullName = names.FirstOrDefault(n => n.EndsWith("SmartData.smart_scripts_cn.json")) ?? "";
+                System.Diagnostics.Debug.WriteLine($"CN translation file: {fullName}");
+                if (string.IsNullOrEmpty(fullName))
+                {
+                    System.Diagnostics.Debug.WriteLine("CN translation file not found!");
+                    return;
+                }
+                using var stream = assembly.GetManifestResourceStream(fullName);
+                if (stream == null)
+                {
+                    System.Diagnostics.Debug.WriteLine("CN translation stream is null!");
+                    return;
+                }
+                using var reader = new StreamReader(stream);
+                var json = reader.ReadToEnd();
+                System.Diagnostics.Debug.WriteLine($"CN JSON length: {json.Length}");
+                var options = new JsonSerializerOptions 
+                { 
+                    PropertyNameCaseInsensitive = true,
+                    PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower
+                };
+                _cnTranslations = JsonSerializer.Deserialize<SmartCnTranslations>(json, options);
+                if (_cnTranslations != null)
+                {
+                    System.Diagnostics.Debug.WriteLine($"CN Events count: {_cnTranslations.Events.Count}");
+                    System.Diagnostics.Debug.WriteLine($"CN Actions count: {_cnTranslations.Actions.Count}");
+                    System.Diagnostics.Debug.WriteLine($"CN Targets count: {_cnTranslations.Targets.Count}");
+                    if (_cnTranslations.Events.Count > 0)
+                    {
+                        var firstEvent = _cnTranslations.Events.First();
+                        System.Diagnostics.Debug.WriteLine($"First event: {firstEvent.Key} = {firstEvent.Value.NameReadable}");
+                    }
+                }
+                else
+                {
+                    System.Diagnostics.Debug.WriteLine("CN translation deserialization failed!");
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"LoadCnTranslations error: {ex.Message}");
+            }
         }
 
         private void LoadData(Assembly assembly, string resourceName, SmartType type)
@@ -108,9 +185,45 @@ namespace AzerothEditor.SmartScript.Data
 
         public string GetReadableName(SmartType type, int id)
         {
+            var cnName = GetCnReadableName(type, id);
+            if (!string.IsNullOrEmpty(cnName)) return cnName;
             var data = GetById(type, id);
             if (data == null) return $"Unknown({id})";
             return string.IsNullOrEmpty(data.NameReadable) ? data.Name : data.NameReadable;
+        }
+
+        public string GetCnReadableName(SmartType type, int id)
+        {
+            if (_cnTranslations == null) return "";
+            var dict = type switch
+            {
+                SmartType.SmartEvent => _cnTranslations.Events,
+                SmartType.SmartAction => _cnTranslations.Actions,
+                SmartType.SmartTarget => _cnTranslations.Targets,
+                _ => null
+            };
+            if (dict == null) return "";
+            return dict.TryGetValue(id.ToString(), out var t) ? t.NameReadable : "";
+        }
+
+        public string GetCnDescription(SmartType type, int id)
+        {
+            if (_cnTranslations == null) return "";
+            var dict = type switch
+            {
+                SmartType.SmartEvent => _cnTranslations.Events,
+                SmartType.SmartAction => _cnTranslations.Actions,
+                SmartType.SmartTarget => _cnTranslations.Targets,
+                _ => null
+            };
+            if (dict == null) return "";
+            return dict.TryGetValue(id.ToString(), out var t) ? t.Description : "";
+        }
+
+        public string GetSourceTypeCnName(int sourceType)
+        {
+            if (_cnTranslations == null) return sourceType.ToString();
+            return _cnTranslations.SourceTypes.TryGetValue(sourceType.ToString(), out var name) ? name : sourceType.ToString();
         }
 
         public string GetDescription(SmartType type, int id)

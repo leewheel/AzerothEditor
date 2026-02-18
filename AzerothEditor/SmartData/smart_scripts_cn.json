@@ -171,7 +171,7 @@
     "38": { "name_readable": "调用帮助", "description": "呼叫帮助，范围{pram1}" },
     "39": { "name_readable": "调用游戏对象帮助", "description": "呼叫游戏对象帮助" },
     "40": { "name_readable": "设置装备", "description": "设置装备{pram1}" },
-    " "41": { "name_readable": "创建物品", "description": "创建物品{pram1}，数量{pram2}" },
+    "41": { "name_readable": "创建物品", "description": "创建物品{pram1}，数量{pram2}" },
     "42": { "name_readable": "移动到位置", "description": "移动到坐标({pram1},{pram2},{pram3})" },
     "43": { "name_readable": "传送", "description": "传送到目标位置" },
     "44": { "name_readable": "设置可见", "description": "设置可见性{pram1}" },

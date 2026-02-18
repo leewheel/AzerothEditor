@@ -29,20 +29,14 @@ namespace AzerothEditor.SmartScript.Models
 
         protected override string GenerateReadable()
         {
+            var cnName = SmartDataManager.Instance.GetCnReadableName(SmartType.SmartTarget, Id);
+            if (!string.IsNullOrEmpty(cnName))
+            {
+                return $"Target {Id}({cnName})";
+            }
             var data = SmartDataManager.Instance.GetById(SmartType.SmartTarget, Id);
             if (data == null) return $"Target {Id}";
-            var readable = data.Description;
-            if (DescriptionRules != null)
-            {
-                foreach (var rule in DescriptionRules)
-                    if (!string.IsNullOrEmpty(rule.Description)) { readable = rule.Description; break; }
-            }
-            readable = FormatReadable(readable);
-            readable = readable.Replace("{target_x}", X.ToString("F2"));
-            readable = readable.Replace("{target_y}", Y.ToString("F2"));
-            readable = readable.Replace("{target_z}", Z.ToString("F2"));
-            readable = readable.Replace("{target_o}", O.ToString("F2"));
-            return readable;
+            return $"Target {Id}({data.NameReadable})";
         }
 
         public SmartTarget Copy()

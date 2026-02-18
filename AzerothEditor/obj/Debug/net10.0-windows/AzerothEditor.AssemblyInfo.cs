@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyCopyrightAttribute("Copyright © 2026 leewheel")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0.0+cf2361847b7ba00543e3af9ba4b726975d38ac2b")]
 [assembly: System.Reflection.AssemblyProductAttribute("艾泽拉斯编辑器")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AzerothEditor")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

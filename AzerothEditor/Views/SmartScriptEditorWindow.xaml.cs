@@ -20,6 +20,9 @@ namespace AzerothEditor.Views
         private SmartEvent? _selectedEvent;
         private SmartAction? _selectedAction;
         private int _nextEventId = 0;
+        private string _creatureNameEn = "";
+        private string _creatureNameCn = "";
+        private bool _isMaximized = false;
 
         public SmartScriptEditorWindow()
         {
@@ -74,6 +77,8 @@ namespace AzerothEditor.Views
                 tvScript.ItemsSource = _script.Events;
                 lbScript.ItemsSource = _script.Events;
 
+                await LoadCreatureNameAsync(entry, sourceType);
+
                 var dt = await DatabaseService.ExecuteQueryAsync(
                     "SELECT * FROM smart_scripts WHERE entryorguid = @e AND source_type = @s ORDER BY id, link",
                     new[] { new MySqlParameter("@e", entry), new MySqlParameter("@s", sourceType) });
@@ -83,9 +88,10 @@ namespace AzerothEditor.Views
                 {
                     var eventId = GetInt(r, "id");
                     var link = GetInt(r, "link");
+                    var eventTypeId = GetInt(r, "event_type");
                     if (currentEvent == null || currentEvent.Id != eventId)
                     {
-                        currentEvent = new SmartEvent(GetInt(r, "event_type"))
+                        currentEvent = new SmartEvent(eventTypeId)
                         {
                             Id = eventId,
                             Chance = GetInt(r, "event_chance"),
@@ -128,10 +134,88 @@ namespace AzerothEditor.Views
                     currentEvent.Actions.Add(action);
                 }
 
-                txtScriptName.Text = _script.DisplayName;
-                txtStatus.Text = $"已加载 {_script.Events.Count} 个事件, {_script.AllActions.Count()} 个动作";
+                UpdateScriptName();
+                UpdateSqlPreview();
             }
             catch (Exception ex) { MessageBox.Show($"加载失败: {ex.Message}"); }
+        }
+
+        private async System.Threading.Tasks.Task LoadCreatureNameAsync(int entry, int sourceType)
+        {
+            _creatureNameEn = "";
+            _creatureNameCn = "";
+            if (sourceType != 0 || entry <= 0) return;
+            try
+            {
+                var sql = @"SELECT ct.name AS name_en, COALESCE(ctl.Name, '') AS name_cn 
+                            FROM creature_template ct 
+                            LEFT JOIN creature_template_locale ctl ON ctl.entry = ct.entry AND ctl.Locale = 'zhCN' 
+                            WHERE ct.entry = @e";
+                var dt = await DatabaseService.ExecuteQueryAsync(sql, new[] { new MySqlParameter("@e", entry) });
+                if (dt.Rows.Count > 0)
+                {
+                    _creatureNameEn = dt.Rows[0]["name_en"]?.ToString() ?? "";
+                    _creatureNameCn = dt.Rows[0]["name_cn"]?.ToString() ?? "";
+                }
+            }
+            catch { }
+        }
+
+        private void UpdateScriptName()
+        {
+            if (_script == null) return;
+            var sb = new StringBuilder();
+            sb.Append($"[{_script.EntryOrGuid}] ");
+            var sourceTypeCn = SmartDataManager.Instance.GetSourceTypeCnName(_script.SourceType);
+            sb.Append(sourceTypeCn);
+            if (!string.IsNullOrEmpty(_creatureNameCn) || !string.IsNullOrEmpty(_creatureNameEn))
+            {
+                sb.Append(" - ");
+                if (!string.IsNullOrEmpty(_creatureNameCn))
+                    sb.Append(_creatureNameCn);
+                if (!string.IsNullOrEmpty(_creatureNameEn))
+                {
+                    if (!string.IsNullOrEmpty(_creatureNameCn))
+                        sb.Append($" ({_creatureNameEn})");
+                    else
+                        sb.Append(_creatureNameEn);
+                }
+            }
+            txtScriptName.Text = sb.ToString();
+        }
+
+        private void UpdateSqlPreview()
+        {
+            if (_script == null || _script.Events.Count == 0)
+            {
+                txtSqlPreview.Text = "-- 无数据";
+                return;
+            }
+            var sb = new StringBuilder();
+            sb.AppendLine($"-- SAI Script for Entry: {_script.EntryOrGuid}, SourceType: {_script.SourceType}");
+            if (!string.IsNullOrEmpty(_creatureNameCn) || !string.IsNullOrEmpty(_creatureNameEn))
+            {
+                sb.Append("-- Creature: ");
+                if (!string.IsNullOrEmpty(_creatureNameCn)) sb.Append(_creatureNameCn);
+                if (!string.IsNullOrEmpty(_creatureNameEn))
+                {
+                    if (!string.IsNullOrEmpty(_creatureNameCn)) sb.Append($" ({_creatureNameEn})");
+                    else sb.Append(_creatureNameEn);
+                }
+                sb.AppendLine();
+            }
+            sb.AppendLine();
+            sb.AppendLine($"DELETE FROM smart_scripts WHERE entryorguid = {_script.EntryOrGuid} AND source_type = {_script.SourceType};");
+            sb.AppendLine();
+            foreach (var ev in _script.Events)
+            {
+                foreach (var action in ev.Actions)
+                {
+                    sb.AppendLine($"INSERT INTO smart_scripts (entryorguid,source_type,id,link,event_type,event_phase_mask,event_chance,event_flags,event_param1,event_param2,event_param3,event_param4,event_param5,event_param6,action_type,action_param1,action_param2,action_param3,action_param4,action_param5,action_param6,target_type,target_param1,target_param2,target_param3,target_param4,target_x,target_y,target_z,target_o,comment) VALUES");
+                    sb.AppendLine($"({_script.EntryOrGuid},{_script.SourceType},{ev.Id},{action.GetParameter(6)},{ev.Id},{ev.Phases},{ev.Chance},{ev.Flags},{ev.GetParameter(0)},{ev.GetParameter(1)},{ev.GetParameter(2)},{ev.GetParameter(3)},{ev.GetParameter(4)},{ev.GetParameter(5)},{action.Id},{action.GetParameter(0)},{action.GetParameter(1)},{action.GetParameter(2)},{action.GetParameter(3)},{action.GetParameter(4)},{action.GetParameter(5)},{action.Target.Id},{action.Target.GetParameter(0)},{action.Target.GetParameter(1)},{action.Target.GetParameter(2)},{action.Target.GetParameter(3)},{action.Target.X},{action.Target.Y},{action.Target.Z},{action.Target.O},'{action.Comment.Replace("'", "''")}');");
+                }
+            }
+            txtSqlPreview.Text = sb.ToString();
         }
 
         private void Event_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -140,7 +224,6 @@ namespace AzerothEditor.Views
             {
                 _selectedEvent = ev;
                 _selectedAction = null;
-                txtStatus.Text = $"选中事件: {ev.Readable}";
                 if (e.ClickCount == 2) OpenEventEditor(ev);
             }
         }
@@ -151,7 +234,6 @@ namespace AzerothEditor.Views
             {
                 _selectedAction = action;
                 _selectedEvent = action.Parent;
-                txtStatus.Text = $"选中动作: {action.Readable}";
                 if (e.ClickCount == 2) OpenActionEditor(action);
             }
         }
@@ -170,7 +252,7 @@ namespace AzerothEditor.Views
             {
                 var ev = new SmartEvent(dlg.SelectedEventId) { Id = _nextEventId++, Chance = 100 };
                 _script.AddEvent(ev);
-                txtStatus.Text = $"新建事件: {ev.Readable}";
+                UpdateSqlPreview();
             }
         }
 
@@ -184,7 +266,7 @@ namespace AzerothEditor.Views
                 var source = new SmartSource(0);
                 var action = new SmartAction(dlg.SelectedActionId, source, target) { Parent = _selectedEvent };
                 _selectedEvent.Actions.Add(action);
-                txtStatus.Text = $"新建动作: {action.Readable}";
+                UpdateSqlPreview();
             }
         }
 
@@ -193,14 +275,14 @@ namespace AzerothEditor.Views
             if (_selectedAction != null && _selectedEvent != null)
             {
                 _selectedEvent.Actions.Remove(_selectedAction);
-                txtStatus.Text = "已删除动作";
                 _selectedAction = null;
+                UpdateSqlPreview();
             }
             else if (_selectedEvent != null && _script != null)
             {
                 _script.RemoveEvent(_selectedEvent);
-                txtStatus.Text = "已删除事件及其所有动作";
                 _selectedEvent = null;
+                UpdateSqlPreview();
             }
         }
 
@@ -214,7 +296,7 @@ namespace AzerothEditor.Views
                 ev.Flags = dlg.Flags;
                 for (int i = 0; i < 6 && i < dlg.Parameters.Count; i++)
                     ev.SetParameter(i, dlg.Parameters[i]);
-                txtStatus.Text = $"事件已更新: {ev.Readable}";
+                UpdateSqlPreview();
             }
         }
 
@@ -230,7 +312,7 @@ namespace AzerothEditor.Views
                 action.Target.Y = dlg.TargetY;
                 action.Target.Z = dlg.TargetZ;
                 action.Target.O = dlg.TargetO;
-                txtStatus.Text = $"动作已更新: {action.Readable}";
+                UpdateSqlPreview();
             }
         }
 
@@ -252,7 +334,6 @@ namespace AzerothEditor.Views
                     }
                 }
                 MessageBox.Show("保存成功！");
-                txtStatus.Text = "保存成功";
             }
             catch (Exception ex) { MessageBox.Show($"保存失败: {ex.Message}"); }
         }
@@ -298,5 +379,50 @@ namespace AzerothEditor.Views
         private int GetInt(DataRow r, string c) => r.Table.Columns.Contains(c) && r[c] != DBNull.Value ? Convert.ToInt32(r[c]) : 0;
         private float GetFloat(DataRow r, string c) => r.Table.Columns.Contains(c) && r[c] != DBNull.Value ? Convert.ToSingle(r[c]) : 0;
         private string GetString(DataRow r, string c) => r.Table.Columns.Contains(c) && r[c] != DBNull.Value ? r[c].ToString() ?? "" : "";
+
+        private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ClickCount == 2)
+            {
+                BtnMaximize_Click(sender, e);
+            }
+            else
+            {
+                DragMove();
+            }
+        }
+
+        private void BtnMinimize_Click(object sender, RoutedEventArgs e)
+        {
+            WindowState = WindowState.Minimized;
+        }
+
+        private void BtnMaximize_Click(object sender, RoutedEventArgs e)
+        {
+            if (_isMaximized)
+            {
+                WindowState = WindowState.Normal;
+                btnMaximize.Content = "☐";
+                _isMaximized = false;
+            }
+            else
+            {
+                WindowState = WindowState.Maximized;
+                btnMaximize.Content = "❐";
+                _isMaximized = true;
+            }
+        }
+
+        private void BtnClose_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
+        private void BtnHelp_Click(object sender, RoutedEventArgs e)
+        {
+            var helpWindow = new SaiHelpWindow();
+            helpWindow.Owner = this;
+            helpWindow.ShowDialog();
+        }
     }
 }

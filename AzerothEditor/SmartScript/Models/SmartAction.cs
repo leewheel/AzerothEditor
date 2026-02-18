@@ -66,23 +66,14 @@ namespace AzerothEditor.SmartScript.Models
 
         protected override string GenerateReadable()
         {
+            var cnName = SmartDataManager.Instance.GetCnReadableName(SmartType.SmartAction, Id);
+            if (!string.IsNullOrEmpty(cnName))
+            {
+                return $"Action {Id}({cnName})";
+            }
             var data = SmartDataManager.Instance.GetById(SmartType.SmartAction, Id);
             if (data == null) return $"Action {Id}";
-            var readable = data.Description;
-            if (DescriptionRules != null)
-            {
-                foreach (var rule in DescriptionRules)
-                    if (!string.IsNullOrEmpty(rule.Description)) { readable = rule.Description; break; }
-            }
-            readable = FormatReadable(readable);
-            readable = readable.Replace("{target}", $"[s]{Target.Readable}[/s]");
-            readable = readable.Replace("{source}", $"[s]{Source.Readable}[/s]");
-            readable = readable.Replace("{target_x}", Target.X.ToString("F2"));
-            readable = readable.Replace("{target_y}", Target.Y.ToString("F2"));
-            readable = readable.Replace("{target_z}", Target.Z.ToString("F2"));
-            readable = readable.Replace("{target_o}", Target.O.ToString("F2"));
-            readable = readable.Replace("{comment}", Comment);
-            return readable;
+            return $"Action {Id}({data.NameReadable})";
         }
 
         public SmartAction Copy()

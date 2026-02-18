@@ -1,125 +1,293 @@
 <Window x:Class="AzerothEditor.Views.SmartScriptEditorWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="SAI 高级编辑器" Height="900" Width="1400"
-        Background="#050A14" WindowStartupLocation="CenterScreen"
+        Height="750" Width="1200"
+        WindowStyle="None" ResizeMode="CanResize"
+        AllowsTransparency="True"
+        Background="#1E1E1E" 
+        WindowStartupLocation="CenterScreen"
         FontFamily="Consolas, Microsoft YaHei">
-    <Grid>
-        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-        
-        <Border Grid.Row="0" Background="#0A1428" BorderBrush="#00FFFF" BorderThickness="0,0,0,2" Padding="10">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="EntryOrGuid:" Foreground="#00FFFF" VerticalAlignment="Center" Margin="0,0,5,0" FontWeight="Bold"/>
-                <TextBox x:Name="txtEntryOrGuid" Width="100" Style="{StaticResource SciFiTextBox}" Height="28" Margin="0,0,10,0"/>
-                <TextBlock Text="SourceType:" Foreground="#00FFFF" VerticalAlignment="Center" Margin="0,0,5,0" FontWeight="Bold"/>
-                <ComboBox x:Name="cboSourceType" Width="120" Height="28" Style="{StaticResource SciFiComboBox}" Margin="0,0,20,0">
-                    <ComboBoxItem Content="Creature (0)" Tag="0" IsSelected="True"/>
-                    <ComboBoxItem Content="GameObject (1)" Tag="1"/>
-                    <ComboBoxItem Content="AreaTrigger (2)" Tag="2"/>
-                </ComboBox>
-                <Button x:Name="btnLoad" Content="加载" Style="{StaticResource SciFiButton}" Height="32" Width="80" Click="BtnLoad_Click"/>
-                <Button x:Name="btnSave" Content="保存" Style="{StaticResource SciFiButton}" Height="32" Width="80" Margin="10,0,0,0" Click="BtnSave_Click"/>
-                <Button x:Name="btnGenerateSql" Content="生成SQL" Style="{StaticResource SciFiButton}" Height="32" Width="100" Margin="10,0,0,0" Click="BtnGenerateSql_Click"/>
-                <Button x:Name="btnNewEvent" Content="新建事件" Style="{StaticResource SciFiButton}" Height="32" Width="100" Margin="20,0,0,0" Click="BtnNewEvent_Click"/>
-                <Button x:Name="btnNewAction" Content="新建动作" Style="{StaticResource SciFiButton}" Height="32" Width="100" Margin="10,0,0,0" Click="BtnNewAction_Click"/>
-                <Button x:Name="btnDelete" Content="删除" Style="{StaticResource SciFiButton}" Height="32" Width="80" Margin="10,0,0,0" Click="BtnDelete_Click"/>
-            </StackPanel>
-        </Border>
-
-        <Border Grid.Row="1" Background="#0A0F1A" BorderBrush="#1A3A5A" BorderThickness="0,0,0,1" Padding="10,5">
-            <TextBlock x:Name="txtScriptName" Foreground="#FD0" FontSize="14" FontWeight="Bold"/>
-        </Border>
-
-        <Grid Grid.Row="2">
-            <Grid.ColumnDefinitions><ColumnDefinition Width="280"/><ColumnDefinition Width="5"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Window.Resources>
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="#3C3C3C"/>
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+            <Setter Property="BorderBrush" Value="#555555"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition MaxWidth="22" Width="22"/>
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="BackgroundBorder" Grid.ColumnSpan="2" 
+                                    Background="{TemplateBinding Background}" 
+                                    BorderBrush="{TemplateBinding BorderBrush}" 
+                                    BorderThickness="{TemplateBinding BorderThickness}" 
+                                    CornerRadius="3">
+                            </Border>
+                            <ContentPresenter Grid.Column="0" Margin="8,0,0,0"
+                                  Content="{TemplateBinding SelectionBoxItem}"
+                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                  ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                  VerticalAlignment="Center" HorizontalAlignment="Left"
+                                  IsHitTestVisible="false" SnapsToDevicePixels="true"/>
+                            <ToggleButton Grid.ColumnSpan="2" Background="Transparent" BorderThickness="0" 
+                                  IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="Transparent">
+                                            <Path x:Name="Arrow" Data="M 0 0 L 4 4 L 8 0 Z" Fill="#CCCCCC" 
+                                          HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <Popup x:Name="PART_Popup" 
+                                           AllowsTransparency="true" 
+                                           Grid.ColumnSpan="2" 
+                                           IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" 
+                                           Placement="Bottom" 
+                                           PopupAnimation="Slide">
+                                <Border x:Name="DropDownBorder" 
+                                        Background="#2D2D30" BorderBrush="#555555" 
+                                        BorderThickness="1" 
+                                        MinWidth="{Binding ActualWidth, ElementName=BackgroundBorder}"
+                                        MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                        CornerRadius="0,0,3,3" 
+                                        Margin="0,2,0,0"
+                                        SnapsToDevicePixels="True">
+                                    <ScrollViewer Margin="2" Foreground="{TemplateBinding Foreground}">
+                                        <ItemsPresenter SnapsToDevicePixels="True" KeyboardNavigation.DirectionalNavigation="Contained" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Background" Value="#2D2D30"/>
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="ItemBorder" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#0E639C"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#1E3A5F"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Border BorderBrush="#00FFFF" BorderThickness="1" CornerRadius="5" Background="#1E1E1E">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="180"/>
+            </Grid.RowDefinitions>
             
-            <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#00FFFF" ShowsPreview="True"/>
-            
-            <Border Grid.Column="0" Style="{StaticResource GlowBorder}" Padding="5">
+            <Border Grid.Row="0" Background="#2D2D30" 
+                    MouseLeftButtonDown="TitleBar_MouseLeftButtonDown"
+                    BorderBrush="#007ACC" BorderThickness="0,0,0,1">
                 <Grid>
-                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                    <TextBlock Grid.Row="0" Text="脚本结构" Foreground="#00FFFF" FontSize="14" FontWeight="Bold" Margin="5,0,0,5"/>
-                    <TreeView x:Name="tvScript" Grid.Row="1" Background="#050A14" Foreground="#DCF0FF" BorderBrush="#00FFFF" BorderThickness="1" 
-                              VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling"
-                              SelectedItemChanged="tvScript_SelectedItemChanged">
-                        <TreeView.ItemTemplate>
-                            <HierarchicalDataTemplate ItemsSource="{Binding Actions}">
-                                <HierarchicalDataTemplate.ItemTemplate>
-                                    <DataTemplate>
-                                        <TextBlock>
-                                            <Run Text="[A] " Foreground="#2196F3" FontWeight="Bold"/>
-                                            <Run Text="{Binding Readable, Mode=OneWay}" Foreground="#DCF0FF"/>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </HierarchicalDataTemplate.ItemTemplate>
-                                <TextBlock>
-                                    <Run Text="[E] " Foreground="#4CAF50" FontWeight="Bold"/>
-                                    <Run Text="{Binding Readable, Mode=OneWay}" Foreground="#DCF0FF"/>
-                                </TextBlock>
-                            </HierarchicalDataTemplate>
-                        </TreeView.ItemTemplate>
-                    </TreeView>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                        <TextBlock Text="SAI Editor" Foreground="#007ACC" FontSize="14" FontWeight="Bold"/>
+                        <TextBlock x:Name="txtScriptName" Foreground="#9CDCFE" FontSize="13" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button x:Name="btnMinimize" Content="─" Width="40" Height="40" 
+                                Background="Transparent" Foreground="#CCCCCC" BorderThickness="0" 
+                                Click="BtnMinimize_Click" Cursor="Hand"/>
+                        <Button x:Name="btnMaximize" Content="☐" Width="40" Height="40" 
+                                Background="Transparent" Foreground="#CCCCCC" BorderThickness="0" 
+                                Click="BtnMaximize_Click" Cursor="Hand"/>
+                        <Button x:Name="btnClose" Content="✕" Width="40" Height="40" 
+                                Background="Transparent" Foreground="#CCCCCC" BorderThickness="0" 
+                                Click="BtnClose_Click" Cursor="Hand"/>
+                    </StackPanel>
                 </Grid>
             </Border>
-
-            <Border Grid.Column="2" Style="{StaticResource GlowBorder}" Padding="5">
-                <ListBox x:Name="lbScript" Background="Transparent" BorderThickness="0"
-                         VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling"
-                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel Margin="0,0,0,10">
-                                <Border Background="#1A2A3A" BorderBrush="#4CAF50" BorderThickness="2" CornerRadius="5" Padding="8,5" Margin="0,0,0,2"
-                                        MouseLeftButtonDown="Event_MouseLeftButtonDown" Tag="{Binding}" Cursor="Hand">
-                                    <StackPanel>
-                                        <TextBlock FontSize="12" TextWrapping="Wrap">
-                                            <Run Text="[EVENT] " Foreground="#4CAF50" FontWeight="Bold"/>
-                                            <Run Text="{Binding Readable, Mode=OneWay}" Foreground="#DCF0FF"/>
-                                        </TextBlock>
-                                        <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
-                                            <Border Background="#2A3A4A" CornerRadius="3" Padding="5,1" Margin="0,0,5,0">
-                                                <TextBlock FontSize="10"><Run Text="Chance: "/><Run Text="{Binding Chance}" Foreground="#FD0"/></TextBlock>
-                                            </Border>
-                                            <Border Background="#2A3A4A" CornerRadius="3" Padding="5,1">
-                                                <TextBlock FontSize="10"><Run Text="Phases: "/><Run Text="{Binding Phases}" Foreground="#0FF"/></TextBlock>
-                                            </Border>
-                                        </StackPanel>
-                                    </StackPanel>
-                                </Border>
-                                <ItemsControl ItemsSource="{Binding Actions}" Margin="25,2,0,0">
-                                    <ItemsControl.ItemTemplate>
+            
+            <Border Grid.Row="1" Background="#252526" Padding="8,5" BorderBrush="#3C3C3C" BorderThickness="0,0,0,1">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="EntryOrGuid:" Foreground="#9CDCFE" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox x:Name="txtEntryOrGuid" Width="80" Height="24" Background="#3C3C3C" 
+                            Foreground="#CCCCCC" BorderBrush="#555555" BorderThickness="1" Padding="5,2"/>
+                    <TextBlock Text="SourceType:" Foreground="#9CDCFE" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                    <ComboBox x:Name="cboSourceType" Width="120" Height="24" Background="#3C3C3C" 
+                              Foreground="#CCCCCC" BorderBrush="#555555" BorderThickness="1">
+                        <ComboBoxItem Content="Creature (0)" Tag="0" IsSelected="True"/>
+                        <ComboBoxItem Content="GameObject (1)" Tag="1"/>
+                        <ComboBoxItem Content="AreaTrigger (2)" Tag="2"/>
+                    </ComboBox>
+                    <Button x:Name="btnLoad" Content="Load" Width="70" Height="24" Margin="10,0,0,0" 
+                            Background="#0E639C" Foreground="White" BorderThickness="0" Padding="5,0" 
+                            Click="BtnLoad_Click" Cursor="Hand"/>
+                    <Button x:Name="btnSave" Content="Save" Width="70" Height="24" Margin="5,0,0,0" 
+                            Background="#0E639C" Foreground="White" BorderThickness="0" Padding="5,0" 
+                            Click="BtnSave_Click" Cursor="Hand"/>
+                    <Button x:Name="btnGenerateSql" Content="SQL" Width="50" Height="24" Margin="5,0,0,0" 
+                            Background="#68217A" Foreground="White" BorderThickness="0" Padding="5,0" 
+                            Click="BtnGenerateSql_Click" Cursor="Hand"/>
+                    <Separator Width="1" Margin="10,0" Background="#555"/>
+                    <Button x:Name="btnNewEvent" Content="+ Event" Width="80" Height="24" Margin="5,0,0,0" 
+                            Background="#4CAF50" Foreground="White" BorderThickness="0" Padding="5,0" 
+                            Click="BtnNewEvent_Click" Cursor="Hand"/>
+                    <Button x:Name="btnNewAction" Content="+ Action" Width="80" Height="24" Margin="5,0,0,0" 
+                            Background="#2196F3" Foreground="White" BorderThickness="0" Padding="5,0" 
+                            Click="BtnNewAction_Click" Cursor="Hand"/>
+                    <Button x:Name="btnDelete" Content="Delete" Width="70" Height="24" Margin="5,0,0,0" 
+                            Background="#D32F2F" Foreground="White" BorderThickness="0" Padding="5,0" 
+                            Click="BtnDelete_Click" Cursor="Hand"/>
+                    <Button x:Name="btnHelp" Content="?" Width="28" Height="24" Margin="15,0,0,0" 
+                            Background="#FF9800" Foreground="White" BorderThickness="0" Padding="5,0" 
+                            Click="BtnHelp_Click" Cursor="Hand" FontWeight="Bold" FontSize="14"/>
+                </StackPanel>
+            </Border>
+            
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition Width="5"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <GridSplitter Grid.Column="1" Width="5" Background="#555" ShowsPreview="True"/>
+                
+                <Border Grid.Column="0" Background="#252526">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" Background="#2D2D30" Padding="10,5" BorderBrush="#3C3C3C" BorderThickness="0,0,0,1">
+                            <TextBlock Text="Script Structure" Foreground="#9CDCFE" FontWeight="Bold"/>
+                        </Border>
+                        <TreeView x:Name="tvScript" Grid.Row="1" Background="#1E1E1E" Foreground="#CCCCCC" 
+                                  BorderThickness="0" 
+                                  VirtualizingStackPanel.IsVirtualizing="True" 
+                                  VirtualizingStackPanel.VirtualizationMode="Recycling"
+                                  SelectedItemChanged="tvScript_SelectedItemChanged">
+                            <TreeView.ItemTemplate>
+                                <HierarchicalDataTemplate ItemsSource="{Binding Actions}">
+                                    <HierarchicalDataTemplate.ItemTemplate>
                                         <DataTemplate>
-                                            <Border Background="#1A2A3A" BorderBrush="#2196F3" BorderThickness="2" CornerRadius="5" Padding="8,4" Margin="0,0,0,2"
-                                                    MouseLeftButtonDown="Action_MouseLeftButtonDown" Tag="{Binding}" Cursor="Hand">
-                                                <StackPanel>
-                                                    <TextBlock FontSize="11" TextWrapping="Wrap">
-                                                        <Run Text="[ACTION] " Foreground="#2196F3" FontWeight="Bold"/>
-                                                        <Run Text="{Binding Readable, Mode=OneWay}" Foreground="#DCF0FF"/>
-                                                    </TextBlock>
-                                                    <TextBlock FontSize="10" Margin="0,2,0,0">
-                                                        <Run Text="Target: " Foreground="#888"/>
-                                                        <Run Text="{Binding Target.Readable, Mode=OneWay}" Foreground="#9C27B0"/>
-                                                    </TextBlock>
-                                                </StackPanel>
-                                            </Border>
+                                            <TextBlock>
+                                                <Run Text="[A] " Foreground="#569CD6" FontWeight="Bold"/>
+                                                <Run Text="{Binding Readable, Mode=OneWay}" Foreground="#CCCCCC"/>
+                                            </TextBlock>
                                         </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </StackPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
+                                    </HierarchicalDataTemplate.ItemTemplate>
+                                    <TextBlock>
+                                        <Run Text="[E] " Foreground="#4EC9B0" FontWeight="Bold"/>
+                                        <Run Text="{Binding Readable, Mode=OneWay}" Foreground="#CCCCCC"/>
+                                    </TextBlock>
+                                </HierarchicalDataTemplate>
+                            </TreeView.ItemTemplate>
+                        </TreeView>
+                    </Grid>
+                </Border>
+                
+                <Border Grid.Column="2" Background="#1E1E1E">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ListBox x:Name="lbScript" Background="Transparent" BorderThickness="0" 
+                                 VirtualizingStackPanel.IsVirtualizing="True" 
+                                 VirtualizingStackPanel.VirtualizationMode="Recycling"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,0,0,8">
+                                        <Border Background="#2D2D30" BorderBrush="#4EC9B0" BorderThickness="2" CornerRadius="3" Padding="8,6" Margin="0,0,0,2"
+                                                MouseLeftButtonDown="Event_MouseLeftButtonDown" Tag="{Binding}" Cursor="Hand">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock FontSize="13" TextWrapping="Wrap">
+                                                        <Run Text="{Binding Readable, Mode=OneWay}" Foreground="#CCCCCC"/>
+                                                    </TextBlock>
+                                                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                                        <Border Background="#3C3C3C" CornerRadius="2" Padding="4,1" Margin="0,0,5,0">
+                                                            <TextBlock FontSize="11" Foreground="#CCCCCC">
+                                                                <Run Text="Chance: "/>
+                                                                <Run Text="{Binding Chance}" Foreground="#DCDCAA"/>
+                                                            </TextBlock>
+                                                        </Border>
+                                                        <Border Background="#3C3C3C" CornerRadius="2" Padding="4,1">
+                                                            <TextBlock FontSize="11" Foreground="#CCCCCC">
+                                                                <Run Text="Phases: "/>
+                                                                <Run Text="{Binding Phases}" Foreground="#9CDCFE"/>
+                                                            </TextBlock>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                        <ItemsControl ItemsSource="{Binding Actions}" Margin="20,2,0,0">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="#2D2D30" BorderBrush="#569CD6" BorderThickness="2" CornerRadius="3" Padding="8,5" Margin="0,0,0,2"
+                                                            MouseLeftButtonDown="Action_MouseLeftButtonDown" Tag="{Binding}" Cursor="Hand">
+                                                        <StackPanel>
+                                                            <TextBlock FontSize="12" TextWrapping="Wrap">
+                                                                <Run Text="{Binding Readable, Mode=OneWay}" Foreground="#CCCCCC"/>
+                                                            </TextBlock>
+                                                            <TextBlock FontSize="11" Margin="0,3,0,0">
+                                                                <Run Text="→ " Foreground="#888"/>
+                                                                <Run Text="{Binding Target.Readable, Mode=OneWay}" Foreground="#C586C0"/>
+                                                            </TextBlock>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+            
+            <Border Grid.Row="3" Background="#252526" BorderBrush="#3C3C3C" BorderThickness="0,1,0,0" Padding="5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Background="#2D2D30" Padding="5,3" BorderBrush="#3C3C3C" BorderThickness="0,0,0,1">
+                        <TextBlock Text="SQL Preview" Foreground="#DCDCAA" FontSize="11" FontWeight="Bold"/>
+                    </Border>
+                    <TextBox x:Name="txtSqlPreview" Grid.Row="1" Background="#1E1E1E" Foreground="#6A9955" 
+                             BorderThickness="0" FontFamily="Consolas" FontSize="11" IsReadOnly="True"
+                             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                             TextWrapping="NoWrap" AcceptsReturn="True"/>
+                </Grid>
             </Border>
         </Grid>
-
-        <Border Grid.Row="3" Background="#0A1428" BorderBrush="#00FFFF" BorderThickness="0,1,0,0" Padding="10">
-            <Grid>
-                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <TextBlock x:Name="txtStatus" Grid.Column="0" Foreground="#888" FontSize="12" VerticalAlignment="Center"/>
-                <TextBlock Grid.Column="1" Foreground="#555" FontSize="11" VerticalAlignment="Center">
-                    双击编辑 | Ctrl+N 新建动作 | Delete 删除
-                </TextBlock>
-            </Grid>
-        </Border>
-    </Grid>
+    </Border>
 </Window>

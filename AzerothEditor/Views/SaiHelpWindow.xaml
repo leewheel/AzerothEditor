@@ -1,0 +1,513 @@
+<Window x:Class="AzerothEditor.Views.SaiHelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SmartAI 帮助文档" Height="700" Width="900"
+        WindowStyle="None" ResizeMode="CanResize"
+        AllowsTransparency="True"
+        Background="#1E1E1E" 
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Microsoft YaHei, Consolas">
+    <Border BorderBrush="#007ACC" BorderThickness="1" CornerRadius="5" Background="#1E1E1E">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            
+            <Border Grid.Row="0" Background="#2D2D30" 
+                    MouseLeftButtonDown="TitleBar_MouseLeftButtonDown"
+                    BorderBrush="#007ACC" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBlock Grid.Column="0" Text="SmartAI 帮助文档" Foreground="#007ACC" FontSize="14" FontWeight="Bold" 
+                               VerticalAlignment="Center" Margin="15,0,0,0"/>
+                    
+                    <Button x:Name="btnClose" Grid.Column="1" Content="✕" Width="40" Height="40" 
+                            Background="Transparent" Foreground="#CCCCCC" BorderThickness="0" 
+                            Click="BtnClose_Click" Cursor="Hand"/>
+                </Grid>
+            </Border>
+            
+            <TabControl Grid.Row="1" Background="#252526" BorderThickness="0" Padding="0">
+                <TabItem Header="概述" Background="#2D2D30" Foreground="#CCCCCC" BorderThickness="0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="15">
+                        <StackPanel>
+                            <TextBlock Text="SmartAI (smart_scripts) 概述" Foreground="#4EC9B0" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                            
+                            <Border Background="#2D2D30" BorderBrush="#3C3C3C" BorderThickness="1" CornerRadius="5" Padding="15" Margin="0,0,0,15">
+                                <TextBlock Foreground="#CCCCCC" TextWrapping="Wrap" FontSize="13">
+                                    smart_scripts 表用于在 SQL 中编写脚本。重要的是分析触发动作执行的事件，以及目标对象。
+                                    优势是不需要编译，添加记录后重启服务器即可看到变化。
+                                </TextBlock>
+                            </Border>
+                            
+                            <TextBlock Text="表结构字段说明" Foreground="#DCDCAA" FontSize="16" FontWeight="Bold" Margin="0,10,0,10"/>
+                            
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                
+                                <Border Grid.Row="0" Grid.Column="0" Background="#3C3C3C" Padding="8,5"><TextBlock Text="字段名" Foreground="#4EC9B0" FontWeight="Bold"/></Border>
+                                <Border Grid.Row="0" Grid.Column="1" Background="#3C3C3C" Padding="8,5"><TextBlock Text="类型" Foreground="#4EC9B0" FontWeight="Bold"/></Border>
+                                <Border Grid.Row="0" Grid.Column="2" Background="#3C3C3C" Padding="8,5"><TextBlock Text="说明" Foreground="#4EC9B0" FontWeight="Bold"/></Border>
+                                
+                                <Border Grid.Row="1" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="entryorguid" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="1" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="INT" Foreground="#CE9178"/></Border>
+                                <Border Grid.Row="1" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="生物/游戏对象的Entry或GUID（正数为Entry，负数为GUID）" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="2" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="source_type" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="2" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="TINYINT" Foreground="#CE9178"/></Border>
+                                <Border Grid.Row="2" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="源类型：0=生物, 1=游戏对象, 2=区域触发器, 9=定时动作列表" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="3" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="id" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="3" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="SMALLINT" Foreground="#CE9178"/></Border>
+                                <Border Grid.Row="3" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="递增ID（0, 1, 2...），绑定到每个entryorguid和source_type" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="4" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="link" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="4" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="SMALLINT" Foreground="#CE9178"/></Border>
+                                <Border Grid.Row="4" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="简单事件链接：如果id=0且link=1，则id=1只有在id=0触发后才能执行" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="5" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="event_type" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="5" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="TINYINT" Foreground="#CE9178"/></Border>
+                                <Border Grid.Row="5" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="事件类型（见事件类型选项卡）" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="6" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="action_type" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="6" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="TINYINT" Foreground="#CE9178"/></Border>
+                                <Border Grid.Row="6" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="动作类型（见动作类型选项卡）" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="7" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="target_type" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="7" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="TINYINT" Foreground="#CE9178"/></Border>
+                                <Border Grid.Row="7" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="目标类型（见目标类型选项卡）" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                            </Grid>
+                            
+                            <TextBlock Text="事件阶段 (event_phase_mask)" Foreground="#DCDCAA" FontSize="16" FontWeight="Bold" Margin="0,20,0,10"/>
+                            <TextBlock Foreground="#CCCCCC" TextWrapping="Wrap" Margin="0,0,0,10">
+                                脚本默认在阶段0。共有13个阶段（0-12）。使用 SMART_ACTION_INC_PHASE 或 SMART_ACTION_SET_PHASE 来切换阶段。
+                            </TextBlock>
+                            
+                            <TextBlock Text="事件几率 (event_chance)" Foreground="#DCDCAA" FontSize="16" FontWeight="Bold" Margin="0,10,0,10"/>
+                            <TextBlock Foreground="#CCCCCC" TextWrapping="Wrap">
+                                事件发生的概率百分比（0-100）。例如设置为50，则事件大约有一半的时间会发生。
+                            </TextBlock>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+                
+                <TabItem Header="事件类型" Background="#2D2D30" Foreground="#CCCCCC" BorderThickness="0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="15">
+                        <StackPanel>
+                            <TextBlock Text="常用事件类型 (Event Types)" Foreground="#4EC9B0" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                            
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="200"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <Border Grid.Column="0" Background="#3C3C3C" Padding="8,5"><TextBlock Text="ID" Foreground="#4EC9B0" FontWeight="Bold"/></Border>
+                                <Border Grid.Column="1" Background="#3C3C3C" Padding="8,5"><TextBlock Text="名称" Foreground="#4EC9B0" FontWeight="Bold"/></Border>
+                                <Border Grid.Column="2" Background="#3C3C3C" Padding="8,5"><TextBlock Text="说明" Foreground="#4EC9B0" FontWeight="Bold"/></Border>
+                            </Grid>
+                            
+                            <ItemsControl>
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,1,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="60"/>
+                                                <ColumnDefinition Width="200"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Background="#1E1E1E" Padding="8,5">
+                                                <TextBlock Text="{Binding Id}" Foreground="#9CDCFE"/>
+                                            </Border>
+                                            <Border Grid.Column="1" Background="#1E1E1E" Padding="8,5">
+                                                <TextBlock Text="{Binding Name}" Foreground="#DCDCAA"/>
+                                            </Border>
+                                            <Border Grid.Column="2" Background="#1E1E1E" Padding="8,5">
+                                                <TextBlock Text="{Binding Description}" Foreground="#CCCCCC" TextWrapping="Wrap"/>
+                                            </Border>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                                <ItemsControl.ItemsSource>
+                                    <x:Array Type="sys:String" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                                        <!-- 这里用简单的方式显示 -->
+                                    </x:Array>
+                                </ItemsControl.ItemsSource>
+                            </ItemsControl>
+                            
+                            <Grid Margin="0,5,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="200"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                
+                                <Border Grid.Row="0" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="0" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="0" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="每X秒（战斗中）" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="0" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="战斗中，初始param1到param2秒后触发，之后每param1到param2秒重复" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="1" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="1" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="1" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="每X秒（战斗外）" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="1" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="非战斗状态下，每param1到param2秒触发" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="2" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="2" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="2" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="死亡" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="2" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="生物死亡时触发" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="3" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="3" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="3" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="闪避" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="3" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="生物进入闪避模式时触发" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="4" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="4" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="4" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="生命值百分比" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="4" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="生命值在param1%到param2%之间时触发" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="5" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="5" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="5" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="法力值百分比" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="5" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="法力值在param1%到param2%之间时触发" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="6" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="6" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="6" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="进入战斗" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="6" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="生物进入战斗时触发" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="7" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="7" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="7" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="离开战斗" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="7" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="生物离开战斗时触发" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="8" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="8" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="8" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="被攻击" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="8" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="生物被攻击时触发" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="9" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="9" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="9" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="被法术击中" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="9" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="被param1法术击中时触发" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="10" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="10" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="10" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="被杀死" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="10" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="生物被杀死时触发" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="11" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="11" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="11" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="目标生命值百分比" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="11" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="目标生命值在param1%到param2%之间时触发" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="12" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="12" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="12" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="目标被杀死" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="12" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="目标被杀死时触发" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="13" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="13" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="13" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="被召唤" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="13" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="生物被召唤时触发" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="14" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="14" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="14" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="接受对话" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="14" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="玩家与生物对话时触发（param1=menu_id）" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+                
+                <TabItem Header="动作类型" Background="#2D2D30" Foreground="#CCCCCC" BorderThickness="0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="15">
+                        <StackPanel>
+                            <TextBlock Text="常用动作类型 (Action Types)" Foreground="#4EC9B0" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                            
+                            <Grid Margin="0,5,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="200"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                
+                                <Border Grid.Row="0" Grid.Column="0" Background="#3C3C3C" Padding="8,5"><TextBlock Text="ID" Foreground="#4EC9B0" FontWeight="Bold"/></Border>
+                                <Border Grid.Row="0" Grid.Column="1" Background="#3C3C3C" Padding="8,5"><TextBlock Text="名称" Foreground="#4EC9B0" FontWeight="Bold"/></Border>
+                                <Border Grid.Row="0" Grid.Column="2" Background="#3C3C3C" Padding="8,5"><TextBlock Text="说明" Foreground="#4EC9B0" FontWeight="Bold"/></Border>
+                                
+                                <Border Grid.Row="1" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="0" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="1" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="无操作" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="1" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="不执行任何操作" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="2" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="1" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="2" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="说话" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="2" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="param1=文本ID, param2=范围, param3=语言ID" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="3" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="2" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="3" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="设置 faction" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="3" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="param1=faction ID" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="4" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="3" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="4" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="施放法术" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="4" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="param1=法术ID, param2=目标类型, param3=施法标志" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="5" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="4" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="5" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="播放声音" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="5" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="param1=声音ID, param2=范围" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="6" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="5" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="6" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="播放表情" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="6" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="param1=表情ID" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="7" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="6" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="7" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="死亡" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="7" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="让生物死亡" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="8" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="7" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="8" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="消失" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="8" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="让生物消失" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="9" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="8" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="9" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="召唤生物" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="9" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="param1=生物Entry, param2=持续时间(毫秒), param3=召唤类型" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="10" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="9" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="10" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="自杀" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="10" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="让生物自杀" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="11" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="10" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="11" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="设置装备" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="11" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="param1=装备模板ID" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="12" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="11" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="12" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="发送事件" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="12" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="param1=事件ID" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="13" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="12" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="13" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="攻击停止" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="13" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="停止攻击目标" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="14" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="13" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="14" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="攻击开始" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="14" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="开始攻击目标" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="15" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="14" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="15" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="跟随" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="15" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="跟随目标" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="16" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="15" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="16" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="随机移动" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="16" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="让生物随机移动" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="17" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="16" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="17" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="设置阶段" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="17" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="param1=阶段ID（0-12）" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="18" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="17" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="18" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="增加阶段" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="18" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="param1=增加的阶段数（可正可负）" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="19" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="18" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="19" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="召唤游戏对象" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="19" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="param1=游戏对象Entry, param2=持续时间(毫秒)" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+                
+                <TabItem Header="目标类型" Background="#2D2D30" Foreground="#CCCCCC" BorderThickness="0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="15">
+                        <StackPanel>
+                            <TextBlock Text="常用目标类型 (Target Types)" Foreground="#4EC9B0" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                            
+                            <Grid Margin="0,5,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="200"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                
+                                <Border Grid.Row="0" Grid.Column="0" Background="#3C3C3C" Padding="8,5"><TextBlock Text="ID" Foreground="#4EC9B0" FontWeight="Bold"/></Border>
+                                <Border Grid.Row="0" Grid.Column="1" Background="#3C3C3C" Padding="8,5"><TextBlock Text="名称" Foreground="#4EC9B0" FontWeight="Bold"/></Border>
+                                <Border Grid.Row="0" Grid.Column="2" Background="#3C3C3C" Padding="8,5"><TextBlock Text="说明" Foreground="#4EC9B0" FontWeight="Bold"/></Border>
+                                
+                                <Border Grid.Row="1" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="0" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="1" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="无目标" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="1" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="没有目标" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="2" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="1" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="2" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="自己" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="2" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="目标为自己" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="3" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="2" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="3" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="当前目标" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="3" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="当前威胁目标" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="4" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="3" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="4" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="施法者" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="4" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="触发事件的原始施法者" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="5" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="4" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="5" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="敌对单位" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="5" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="param1=距离, param2=是否包括玩家" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="6" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="5" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="6" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="友方单位" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="6" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="param1=距离, param2=是否包括玩家" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="7" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="6" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="7" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="最近玩家" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="7" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="param1=距离" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="8" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="7" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="8" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="最近生物" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="8" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="param1=距离, param2=生物Entry（0=任意）" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="9" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="8" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="9" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="最近游戏对象" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="9" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="param1=距离, param2=游戏对象Entry（0=任意）" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="10" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="9" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="10" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="随机玩家" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="10" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="param1=距离" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="11" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="10" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="11" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="随机敌对单位" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="11" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="param1=距离" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="12" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="11" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="12" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="随机友方单位" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="12" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="param1=距离" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="13" Grid.Column="0" Background="#252526" Padding="8,5"><TextBlock Text="12" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="13" Grid.Column="1" Background="#252526" Padding="8,5"><TextBlock Text="位置" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="13" Grid.Column="2" Background="#252526" Padding="8,5"><TextBlock Text="使用 target_x, target_y, target_z, target_o 坐标" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                                
+                                <Border Grid.Row="14" Grid.Column="0" Background="#1E1E1E" Padding="8,5"><TextBlock Text="13" Foreground="#9CDCFE"/></Border>
+                                <Border Grid.Row="14" Grid.Column="1" Background="#1E1E1E" Padding="8,5"><TextBlock Text="玩家距离" Foreground="#DCDCAA"/></Border>
+                                <Border Grid.Row="14" Grid.Column="2" Background="#1E1E1E" Padding="8,5"><TextBlock Text="param1=距离内的所有玩家" Foreground="#CCCCCC" TextWrapping="Wrap"/></Border>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+                
+                <TabItem Header="示例" Background="#2D2D30" Foreground="#CCCCCC" BorderThickness="0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="15">
+                        <StackPanel>
+                            <TextBlock Text="常用示例" Foreground="#4EC9B0" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                            
+                            <TextBlock Text="示例1：生物每5-10秒说话" Foreground="#DCDCAA" FontSize="14" FontWeight="Bold" Margin="0,10,0,5"/>
+                            <Border Background="#1E1E1E" BorderBrush="#3C3C3C" BorderThickness="1" CornerRadius="5" Padding="10" Margin="0,0,0,15">
+                                <TextBlock Foreground="#6A9955" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap">
+                                    -- Event 0: 每5-10秒触发（战斗中）<LineBreak/>
+                                    -- Action 1: 说话（文本ID=1）<LineBreak/><LineBreak/>
+                                    INSERT INTO smart_scripts VALUES<LineBreak/>
+                                    (12345, 0, 0, 0, 0, 0, 100, 0, 5000, 10000, 5000, 10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, '生物说话');
+                                </TextBlock>
+                            </Border>
+                            
+                            <TextBlock Text="示例2：生物生命值低于50%时施放治疗法术" Foreground="#DCDCAA" FontSize="14" FontWeight="Bold" Margin="0,10,0,5"/>
+                            <Border Background="#1E1E1E" BorderBrush="#3C3C3C" BorderThickness="1" CornerRadius="5" Padding="10" Margin="0,0,0,15">
+                                <TextBlock Foreground="#6A9955" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap">
+                                    -- Event 4: 生命值百分比（0-50%）<LineBreak/>
+                                    -- Action 3: 施放法术（法术ID=2054，目标为自己）<LineBreak/><LineBreak/>
+                                    INSERT INTO smart_scripts VALUES<LineBreak/>
+                                    (12345, 0, 0, 0, 4, 0, 100, 0, 0, 50, 0, 0, 0, 0, 0, 11, 2054, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, '生命值低时治疗');
+                                </TextBlock>
+                            </Border>
+                            
+                            <TextBlock Text="示例3：生物死亡时召唤另一个生物" Foreground="#DCDCAA" FontSize="14" FontWeight="Bold" Margin="0,10,0,5"/>
+                            <Border Background="#1E1E1E" BorderBrush="#3C3C3C" BorderThickness="1" CornerRadius="5" Padding="10" Margin="0,0,0,15">
+                                <TextBlock Foreground="#6A9955" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap">
+                                    -- Event 2: 死亡<LineBreak/>
+                                    -- Action 8: 召唤生物（Entry=54321，持续60秒）<LineBreak/><LineBreak/>
+                                    INSERT INTO smart_scripts VALUES<LineBreak/>
+                                    (12345, 0, 0, 0, 2, 0, 100, 0, 0, 0, 0, 0, 0, 0, 0, 12, 54321, 60000, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, '死亡时召唤');
+                                </TextBlock>
+                            </Border>
+                            
+                            <TextBlock Text="示例4：使用链接执行多个动作" Foreground="#DCDCAA" FontSize="14" FontWeight="Bold" Margin="0,10,0,5"/>
+                            <Border Background="#1E1E1E" BorderBrush="#3C3C3C" BorderThickness="1" CornerRadius="5" Padding="10" Margin="0,0,0,15">
+                                <TextBlock Foreground="#6A9955" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap">
+                                    -- ID 0: 进入战斗时说话，链接到ID 1<LineBreak/>
+                                    -- ID 1: 链接事件，播放声音<LineBreak/><LineBreak/>
+                                    INSERT INTO smart_scripts VALUES<LineBreak/>
+                                    (12345, 0, 0, 1, 4, 0, 100, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, '进入战斗说话'),<LineBreak/>
+                                    (12345, 0, 1, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 0, 4, 1234, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, '播放声音');
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </Border>
+</Window>

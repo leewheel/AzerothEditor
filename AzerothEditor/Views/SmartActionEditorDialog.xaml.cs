@@ -11,7 +11,13 @@ namespace AzerothEditor.Views
     public class ActionGroupViewModel
     {
         public string Name { get; set; } = "";
-        public List<SmartGenericJsonData> Actions { get; set; } = new();
+        public List<ActionItemViewModel> Actions { get; set; } = new();
+    }
+
+    public class ActionItemViewModel
+    {
+        public int Id { get; set; }
+        public string DisplayName { get; set; } = "";
     }
 
     public partial class SmartActionEditorDialog : Window
@@ -74,7 +80,15 @@ namespace AzerothEditor.Views
                 foreach (var memberName in group.Members)
                 {
                     var act = allActions.FirstOrDefault(a => a.Name == memberName);
-                    if (act != null) vm.Actions.Add(act);
+                    if (act != null)
+                    {
+                        var cnName = SmartDataManager.Instance.GetCnReadableName(SmartScript.Data.SmartType.SmartAction, act.Id);
+                        vm.Actions.Add(new ActionItemViewModel
+                        {
+                            Id = act.Id,
+                            DisplayName = !string.IsNullOrEmpty(cnName) ? $"[{act.Id}] {cnName}" : $"[{act.Id}] {act.NameReadable}"
+                        });
+                    }
                 }
                 if (vm.Actions.Count > 0) viewModels.Add(vm);
             }
@@ -82,7 +96,14 @@ namespace AzerothEditor.Views
             var uncategorized = new ActionGroupViewModel { Name = "其他 / Other" };
             var categorizedNames = groups.SelectMany(g => g.Members).ToHashSet();
             foreach (var act in allActions.Where(a => !categorizedNames.Contains(a.Name)))
-                uncategorized.Actions.Add(act);
+            {
+                var cnName = SmartDataManager.Instance.GetCnReadableName(SmartScript.Data.SmartType.SmartAction, act.Id);
+                uncategorized.Actions.Add(new ActionItemViewModel
+                {
+                    Id = act.Id,
+                    DisplayName = !string.IsNullOrEmpty(cnName) ? $"[{act.Id}] {cnName}" : $"[{act.Id}] {act.NameReadable}"
+                });
+            }
             if (uncategorized.Actions.Count > 0) viewModels.Add(uncategorized);
 
             icGroups.ItemsSource = viewModels;
@@ -92,7 +113,11 @@ namespace AzerothEditor.Views
         {
             cboTarget.Items.Add(new ComboBoxItem { Content = "-- 选择目标 --", Tag = -1 });
             foreach (var t in SmartDataManager.Instance.Targets.OrderBy(t => t.Id))
-                cboTarget.Items.Add(new ComboBoxItem { Content = $"[{t.Id}] {t.NameReadable}", Tag = t.Id });
+            {
+                var cnName = SmartDataManager.Instance.GetCnReadableName(SmartScript.Data.SmartType.SmartTarget, t.Id);
+                var displayName = !string.IsNullOrEmpty(cnName) ? $"[{t.Id}] {cnName}" : $"[{t.Id}] {t.NameReadable}";
+                cboTarget.Items.Add(new ComboBoxItem { Content = displayName, Tag = t.Id });
+            }
             cboTarget.SelectedIndex = 0;
         }
 
@@ -101,8 +126,19 @@ namespace AzerothEditor.Views
             _selectedData = SmartDataManager.Instance.GetById(SmartScript.Data.SmartType.SmartAction, id);
             if (_selectedData == null) return;
 
-            txtActionName.Text = $"[{id}] {_selectedData.NameReadable}";
-            txtActionDescription.Text = _selectedData.Description;
+            var cnName = SmartDataManager.Instance.GetCnReadableName(SmartScript.Data.SmartType.SmartAction, id);
+            var cnDesc = SmartDataManager.Instance.GetCnDescription(SmartScript.Data.SmartType.SmartAction, id);
+            
+            if (!string.IsNullOrEmpty(cnName))
+                txtActionName.Text = $"[{id}] {cnName}";
+            else
+                txtActionName.Text = $"[{id}] {_selectedData.NameReadable}";
+            
+            if (!string.IsNullOrEmpty(cnDesc))
+                txtActionDescription.Text = cnDesc;
+            else
+                txtActionDescription.Text = _selectedData.Description;
+            
             SelectedActionId = id;
 
             gridParams.Children.Clear();
@@ -133,7 +169,11 @@ namespace AzerothEditor.Views
             if (_selectedTarget == null) return;
 
             SelectedTargetId = id;
-            txtTargetDescription.Text = _selectedTarget.Description;
+            var cnDesc = SmartDataManager.Instance.GetCnDescription(SmartScript.Data.SmartType.SmartTarget, id);
+            if (!string.IsNullOrEmpty(cnDesc))
+                txtTargetDescription.Text = cnDesc;
+            else
+                txtTargetDescription.Text = _selectedTarget.Description;
 
             gridTargetParams.Children.Clear();
             gridTargetParams.RowDefinitions.Clear();
@@ -174,7 +214,16 @@ namespace AzerothEditor.Views
             var search = txtSearch.Text.Trim().ToLower();
             if (string.IsNullOrEmpty(search)) { LoadGroups(); return; }
             var allActions = SmartDataManager.Instance.Actions.Where(a => a.Name.ToLower().Contains(search) || a.NameReadable.ToLower().Contains(search) || a.Id.ToString() == search).ToList();
-            icGroups.ItemsSource = new List<ActionGroupViewModel> { new ActionGroupViewModel { Name = "搜索结果", Actions = allActions } };
+            var items = allActions.Select(a => 
+            {
+                var cnName = SmartDataManager.Instance.GetCnReadableName(SmartScript.Data.SmartType.SmartAction, a.Id);
+                return new ActionItemViewModel
+                {
+                    Id = a.Id,
+                    DisplayName = !string.IsNullOrEmpty(cnName) ? $"[{a.Id}] {cnName}" : $"[{a.Id}] {a.NameReadable}"
+                };
+            }).ToList();
+            icGroups.ItemsSource = new List<ActionGroupViewModel> { new ActionGroupViewModel { Name = "搜索结果", Actions = items } };
         }
 
         private void btnOK_Click(object sender, RoutedEventArgs e)

@@ -68,7 +68,7 @@
               "RelativeDocumentMoniker": "AzerothEditor\\SmartScript\\SmartScriptModel.cs",
               "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\SmartScript\\SmartScriptModel.cs",
               "RelativeToolTip": "AzerothEditor\\SmartScript\\SmartScriptModel.cs",
-              "ViewState": "AgIAABkAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABoAAAAAAAAAAAA3wCcAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-16T07:32:49.358Z",
               "EditorCaption": ""
@@ -82,8 +82,7 @@
               "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\GameTeleControl.xaml",
               "RelativeToolTip": "AzerothEditor\\Views\\GameTeleControl.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-02-15T14:59:05.168Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-15T14:59:05.168Z"
             },
             {
               "$type": "Document",
@@ -94,8 +93,7 @@
               "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\GameObjectControl.xaml",
               "RelativeToolTip": "AzerothEditor\\Views\\GameObjectControl.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-02-15T14:58:54.487Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-15T14:58:54.487Z"
             },
             {
               "$type": "Document",
@@ -106,8 +104,7 @@
               "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\FlagsSelectorWindow.xaml",
               "RelativeToolTip": "AzerothEditor\\Views\\FlagsSelectorWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-02-15T14:58:49.65Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-15T14:58:49.65Z"
             },
             {
               "$type": "Document",
@@ -118,8 +115,7 @@
               "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\CreatureControl.xaml",
               "RelativeToolTip": "AzerothEditor\\Views\\CreatureControl.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-02-15T14:58:44.961Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-15T14:58:44.961Z"
             },
             {
               "$type": "Document",
@@ -130,8 +126,7 @@
               "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\ConnectionWindow.xaml",
               "RelativeToolTip": "AzerothEditor\\Views\\ConnectionWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-02-15T14:58:42.608Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-15T14:58:42.608Z"
             },
             {
               "$type": "Document",
@@ -142,8 +137,7 @@
               "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\WelcomeControl.xaml",
               "RelativeToolTip": "AzerothEditor\\Views\\WelcomeControl.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-02-15T14:58:36.993Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-15T14:58:36.993Z"
             },
             {
               "$type": "Document",
@@ -154,8 +148,7 @@
               "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\QuestPreviewWindow.xaml",
               "RelativeToolTip": "AzerothEditor\\Views\\QuestPreviewWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-02-15T14:58:31.416Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-15T14:58:31.416Z"
             },
             {
               "$type": "Document",
@@ -166,8 +159,7 @@
               "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\QuestControl.xaml",
               "RelativeToolTip": "AzerothEditor\\Views\\QuestControl.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-02-15T14:58:27.87Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-15T14:58:27.87Z"
             },
             {
               "$type": "Document",
@@ -178,8 +170,7 @@
               "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\ConnectionControl.xaml",
               "RelativeToolTip": "AzerothEditor\\Views\\ConnectionControl.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-02-15T14:58:21.587Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-15T14:58:21.587Z"
             },
             {
               "$type": "Document",
@@ -190,8 +181,7 @@
               "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\MainWindow.xaml",
               "RelativeToolTip": "AzerothEditor\\MainWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-02-15T00:48:46.916Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-15T00:48:46.916Z"
             },
             {
               "$type": "Document",
@@ -202,8 +192,7 @@
               "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\App.xaml",
               "RelativeToolTip": "AzerothEditor\\App.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-02-15T00:48:44.086Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-15T00:48:44.086Z"
             }
           ]
         }
