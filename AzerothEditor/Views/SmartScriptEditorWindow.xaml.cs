@@ -29,6 +29,15 @@ namespace AzerothEditor.Views
             InitializeComponent();
             SmartDataManager.Instance.Load();
             KeyDown += SmartScriptEditorWindow_KeyDown;
+            _ = LoadGameDataAsync();
+        }
+
+        private async System.Threading.Tasks.Task LoadGameDataAsync()
+        {
+            if (!GameDataService.Instance.IsSpellsLoaded)
+            {
+                await GameDataService.Instance.LoadSpellsAsync();
+            }
         }
 
         public SmartScriptEditorWindow(int entryOrGuid, int sourceType) : this()
@@ -43,6 +52,11 @@ namespace AzerothEditor.Views
         {
             if (e.Key == Key.Delete) BtnDelete_Click(sender, e);
             if (e.Key == Key.N && Keyboard.Modifiers == ModifierKeys.Control) BtnNewAction_Click(sender, e);
+            if (e.Key == Key.F12 && Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift))
+            {
+                var debugWindow = new SpellDebugWindow { Owner = this };
+                debugWindow.ShowDialog();
+            }
         }
 
         private async void BtnLoad_Click(object sender, RoutedEventArgs e)
@@ -78,6 +92,12 @@ namespace AzerothEditor.Views
                 lbScript.ItemsSource = _script.Events;
 
                 await LoadCreatureNameAsync(entry, sourceType);
+                
+                if (sourceType == 0 && entry > 0)
+                {
+                    await GameDataService.Instance.LoadCreatureTextsAsync((uint)entry);
+                    await GameDataService.Instance.LoadBroadcastTextsForCreatureAsync((uint)entry);
+                }
 
                 var dt = await DatabaseService.ExecuteQueryAsync(
                     "SELECT * FROM smart_scripts WHERE entryorguid = @e AND source_type = @s ORDER BY id, link",
@@ -86,14 +106,14 @@ namespace AzerothEditor.Views
                 SmartEvent? currentEvent = null;
                 foreach (DataRow r in dt.Rows)
                 {
-                    var eventId = GetInt(r, "id");
+                    var lineId = GetInt(r, "id");
                     var link = GetInt(r, "link");
                     var eventTypeId = GetInt(r, "event_type");
-                    if (currentEvent == null || currentEvent.Id != eventId)
+                    if (currentEvent == null || currentEvent.LineId != lineId)
                     {
                         currentEvent = new SmartEvent(eventTypeId)
                         {
-                            Id = eventId,
+                            LineId = lineId,
                             Chance = GetInt(r, "event_chance"),
                             Phases = GetInt(r, "event_phase_mask"),
                             Flags = GetInt(r, "event_flags")
@@ -105,7 +125,7 @@ namespace AzerothEditor.Views
                         currentEvent.SetParameter(4, GetInt(r, "event_param5"));
                         currentEvent.SetParameter(5, GetInt(r, "event_param6"));
                         _script.AddEvent(currentEvent);
-                        _nextEventId = Math.Max(_nextEventId, eventId + 1);
+                        _nextEventId = Math.Max(_nextEventId, lineId + 1);
                     }
 
                     var target = new SmartTarget(GetInt(r, "target_type"));
@@ -212,7 +232,7 @@ namespace AzerothEditor.Views
                 foreach (var action in ev.Actions)
                 {
                     sb.AppendLine($"INSERT INTO smart_scripts (entryorguid,source_type,id,link,event_type,event_phase_mask,event_chance,event_flags,event_param1,event_param2,event_param3,event_param4,event_param5,event_param6,action_type,action_param1,action_param2,action_param3,action_param4,action_param5,action_param6,target_type,target_param1,target_param2,target_param3,target_param4,target_x,target_y,target_z,target_o,comment) VALUES");
-                    sb.AppendLine($"({_script.EntryOrGuid},{_script.SourceType},{ev.Id},{action.GetParameter(6)},{ev.Id},{ev.Phases},{ev.Chance},{ev.Flags},{ev.GetParameter(0)},{ev.GetParameter(1)},{ev.GetParameter(2)},{ev.GetParameter(3)},{ev.GetParameter(4)},{ev.GetParameter(5)},{action.Id},{action.GetParameter(0)},{action.GetParameter(1)},{action.GetParameter(2)},{action.GetParameter(3)},{action.GetParameter(4)},{action.GetParameter(5)},{action.Target.Id},{action.Target.GetParameter(0)},{action.Target.GetParameter(1)},{action.Target.GetParameter(2)},{action.Target.GetParameter(3)},{action.Target.X},{action.Target.Y},{action.Target.Z},{action.Target.O},'{action.Comment.Replace("'", "''")}');");
+                    sb.AppendLine($"({_script.EntryOrGuid},{_script.SourceType},{ev.LineId},{action.GetParameter(6)},{ev.EventTypeId},{ev.Phases},{ev.Chance},{ev.Flags},{ev.GetParameter(0)},{ev.GetParameter(1)},{ev.GetParameter(2)},{ev.GetParameter(3)},{ev.GetParameter(4)},{ev.GetParameter(5)},{action.Id},{action.GetParameter(0)},{action.GetParameter(1)},{action.GetParameter(2)},{action.GetParameter(3)},{action.GetParameter(4)},{action.GetParameter(5)},{action.Target.Id},{action.Target.GetParameter(0)},{action.Target.GetParameter(1)},{action.Target.GetParameter(2)},{action.Target.GetParameter(3)},{action.Target.X},{action.Target.Y},{action.Target.Z},{action.Target.O},'{action.Comment.Replace("'", "''")}');");
                 }
             }
             txtSqlPreview.Text = sb.ToString();
@@ -308,6 +328,9 @@ namespace AzerothEditor.Views
                 action.Comment = dlg.Comment;
                 for (int i = 0; i < dlg.Parameters.Count && i < action.ParametersCount; i++)
                     action.SetParameter(i, dlg.Parameters[i]);
+                action.Target.Id = dlg.SelectedTargetId;
+                for (int i = 0; i < dlg.TargetParameters.Count && i < action.Target.ParametersCount; i++)
+                    action.Target.SetParameter(i, dlg.TargetParameters[i]);
                 action.Target.X = dlg.TargetX;
                 action.Target.Y = dlg.TargetY;
                 action.Target.Z = dlg.TargetZ;
@@ -341,8 +364,8 @@ namespace AzerothEditor.Views
         private MySqlParameter[] BuildParameters(SmartScriptModel script, SmartEvent ev, SmartAction action) => new[]
         {
             new MySqlParameter("@entryorguid", script.EntryOrGuid), new MySqlParameter("@source_type", script.SourceType),
-            new MySqlParameter("@id", ev.Id), new MySqlParameter("@link", action.GetParameter(6)),
-            new MySqlParameter("@event_type", ev.Id), new MySqlParameter("@event_phase_mask", ev.Phases),
+            new MySqlParameter("@id", ev.LineId), new MySqlParameter("@link", action.GetParameter(6)),
+            new MySqlParameter("@event_type", ev.EventTypeId), new MySqlParameter("@event_phase_mask", ev.Phases),
             new MySqlParameter("@event_chance", ev.Chance), new MySqlParameter("@event_flags", ev.Flags),
             new MySqlParameter("@event_param1", ev.GetParameter(0)), new MySqlParameter("@event_param2", ev.GetParameter(1)),
             new MySqlParameter("@event_param3", ev.GetParameter(2)), new MySqlParameter("@event_param4", ev.GetParameter(3)),
@@ -369,7 +392,7 @@ namespace AzerothEditor.Views
                 foreach (var action in ev.Actions)
                 {
                     sb.AppendLine($"INSERT INTO smart_scripts (entryorguid,source_type,id,link,event_type,event_phase_mask,event_chance,event_flags,event_param1,event_param2,event_param3,event_param4,event_param5,event_param6,action_type,action_param1,action_param2,action_param3,action_param4,action_param5,action_param6,target_type,target_param1,target_param2,target_param3,target_param4,target_x,target_y,target_z,target_o,comment) VALUES");
-                    sb.AppendLine($"({_script.EntryOrGuid},{_script.SourceType},{ev.Id},{action.GetParameter(6)},{ev.Id},{ev.Phases},{ev.Chance},{ev.Flags},{ev.GetParameter(0)},{ev.GetParameter(1)},{ev.GetParameter(2)},{ev.GetParameter(3)},{ev.GetParameter(4)},{ev.GetParameter(5)},{action.Id},{action.GetParameter(0)},{action.GetParameter(1)},{action.GetParameter(2)},{action.GetParameter(3)},{action.GetParameter(4)},{action.GetParameter(5)},{action.Target.Id},{action.Target.GetParameter(0)},{action.Target.GetParameter(1)},{action.Target.GetParameter(2)},{action.Target.GetParameter(3)},{action.Target.X},{action.Target.Y},{action.Target.Z},{action.Target.O},'{action.Comment.Replace("'", "''")}');");
+                    sb.AppendLine($"({_script.EntryOrGuid},{_script.SourceType},{ev.LineId},{action.GetParameter(6)},{ev.EventTypeId},{ev.Phases},{ev.Chance},{ev.Flags},{ev.GetParameter(0)},{ev.GetParameter(1)},{ev.GetParameter(2)},{ev.GetParameter(3)},{ev.GetParameter(4)},{ev.GetParameter(5)},{action.Id},{action.GetParameter(0)},{action.GetParameter(1)},{action.GetParameter(2)},{action.GetParameter(3)},{action.GetParameter(4)},{action.GetParameter(5)},{action.Target.Id},{action.Target.GetParameter(0)},{action.Target.GetParameter(1)},{action.Target.GetParameter(2)},{action.Target.GetParameter(3)},{action.Target.X},{action.Target.Y},{action.Target.Z},{action.Target.O},'{action.Comment.Replace("'", "''")}');");
                 }
             }
             if (Owner is MainWindow mw) mw.MainContent.Content = new SqlEditorControl(sb.ToString());

@@ -11,29 +11,50 @@ public partial class BroadcastTextControl : UserControl
 {
     private ObservableCollection<BroadcastTextItem> _items = new();
     private BroadcastTextItem? _currentItem;
-    private int _currentPage = 0;
+    private int _currentPage = 1;
+    private int _totalCount = 0;
     private const int PageSize = 100;
-    private bool _hasMoreData = false;
     private string _lastSearchText = "";
 
     public BroadcastTextControl() { InitializeComponent(); lstItems.ItemsSource = _items; }
 
     private void BtnNew_Click(object sender, System.Windows.RoutedEventArgs e) { _currentItem = new BroadcastTextItem(); LoadToUI(); }
-    private async void BtnSearch_Click(object sender, System.Windows.RoutedEventArgs e) { _currentPage = 0; _lastSearchText = txtSearch.Text.Trim(); _items.Clear(); await LoadAsync(); }
-    private async void BtnLoadMore_Click(object sender, System.Windows.RoutedEventArgs e) { _currentPage++; await LoadAsync(); }
+    private async void BtnSearch_Click(object sender, System.Windows.RoutedEventArgs e) { _currentPage = 1; _lastSearchText = txtSearch.Text.Trim(); _items.Clear(); await LoadAsync(); }
+
+    private async void BtnPrevPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (_currentPage > 1) { _currentPage--; _items.Clear(); await LoadAsync(); }
+    }
+
+    private async void BtnNextPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        var totalPages = (_totalCount + PageSize - 1) / PageSize;
+        if (_currentPage < totalPages) { _currentPage++; _items.Clear(); await LoadAsync(); }
+    }
 
     private async System.Threading.Tasks.Task LoadAsync()
     {
         try
         {
-            var offset = _currentPage * PageSize;
+            var countQuery = string.IsNullOrEmpty(_lastSearchText)
+                ? "SELECT COUNT(*) FROM broadcast_text"
+                : "SELECT COUNT(*) FROM broadcast_text WHERE Id LIKE @s OR Text LIKE @s OR Text1 LIKE @s";
+            var countParams = string.IsNullOrEmpty(_lastSearchText) ? Array.Empty<MySqlParameter>() : new[] { new MySqlParameter("@s", $"%{_lastSearchText}%") };
+            var countResult = await DatabaseService.ExecuteScalarAsync(countQuery, countParams);
+            _totalCount = Convert.ToInt32(countResult);
+
+            var offset = (_currentPage - 1) * PageSize;
             var query = string.IsNullOrEmpty(_lastSearchText)
                 ? $"SELECT * FROM broadcast_text ORDER BY Id LIMIT {PageSize} OFFSET {offset}"
                 : $"SELECT * FROM broadcast_text WHERE Id LIKE @s OR Text LIKE @s OR Text1 LIKE @s ORDER BY Id LIMIT {PageSize} OFFSET {offset}";
             var p = string.IsNullOrEmpty(_lastSearchText) ? Array.Empty<MySqlParameter>() : new[] { new MySqlParameter("@s", $"%{_lastSearchText}%"), new MySqlParameter("@s", $"%{_lastSearchText}%"), new MySqlParameter("@s", $"%{_lastSearchText}%") };
             var dt = await DatabaseService.ExecuteQueryAsync(query, p);
             foreach (DataRow r in dt.Rows) _items.Add(new BroadcastTextItem { Id = GetInt(r, "Id"), LanguageId = GetInt(r, "LanguageId"), Text = GetStr(r, "Text"), Text1 = GetStr(r, "Text1"), EmoteId1 = GetInt(r, "EmoteId1"), EmoteId2 = GetInt(r, "EmoteId2"), EmoteId3 = GetInt(r, "EmoteId3"), EmoteDelay1 = GetInt(r, "EmoteDelay1"), EmoteDelay2 = GetInt(r, "EmoteDelay2"), EmoteDelay3 = GetInt(r, "EmoteDelay3"), SoundEntriesId = GetInt(r, "SoundEntriesId"), SoundEntriesId1 = GetInt(r, "SoundEntriesId1"), BroadcastTextId = GetInt(r, "BroadcastTextId"), ChatBubbleDuration = GetInt(r, "ChatBubbleDuration"), EmotesId = GetInt(r, "EmotesId"), VerifiedBuild = GetStr(r, "VerifiedBuild") });
-            _hasMoreData = dt.Rows.Count == PageSize; btnLoadMore.Visibility = _hasMoreData ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+            
+            var totalPages = (_totalCount + PageSize - 1) / PageSize;
+            txtPageInfo.Text = $"第 {_currentPage}/{totalPages} 页";
+            btnPrevPage.IsEnabled = _currentPage > 1;
+            btnNextPage.IsEnabled = _currentPage < totalPages;
         }
         catch { }
     }

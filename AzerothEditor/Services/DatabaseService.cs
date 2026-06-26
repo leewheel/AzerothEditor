@@ -6,10 +6,13 @@ namespace AzerothEditor.Services;
 public static class DatabaseService
 {
     private static MySqlConnection? _connection;
-    public static bool IsConnected => _connection?.State == ConnectionState.Open;
+    private static string? _connectionString;
+    public static bool IsConnected => !string.IsNullOrEmpty(_connectionString);
 
     public static async Task ConnectAsync(string connectionString)
     {
+        _connectionString = connectionString;
+        
         if (_connection != null)
         {
             await DisconnectAsync();
@@ -34,15 +37,20 @@ public static class DatabaseService
         GC.Collect();
         GC.WaitForPendingFinalizers();
     }
+    
+    private static MySqlConnection CreateConnection()
+    {
+        if (string.IsNullOrEmpty(_connectionString))
+            throw new InvalidOperationException("数据库未配置连接字符串");
+        return new MySqlConnection(_connectionString);
+    }
 
     public static async Task<DataTable> ExecuteQueryAsync(string query, params MySqlParameter[] parameters)
     {
-        if (_connection == null || _connection.State != ConnectionState.Open)
-        {
-            throw new InvalidOperationException("数据库未连接");
-        }
-
-        using var cmd = new MySqlCommand(query, _connection);
+        using var conn = CreateConnection();
+        await conn.OpenAsync();
+        
+        using var cmd = new MySqlCommand(query, conn);
         cmd.Parameters.AddRange(parameters);
 
         using var adapter = new MySqlDataAdapter(cmd);
@@ -55,24 +63,20 @@ public static class DatabaseService
 
     public static async Task<int> ExecuteNonQueryAsync(string query, params MySqlParameter[] parameters)
     {
-        if (_connection == null || _connection.State != ConnectionState.Open)
-        {
-            throw new InvalidOperationException("数据库未连接");
-        }
-
-        using var cmd = new MySqlCommand(query, _connection);
+        using var conn = CreateConnection();
+        await conn.OpenAsync();
+        
+        using var cmd = new MySqlCommand(query, conn);
         cmd.Parameters.AddRange(parameters);
         return await cmd.ExecuteNonQueryAsync();
     }
 
     public static async Task<object?> ExecuteScalarAsync(string query, params MySqlParameter[] parameters)
     {
-        if (_connection == null || _connection.State != ConnectionState.Open)
-        {
-            throw new InvalidOperationException("数据库未连接");
-        }
-
-        using var cmd = new MySqlCommand(query, _connection);
+        using var conn = CreateConnection();
+        await conn.OpenAsync();
+        
+        using var cmd = new MySqlCommand(query, conn);
         cmd.Parameters.AddRange(parameters);
         return await cmd.ExecuteScalarAsync();
     }

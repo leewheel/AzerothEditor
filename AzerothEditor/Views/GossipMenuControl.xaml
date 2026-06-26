@@ -22,7 +22,12 @@
                             <StackPanel Orientation="Horizontal"><TextBlock Text="MenuId: " Foreground="#888" FontSize="10"/><TextBlock Text="{Binding MenuId}" Foreground="#0FF" FontSize="10"/><TextBlock Text=" TextId: " Foreground="#888" FontSize="10"/><TextBlock Text="{Binding TextId}" Foreground="#FD0" FontSize="10"/></StackPanel>
                         </StackPanel></DataTemplate></ListBox.ItemTemplate>
                     </ListBox>
-                    <Button x:Name="btnLoadMore" Grid.Row="2" Content="加载更多 / Load More" Style="{StaticResource SciFiButton}" Height="28" Margin="0,8,0,0" Click="BtnLoadMore_Click" Visibility="Collapsed"/>
+                    <Grid Grid.Row="2" Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Button x:Name="btnPrevPage" Grid.Column="0" Content="上一页" Style="{StaticResource SciFiButton}" Height="28" HorizontalAlignment="Left" Click="BtnPrevPage_Click"/>
+                        <TextBlock x:Name="txtPageInfo" Grid.Column="1" Text="第 1 页" Foreground="#00FFFF" VerticalAlignment="Center" Margin="10,0"/>
+                        <Button x:Name="btnNextPage" Grid.Column="2" Content="下一页" Style="{StaticResource SciFiButton}" Height="28" HorizontalAlignment="Right" Click="BtnNextPage_Click"/>
+                    </Grid>
                 </Grid>
             </Border>
             <Border Grid.Column="2" Style="{StaticResource GlowBorder}" Padding="10">
@@ -42,7 +47,7 @@
                         <Button x:Name="btnNewOption" Content="新建选项 / New" Style="{StaticResource SciFiButton}" Height="28" Width="120" HorizontalAlignment="Left" Margin="0,0,0,5" Click="BtnNewOption_Click"/>
                         <DataGrid x:Name="dgOptions" Style="{StaticResource SciFiDataGrid}" SelectionChanged="dgOptions_SelectionChanged" Height="180">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Index / 索引" Binding="{Binding OptionIndex}" Width="70"/>
+                                <DataGridTextColumn Header="Index / 索引" Binding="{Binding OptionID}" Width="70"/>
                                 <DataGridTextColumn Header="图标" Binding="{Binding OptionIcon}" Width="50"/>
                                 <DataGridTextColumn Header="选项文本 / OptionText" Binding="{Binding OptionText}" Width="*"/>
                                 <DataGridTextColumn Header="类型" Binding="{Binding OptionType}" Width="50"/>

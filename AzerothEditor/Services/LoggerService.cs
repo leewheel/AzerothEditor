@@ -44,6 +44,11 @@ public static class LoggerService
     {
         Log(message, "WARN");
     }
+    
+    public static void Warn(string message)
+    {
+        Log(message, "WARN");
+    }
 
     public static void Error(string message, Exception? ex = null)
     {

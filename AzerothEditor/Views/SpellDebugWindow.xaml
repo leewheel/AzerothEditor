@@ -1,0 +1,38 @@
+<Window x:Class="AzerothEditor.Views.SpellDebugWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Spell.dbc 调试窗口 - 显示所有字段" Height="600" Width="1200"
+        WindowStartupLocation="CenterOwner"
+        Background="#1a1a2e">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <TextBlock Grid.Row="0" Text="Spell.dbc 所有字段显示" FontSize="16" Foreground="Cyan" Margin="0,0,0,5"/>
+        
+        <TextBlock Grid.Row="1" Name="txtCount" Text="共 0 条记录" Foreground="#AAA" Margin="0,0,0,5"/>
+        
+        <TextBlock Grid.Row="1" Name="txtSql" Text="" Foreground="Yellow" Margin="0,22,0,5" FontSize="10"/>
+        
+        <DataGrid Grid.Row="2" Name="dgSpells" 
+                  AutoGenerateColumns="True" IsReadOnly="True"
+                  Background="#16213e" Foreground="White" 
+                  RowBackground="#1a1a2e" AlternatingRowBackground="#16213e"
+                  GridLinesVisibility="All" BorderBrush="#0f3460"
+                  FontSize="10" VirtualizingPanel.IsVirtualizing="True"
+                  VirtualizingPanel.VirtualizationMode="Recycling"
+                  HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto"
+                  ColumnWidth="Auto">
+        </DataGrid>
+        
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="刷新" Width="80" Height="28" Margin="0,0,10,0" Click="btnRefresh_Click"/>
+            <Button Content="关闭" Width="80" Height="28" Click="btnClose_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

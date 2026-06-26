@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SyntaxDefinition name="SQL" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="#6A9955" exampleText="-- comment" />
+  <Color name="String" foreground="#CE9178" exampleText="'string'" />
+  <Color name="Keyword" foreground="#569CD6" exampleText="SELECT" />
+  <Color name="Number" foreground="#B5CEA8" exampleText="123" />
+  <Color name="Operator" foreground="#D4D4D4" exampleText="=" />
+  <Color name="Table" foreground="#4EC9B0" exampleText="smart_scripts" />
+  <Color name="Function" foreground="#DCDCAA" exampleText="COUNT()" />
+
+  <RuleSet>
+    <Span color="Comment" begin="--" />
+    <Span color="Comment" begin="/*" end="*/" />
+    <Span color="String" begin="'" end="'" />
+    
+    <Keywords color="Keyword">
+      <Word>SELECT</Word>
+      <Word>FROM</Word>
+      <Word>WHERE</Word>
+      <Word>INSERT</Word>
+      <Word>INTO</Word>
+      <Word>VALUES</Word>
+      <Word>UPDATE</Word>
+      <Word>SET</Word>
+      <Word>DELETE</Word>
+      <Word>AND</Word>
+      <Word>OR</Word>
+      <Word>NOT</Word>
+      <Word>NULL</Word>
+      <Word>IS</Word>
+      <Word>IN</Word>
+      <Word>LIKE</Word>
+      <Word>ORDER</Word>
+      <Word>BY</Word>
+      <Word>ASC</Word>
+      <Word>DESC</Word>
+      <Word>LIMIT</Word>
+      <Word>OFFSET</Word>
+      <Word>JOIN</Word>
+      <Word>LEFT</Word>
+      <Word>RIGHT</Word>
+      <Word>INNER</Word>
+      <Word>OUTER</Word>
+      <Word>ON</Word>
+      <Word>AS</Word>
+      <Word>DISTINCT</Word>
+      <Word>GROUP</Word>
+      <Word>HAVING</Word>
+      <Word>UNION</Word>
+      <Word>ALL</Word>
+      <Word>CREATE</Word>
+      <Word>TABLE</Word>
+      <Word>DROP</Word>
+      <Word>ALTER</Word>
+      <Word>ADD</Word>
+      <Word>COLUMN</Word>
+      <Word>PRIMARY</Word>
+      <Word>KEY</Word>
+      <Word>FOREIGN</Word>
+      <Word>REFERENCES</Word>
+      <Word>INDEX</Word>
+      <Word>UNIQUE</Word>
+      <Word>DEFAULT</Word>
+      <Word>AUTO_INCREMENT</Word>
+      <Word>IF</Word>
+      <Word>EXISTS</Word>
+      <Word>REPLACE</Word>
+    </Keywords>
+    
+    <Keywords color="Table">
+      <Word>smart_scripts</Word>
+      <Word>creature_template</Word>
+      <Word>creature_template_locale</Word>
+      <Word>gameobject_template</Word>
+      <Word>item_template</Word>
+      <Word>quest_template</Word>
+      <Word>conditions</Word>
+      <Word>creature_text</Word>
+      <Word>gossip_menu</Word>
+      <Word>gossip_menu_option</Word>
+      <Word>npc_text</Word>
+      <Word>page_text</Word>
+      <Word>broadcast_text</Word>
+      <Word>reference_loot_template</Word>
+      <Word>item_loot_template</Word>
+      <Word>creature_loot_template</Word>
+      <Word>gameobject_loot_template</Word>
+      <Word>fishing_loot_template</Word>
+      <Word>mail_loot_template</Word>
+      <Word>spell_loot_template</Word>
+      <Word>game_tele</Word>
+      <Word>trainer</Word>
+    </Keywords>
+    
+    <Keywords color="Function">
+      <Word>COUNT</Word>
+      <Word>SUM</Word>
+      <Word>AVG</Word>
+      <Word>MIN</Word>
+      <Word>MAX</Word>
+      <Word>NOW</Word>
+      <Word>COALESCE</Word>
+      <Word>CONCAT</Word>
+      <Word>SUBSTRING</Word>
+      <Word>TRIM</Word>
+      <Word>UPPER</Word>
+      <Word>LOWER</Word>
+      <Word>LENGTH</Word>
+      <Word>REPLACE</Word>
+    </Keywords>
+    
+    <Rule color="Number">
+      \b\d+(\.\d+)?\b
+    </Rule>
+    
+    <Rule color="Operator">
+      [=&lt;&gt;&lt;=&gt;=+*/%-]
+    </Rule>
+  </RuleSet>
+</SyntaxDefinition>

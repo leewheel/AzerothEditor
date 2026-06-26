@@ -1,8 +1,10 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Threading;
 using System.IO;
 using AzerothEditor.Services;
 using AzerothEditor.SmartScript.Data;
+using AzerothEditor.SmartScript;
+using AzerothEditor.Helpers;
 
 namespace AzerothEditor;
 
@@ -10,6 +12,8 @@ public partial class App : Application
 {
     public App()
     {
+        ObfuscationHelper.Protect();
+        
         try
         {
             var logDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "logs");
@@ -40,6 +44,48 @@ public partial class App : Application
             LoggerService.Info("正在初始化 SmartDataManager...");
             SmartDataManager.Instance.Load();
             LoggerService.Info("SmartDataManager 初始化完成");
+            
+            var dbcPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DBCFiles");
+            if (Directory.Exists(dbcPath))
+            {
+                LoggerService.Info($"正在加载DBC文件: {dbcPath}");
+                DbcStore.SetDbcPath(dbcPath);
+                DbcStore.LoadAll();
+                LoggerService.Info($"DBC加载完成: {DbcStore.Spells.Count} 技能, {DbcStore.Areas.Count} 区域, {DbcStore.Items.Count} 物品");
+            }
+            else
+            {
+                LoggerService.Warn($"DBC目录不存在: {dbcPath}");
+            }
+            
+            LoggerService.Info("=== 运行SAI测试 ===");
+            try
+            {
+                var eventData = SmartDataManager.Instance.GetById(SmartType.SmartEvent, 0);
+                LoggerService.Info($"Event 0 data: {(eventData != null ? "found" : "null")}");
+                if (eventData != null)
+                {
+                    LoggerService.Info($"  Name: {eventData.Name}");
+                    LoggerService.Info($"  NameReadable: {eventData.NameReadable}");
+                    LoggerService.Info($"  Description: {eventData.Description}");
+                }
+                
+                var evt = new SmartScript.Models.SmartEvent(0);
+                LoggerService.Info($"SmartEvent(0) created");
+                LoggerService.Info($"  ReadableHint: {evt.ReadableHint}");
+                LoggerService.Info($"  Readable: {evt.Readable}");
+                
+                evt.SetParameter(0, 5000);
+                evt.SetParameter(1, 5000);
+                evt.SetParameter(2, 5000);
+                evt.SetParameter(3, 5000);
+                LoggerService.Info($"After setting params, Readable: {evt.Readable}");
+            }
+            catch (Exception ex)
+            {
+                LoggerService.Error($"SAI测试失败: {ex.Message}");
+            }
+            LoggerService.Info("=== SAI测试结束 ===");
             
             base.OnStartup(e);
             LoggerService.Info("App.OnStartup 基类调用完成");
@@ -79,6 +125,22 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         LoggerService.Info("应用程序正在退出...");
+        
+        try
+        {
+            DatabaseService.DisconnectAsync().Wait();
+        }
+        catch { }
+        
+        try
+        {
+            DatabaseService.ForceGc();
+        }
+        catch { }
+        
+        Current.Shutdown();
+        System.Environment.Exit(0);
+        
         base.OnExit(e);
     }
 }

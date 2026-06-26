@@ -23,7 +23,12 @@
                             <TextBlock Text="{Binding TextPreview}" Foreground="#DCF" FontSize="11" Margin="3,0,0,0" TextTrimming="CharacterEllipsis"/>
                         </StackPanel></DataTemplate></ListBox.ItemTemplate>
                     </ListBox>
-                    <Button x:Name="btnLoadMore" Grid.Row="2" Content="加载更多 / Load More" Style="{StaticResource SciFiButton}" Height="28" Margin="0,8,0,0" Click="BtnLoadMore_Click" Visibility="Collapsed"/>
+                    <Grid Grid.Row="2" Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Button x:Name="btnPrevPage" Grid.Column="0" Content="上一页" Style="{StaticResource SciFiButton}" Height="28" HorizontalAlignment="Left" Click="BtnPrevPage_Click"/>
+                        <TextBlock x:Name="txtPageInfo" Grid.Column="1" Text="第 1 页" Foreground="#00FFFF" VerticalAlignment="Center" Margin="10,0"/>
+                        <Button x:Name="btnNextPage" Grid.Column="2" Content="下一页" Style="{StaticResource SciFiButton}" Height="28" HorizontalAlignment="Right" Click="BtnNextPage_Click"/>
+                    </Grid>
                 </Grid>
             </Border>
             <Border Grid.Column="2" Style="{StaticResource GlowBorder}" Padding="10">
@@ -33,8 +38,22 @@
                         <Grid Margin="0,5,0,10">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,5,5"><TextBlock Text="ID" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtId" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
-                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="5,0,0,5"><TextBlock Text="NextPageId / 下一页ID" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtNextPageId" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
+                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,5,5">
+                                <TextBlock Text="ID" Style="{StaticResource SciFiLabel}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBox x:Name="txtId" Grid.Column="0" Style="{StaticResource SciFiTextBox}" Height="26" Margin="0,0,5,0"/>
+                                    <Button x:Name="btnGotoPrevPage" Grid.Column="1" Content="跳转" Style="{StaticResource SciFiButton}" Height="26" Width="45" Click="BtnGotoPrevPage_Click" Visibility="Collapsed" ToolTip="跳转到指向当前页的上一页"/>
+                                </Grid>
+                            </StackPanel>
+                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="5,0,0,5">
+                                <TextBlock Text="NextPageId / 下一页ID" Style="{StaticResource SciFiLabel}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBox x:Name="txtNextPageId" Grid.Column="0" Style="{StaticResource SciFiTextBox}" Height="26" Margin="0,0,5,0" TextChanged="txtNextPageId_TextChanged"/>
+                                    <Button x:Name="btnGotoNextPage" Grid.Column="1" Content="跳转" Style="{StaticResource SciFiButton}" Height="26" Width="45" Click="BtnGotoNextPage_Click" Visibility="Collapsed" ToolTip="跳转到下一页"/>
+                                </Grid>
+                            </StackPanel>
                             <StackPanel Grid.Row="1" Grid.Column="1" Margin="5,0,0,5"><TextBlock Text="VerifiedBuild" Style="{StaticResource SciFiLabel}"/><TextBox x:Name="txtVerifiedBuild" Style="{StaticResource SciFiTextBox}" Height="26"/></StackPanel>
                         </Grid>
                         <TextBlock Text="Text (英文/English) - 页面文本" Style="{StaticResource SciFiLabel}"/>

@@ -1,5 +1,6 @@
 using System;
 using AzerothEditor.SmartScript.Data;
+using SmartFormat;
 
 namespace AzerothEditor.SmartScript.Models
 {
@@ -8,7 +9,40 @@ namespace AzerothEditor.SmartScript.Models
         private SmartAction? parent;
         private float x, y, z, o;
 
-        public SmartTarget(int id) : base(id, 4, 0, 0) { }
+        public SmartTarget(int id) : base(id, 4, 0, 0)
+        {
+            var targetData = SmartDataManager.Instance.GetById(SmartType.SmartTarget, id);
+            if (targetData != null)
+            {
+                var cnTranslation = SmartDataManager.Instance.GetCnTranslation(SmartType.SmartTarget, id);
+                if (cnTranslation != null && !string.IsNullOrEmpty(cnTranslation.Description))
+                {
+                    ReadableHint = cnTranslation.Description;
+                }
+                else
+                {
+                    ReadableHint = targetData.Description;
+                }
+                
+                if (targetData.DescriptionRules != null)
+                {
+                    DescriptionRules = new System.Collections.Generic.List<DescriptionRule>();
+                    foreach (var ruleData in targetData.DescriptionRules)
+                    {
+                        DescriptionRules.Add(new DescriptionRule(ruleData));
+                    }
+                }
+                
+                if (targetData.Parameters != null)
+                {
+                    for (int i = 0; i < targetData.Parameters.Count && i < ParametersCount; i++)
+                    {
+                        var paramType = targetData.Parameters[i].Type;
+                        SetParameterType(i, paramType);
+                    }
+                }
+            }
+        }
 
         public SmartAction? Parent
         {
@@ -29,14 +63,51 @@ namespace AzerothEditor.SmartScript.Models
 
         protected override string GenerateReadable()
         {
-            var cnName = SmartDataManager.Instance.GetCnReadableName(SmartType.SmartTarget, Id);
-            if (!string.IsNullOrEmpty(cnName))
+            string? readable = ReadableHint;
+            
+            if (DescriptionRules != null && DescriptionRules.Count > 0)
             {
-                return $"Target {Id}({cnName})";
+                foreach (var rule in DescriptionRules)
+                {
+                    if (rule.Matches(this))
+                    {
+                        readable = rule.Description;
+                        break;
+                    }
+                }
             }
-            var data = SmartDataManager.Instance.GetById(SmartType.SmartTarget, Id);
-            if (data == null) return $"Target {Id}";
-            return $"Target {Id}({data.NameReadable})";
+            
+            if (string.IsNullOrEmpty(readable))
+            {
+                var cnName = SmartDataManager.Instance.GetCnReadableName(SmartType.SmartTarget, Id);
+                return string.IsNullOrEmpty(cnName) ? $"Target {Id}" : cnName;
+            }
+            
+            try
+            {
+                var result = Smart.Format(readable, new
+                {
+                    pram1 = GetParameterText(0),
+                    pram2 = GetParameterText(1),
+                    pram3 = GetParameterText(2),
+                    pram4 = GetParameterText(3),
+                    pram1value = GetParameter(0),
+                    pram2value = GetParameter(1),
+                    pram3value = GetParameter(2),
+                    pram4value = GetParameter(3),
+                    x = X.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    y = Y.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    z = Z.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    o = O.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    coords = GetCoords(),
+                    position = GetPosition()
+                });
+                return result;
+            }
+            catch (Exception)
+            {
+                return $"Target {Id}";
+            }
         }
 
         public SmartTarget Copy()

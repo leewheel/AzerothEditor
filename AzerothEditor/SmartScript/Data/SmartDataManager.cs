@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using AzerothEditor.Services;
 using AzerothEditor.SmartScript.Models;
 
 namespace AzerothEditor.SmartScript.Data
@@ -15,6 +16,9 @@ namespace AzerothEditor.SmartScript.Data
     {
         [JsonPropertyName("name_readable")]
         public string NameReadable { get; set; } = "";
+        
+        [JsonPropertyName("name_en")]
+        public string NameEn { get; set; } = "";
         
         [JsonPropertyName("description")]
         public string Description { get; set; } = "";
@@ -45,10 +49,41 @@ namespace AzerothEditor.SmartScript.Data
         private readonly Dictionary<SmartType, List<SmartGroupsJsonData>> _groups = new();
         private SmartCnTranslations? _cnTranslations;
         private bool _isLoaded = false;
+        
+        private List<SmartGenericJsonData>? _cachedEvents;
+        private List<SmartGenericJsonData>? _cachedActions;
+        private List<SmartGenericJsonData>? _cachedTargets;
 
-        public IReadOnlyList<SmartGenericJsonData> Events => _idData.TryGetValue(SmartType.SmartEvent, out var d) ? d.Values.ToList() : new List<SmartGenericJsonData>();
-        public IReadOnlyList<SmartGenericJsonData> Actions => _idData.TryGetValue(SmartType.SmartAction, out var d) ? d.Values.ToList() : new List<SmartGenericJsonData>();
-        public IReadOnlyList<SmartGenericJsonData> Targets => _idData.TryGetValue(SmartType.SmartTarget, out var d) ? d.Values.ToList() : new List<SmartGenericJsonData>();
+        public IReadOnlyList<SmartGenericJsonData> Events
+        {
+            get
+            {
+                if (_cachedEvents == null && _idData.TryGetValue(SmartType.SmartEvent, out var d))
+                    _cachedEvents = d.Values.ToList();
+                return _cachedEvents ?? new List<SmartGenericJsonData>();
+            }
+        }
+        
+        public IReadOnlyList<SmartGenericJsonData> Actions
+        {
+            get
+            {
+                if (_cachedActions == null && _idData.TryGetValue(SmartType.SmartAction, out var d))
+                    _cachedActions = d.Values.ToList();
+                return _cachedActions ?? new List<SmartGenericJsonData>();
+            }
+        }
+        
+        public IReadOnlyList<SmartGenericJsonData> Targets
+        {
+            get
+            {
+                if (_cachedTargets == null && _idData.TryGetValue(SmartType.SmartTarget, out var d))
+                    _cachedTargets = d.Values.ToList();
+                return _cachedTargets ?? new List<SmartGenericJsonData>();
+            }
+        }
+        
         public IReadOnlyList<SmartGenericJsonData> Sources => _idData.TryGetValue(SmartType.SmartSource, out var d) ? d.Values.ToList() : new List<SmartGenericJsonData>();
         public IReadOnlyList<SmartGroupsJsonData> EventGroups => _groups.TryGetValue(SmartType.SmartEvent, out var g) ? g : new List<SmartGroupsJsonData>();
         public IReadOnlyList<SmartGroupsJsonData> ActionGroups => _groups.TryGetValue(SmartType.SmartAction, out var g) ? g : new List<SmartGroupsJsonData>();
@@ -60,6 +95,9 @@ namespace AzerothEditor.SmartScript.Data
             try
             {
                 var assembly = Assembly.GetExecutingAssembly();
+                var names = assembly.GetManifestResourceNames();
+                System.Diagnostics.Debug.WriteLine($"[SmartDataManager] Available resources: {string.Join(", ", names)}");
+                LoggerService.Info($"[SmartDataManager] Available resources: {string.Join(", ", names)}");
                 LoadData(assembly, "SmartData.events.json", SmartType.SmartEvent);
                 LoadData(assembly, "SmartData.actions.json", SmartType.SmartAction);
                 LoadData(assembly, "SmartData.targets.json", SmartType.SmartTarget);
@@ -69,6 +107,10 @@ namespace AzerothEditor.SmartScript.Data
                 LoadCnTranslations(assembly);
                 LoadSources();
                 _isLoaded = true;
+                
+                LoggerService.Info($"[SmartDataManager] Events count: {(_idData.TryGetValue(SmartType.SmartEvent, out var e) ? e.Count : 0)}");
+                LoggerService.Info($"[SmartDataManager] Actions count: {(_idData.TryGetValue(SmartType.SmartAction, out var a) ? a.Count : 0)}");
+                LoggerService.Info($"[SmartDataManager] Targets count: {(_idData.TryGetValue(SmartType.SmartTarget, out var t) ? t.Count : 0)}");
             }
             catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Load error: {ex.Message}"); }
         }
@@ -97,8 +139,7 @@ namespace AzerothEditor.SmartScript.Data
                 System.Diagnostics.Debug.WriteLine($"CN JSON length: {json.Length}");
                 var options = new JsonSerializerOptions 
                 { 
-                    PropertyNameCaseInsensitive = true,
-                    PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower
+                    PropertyNameCaseInsensitive = true
                 };
                 _cnTranslations = JsonSerializer.Deserialize<SmartCnTranslations>(json, options);
                 if (_cnTranslations != null)
@@ -109,7 +150,15 @@ namespace AzerothEditor.SmartScript.Data
                     if (_cnTranslations.Events.Count > 0)
                     {
                         var firstEvent = _cnTranslations.Events.First();
-                        System.Diagnostics.Debug.WriteLine($"First event: {firstEvent.Key} = {firstEvent.Value.NameReadable}");
+                        System.Diagnostics.Debug.WriteLine($"First event: {firstEvent.Key} = {firstEvent.Value.NameReadable}, NameEn = {firstEvent.Value.NameEn}");
+                    }
+                    if (_cnTranslations.Actions.Count > 0)
+                    {
+                        var action11 = _cnTranslations.Actions.TryGetValue("11", out var a11) ? a11 : null;
+                        if (action11 != null)
+                        {
+                            System.Diagnostics.Debug.WriteLine($"Action 11: NameReadable={action11.NameReadable}, NameEn={action11.NameEn}");
+                        }
                     }
                 }
                 else
@@ -126,20 +175,44 @@ namespace AzerothEditor.SmartScript.Data
         private void LoadData(Assembly assembly, string resourceName, SmartType type)
         {
             var names = assembly.GetManifestResourceNames();
+            LoggerService.Info($"[LoadData] Looking for: {resourceName}");
             var fullName = names.FirstOrDefault(n => n.EndsWith(resourceName)) ?? "";
-            if (string.IsNullOrEmpty(fullName)) return;
+            LoggerService.Info($"[LoadData] Found: {fullName}");
+            if (string.IsNullOrEmpty(fullName))
+            {
+                LoggerService.Error($"[LoadData] Resource not found: {resourceName}");
+                return;
+            }
             using var stream = assembly.GetManifestResourceStream(fullName);
-            if (stream == null) return;
+            if (stream == null)
+            {
+                LoggerService.Error($"[LoadData] Stream is null for: {fullName}");
+                return;
+            }
             using var reader = new StreamReader(stream);
             var json = reader.ReadToEnd();
-            var data = JsonSerializer.Deserialize<List<SmartGenericJsonData>>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-            if (data == null) return;
-            _idData[type] = new Dictionary<int, SmartGenericJsonData>();
-            _nameData[type] = new Dictionary<string, SmartGenericJsonData>();
-            foreach (var item in data)
+            LoggerService.Info($"[LoadData] JSON length: {json.Length} for {resourceName}");
+            try
             {
-                _idData[type][item.Id] = item;
-                _nameData[type][item.Name] = item;
+                var data = JsonSerializer.Deserialize<List<SmartGenericJsonData>>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                LoggerService.Info($"[LoadData] Deserialized count: {(data != null ? data.Count : 0)} for {resourceName}");
+                if (data == null)
+                {
+                    LoggerService.Error($"[LoadData] Deserialized data is null for {resourceName}");
+                    return;
+                }
+                _idData[type] = new Dictionary<int, SmartGenericJsonData>();
+                _nameData[type] = new Dictionary<string, SmartGenericJsonData>();
+                foreach (var item in data)
+                {
+                    _idData[type][item.Id] = item;
+                    _nameData[type][item.Name] = item;
+                }
+                LoggerService.Info($"[LoadData] Loaded {data.Count} items for {type}, first item Id={data.FirstOrDefault()?.Id}");
+            }
+            catch (Exception ex)
+            {
+                LoggerService.Error($"[LoadData] Deserialize error for {resourceName}: {ex.Message}");
             }
         }
 
@@ -185,8 +258,18 @@ namespace AzerothEditor.SmartScript.Data
 
         public string GetReadableName(SmartType type, int id)
         {
-            var cnName = GetCnReadableName(type, id);
-            if (!string.IsNullOrEmpty(cnName)) return cnName;
+            var translation = GetCnTranslation(type, id);
+            if (translation != null)
+            {
+                if (!string.IsNullOrEmpty(translation.NameReadable) && !string.IsNullOrEmpty(translation.NameEn))
+                {
+                    return $"{translation.NameReadable} ({translation.NameEn})";
+                }
+                if (!string.IsNullOrEmpty(translation.NameReadable))
+                {
+                    return translation.NameReadable;
+                }
+            }
             var data = GetById(type, id);
             if (data == null) return $"Unknown({id})";
             return string.IsNullOrEmpty(data.NameReadable) ? data.Name : data.NameReadable;
@@ -205,6 +288,20 @@ namespace AzerothEditor.SmartScript.Data
             if (dict == null) return "";
             return dict.TryGetValue(id.ToString(), out var t) ? t.NameReadable : "";
         }
+        
+        public string GetEnName(SmartType type, int id)
+        {
+            if (_cnTranslations == null) return "";
+            var dict = type switch
+            {
+                SmartType.SmartEvent => _cnTranslations.Events,
+                SmartType.SmartAction => _cnTranslations.Actions,
+                SmartType.SmartTarget => _cnTranslations.Targets,
+                _ => null
+            };
+            if (dict == null) return "";
+            return dict.TryGetValue(id.ToString(), out var t) ? t.NameEn : "";
+        }
 
         public string GetCnDescription(SmartType type, int id)
         {
@@ -218,6 +315,20 @@ namespace AzerothEditor.SmartScript.Data
             };
             if (dict == null) return "";
             return dict.TryGetValue(id.ToString(), out var t) ? t.Description : "";
+        }
+        
+        public SmartCnTranslation? GetCnTranslation(SmartType type, int id)
+        {
+            if (_cnTranslations == null) return null;
+            var dict = type switch
+            {
+                SmartType.SmartEvent => _cnTranslations.Events,
+                SmartType.SmartAction => _cnTranslations.Actions,
+                SmartType.SmartTarget => _cnTranslations.Targets,
+                _ => null
+            };
+            if (dict == null) return null;
+            return dict.TryGetValue(id.ToString(), out var t) ? t : null;
         }
 
         public string GetSourceTypeCnName(int sourceType)
@@ -250,6 +361,27 @@ namespace AzerothEditor.SmartScript.Data
                 var data = GetByName(type, member);
                 if (data != null) result.Add(data);
             }
+            return result;
+        }
+        
+        public List<(int Id, string Name, string NameCn, string NameEn, string Description, string DescriptionCn)> GetAllWithType(SmartType type)
+        {
+            Load();
+            var result = new List<(int, string, string, string, string, string)>();
+            if (!_idData.TryGetValue(type, out var dict)) return result;
+            
+            foreach (var kvp in dict.OrderBy(x => x.Key))
+            {
+                var id = kvp.Key;
+                var data = kvp.Value;
+                var name = string.IsNullOrEmpty(data.NameReadable) ? data.Name : data.NameReadable;
+                var nameCn = GetCnReadableName(type, id);
+                var nameEn = GetEnName(type, id);
+                var desc = data.Description ?? "";
+                var descCn = GetCnDescription(type, id);
+                result.Add((id, name, nameCn, nameEn, desc, descCn));
+            }
+            
             return result;
         }
     }

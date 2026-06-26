@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using AzerothEditor.SmartScript.Data;
+using AzerothEditor.SmartScript.Parameters;
+using SmartFormat;
 
 namespace AzerothEditor.SmartScript.Models
 {
@@ -23,6 +26,38 @@ namespace AzerothEditor.SmartScript.Models
             this.target.Parent = this;
             this.source.OnChanged += () => InvalidateReadable();
             this.target.OnChanged += () => InvalidateReadable();
+            
+            var actionData = SmartDataManager.Instance.GetById(SmartType.SmartAction, id);
+            if (actionData != null)
+            {
+                var cnTranslation = SmartDataManager.Instance.GetCnTranslation(SmartType.SmartAction, id);
+                if (cnTranslation != null && !string.IsNullOrEmpty(cnTranslation.Description))
+                {
+                    ReadableHint = cnTranslation.Description;
+                }
+                else
+                {
+                    ReadableHint = actionData.Description;
+                }
+                
+                if (actionData.DescriptionRules != null)
+                {
+                    DescriptionRules = new List<DescriptionRule>();
+                    foreach (var ruleData in actionData.DescriptionRules)
+                    {
+                        DescriptionRules.Add(new DescriptionRule(ruleData));
+                    }
+                }
+                
+                if (actionData.Parameters != null)
+                {
+                    for (int i = 0; i < actionData.Parameters.Count && i < ParametersCount; i++)
+                    {
+                        var paramType = actionData.Parameters[i].Type;
+                        SetParameterType(i, paramType);
+                    }
+                }
+            }
         }
 
         public SmartEvent? Parent
@@ -66,14 +101,68 @@ namespace AzerothEditor.SmartScript.Models
 
         protected override string GenerateReadable()
         {
-            var cnName = SmartDataManager.Instance.GetCnReadableName(SmartType.SmartAction, Id);
-            if (!string.IsNullOrEmpty(cnName))
+            string? readable = ReadableHint;
+            
+            if (DescriptionRules != null && DescriptionRules.Count > 0)
             {
-                return $"Action {Id}({cnName})";
+                foreach (var rule in DescriptionRules)
+                {
+                    if (rule.Matches(this))
+                    {
+                        readable = rule.Description;
+                        break;
+                    }
+                }
             }
-            var data = SmartDataManager.Instance.GetById(SmartType.SmartAction, Id);
-            if (data == null) return $"Action {Id}";
-            return $"Action {Id}({data.NameReadable})";
+            
+            if (string.IsNullOrEmpty(readable))
+            {
+                var cnName = SmartDataManager.Instance.GetCnReadableName(SmartType.SmartAction, Id);
+                return string.IsNullOrEmpty(cnName) ? $"Action {Id}" : cnName;
+            }
+            
+            try
+            {
+                var result = Smart.Format(readable, new
+                {
+                    target = Target.Readable,
+                    source = Source.Readable,
+                    targetcoords = $"({Target.X:F2}, {Target.Y:F2}, {Target.Z:F2})",
+                    hascoords = Target.X != 0 || Target.Y != 0 || Target.Z != 0 || Target.O != 0,
+                    target_position = $"({Target.X:F2}, {Target.Y:F2}, {Target.Z:F2})",
+                    targetid = Target.Id,
+                    sourceid = Source.Id,
+                    pram1 = GetParameterText(0),
+                    pram2 = GetParameterText(1),
+                    pram3 = GetParameterText(2),
+                    pram4 = GetParameterText(3),
+                    pram5 = GetParameterText(4),
+                    pram6 = GetParameterText(5),
+                    pram7 = GetParameterText(6),
+                    fpram1 = GetFloatParameter(0).ToString("F2", CultureInfo.InvariantCulture),
+                    fpram2 = GetFloatParameter(1).ToString("F2", CultureInfo.InvariantCulture),
+                    fpram1value = GetFloatParameter(0),
+                    fpram2value = GetFloatParameter(1),
+                    pram1value = GetParameter(0),
+                    pram2value = GetParameter(1),
+                    pram3value = GetParameter(2),
+                    pram4value = GetParameter(3),
+                    pram5value = GetParameter(4),
+                    pram6value = GetParameter(5),
+                    pram7value = GetParameter(6),
+                    target_x = Target.X.ToString(CultureInfo.InvariantCulture),
+                    target_y = Target.Y.ToString(CultureInfo.InvariantCulture),
+                    target_z = Target.Z.ToString(CultureInfo.InvariantCulture),
+                    target_o = Target.O.ToString(CultureInfo.InvariantCulture),
+                    comment = Comment
+                });
+                return result;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Smart.Format error: {ex.Message}");
+                return $"Action {Id}";
+            }
         }
 
         public SmartAction Copy()

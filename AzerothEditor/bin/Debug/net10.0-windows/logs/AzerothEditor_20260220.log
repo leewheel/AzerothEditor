@@ -1,0 +1,60 @@
+[2026-02-20 17:39:48.511] [INFO] ========================================
+[2026-02-20 17:39:48.511] [INFO] 艾泽拉斯编辑器 - App构造函数执行
+[2026-02-20 17:39:48.511] [INFO] 当前目录: D:\SAIEditer\AzerothEditor\AzerothEditor\bin\Debug\net10.0-windows\
+[2026-02-20 17:39:48.562] [INFO] ========================================
+[2026-02-20 17:39:48.563] [INFO] 艾泽拉斯编辑器启动中...
+[2026-02-20 17:39:48.563] [INFO] 当前目录: D:\SAIEditer\AzerothEditor\AzerothEditor\bin\Debug\net10.0-windows\
+[2026-02-20 17:39:48.563] [INFO] 日志目录: D:\SAIEditer\AzerothEditor\AzerothEditor\bin\Debug\net10.0-windows\logs
+[2026-02-20 17:39:48.563] [INFO] 正在初始化 SmartDataManager...
+[2026-02-20 17:39:48.567] [INFO] [SmartDataManager] Available resources: AzerothEditor.g.resources, AzerothEditor.SmartData.actions.json, AzerothEditor.SmartData.actions_groups.json, AzerothEditor.SmartData.events.json, AzerothEditor.SmartData.events_groups.json, AzerothEditor.SmartData.smart_scripts_cn.json, AzerothEditor.SmartData.targets.json, AzerothEditor.SmartData.targets_groups.json, AzerothEditor.Resources.SQL.xshd
+[2026-02-20 17:39:48.569] [INFO] [LoadData] Looking for: SmartData.events.json
+[2026-02-20 17:39:48.572] [INFO] [LoadData] Found: AzerothEditor.SmartData.events.json
+[2026-02-20 17:39:48.572] [INFO] [LoadData] JSON length: 92338 for SmartData.events.json
+[2026-02-20 17:39:48.605] [INFO] [LoadData] Deserialized count: 98 for SmartData.events.json
+[2026-02-20 17:39:48.607] [INFO] [LoadData] Loaded 98 items for SmartEvent, first item Id=0
+[2026-02-20 17:39:48.608] [INFO] [LoadData] Looking for: SmartData.actions.json
+[2026-02-20 17:39:48.608] [INFO] [LoadData] Found: AzerothEditor.SmartData.actions.json
+[2026-02-20 17:39:48.608] [INFO] [LoadData] JSON length: 130092 for SmartData.actions.json
+[2026-02-20 17:39:48.612] [INFO] [LoadData] Deserialized count: 201 for SmartData.actions.json
+[2026-02-20 17:39:48.612] [INFO] [LoadData] Loaded 201 items for SmartAction, first item Id=0
+[2026-02-20 17:39:48.612] [INFO] [LoadData] Looking for: SmartData.targets.json
+[2026-02-20 17:39:48.612] [INFO] [LoadData] Found: AzerothEditor.SmartData.targets.json
+[2026-02-20 17:39:48.613] [INFO] [LoadData] JSON length: 16932 for SmartData.targets.json
+[2026-02-20 17:39:48.614] [INFO] [LoadData] Deserialized count: 34 for SmartData.targets.json
+[2026-02-20 17:39:48.614] [INFO] [LoadData] Loaded 34 items for SmartTarget, first item Id=0
+[2026-02-20 17:39:48.620] [INFO] [SmartDataManager] Events count: 91
+[2026-02-20 17:39:48.621] [INFO] [SmartDataManager] Actions count: 180
+[2026-02-20 17:39:48.621] [INFO] [SmartDataManager] Targets count: 34
+[2026-02-20 17:39:48.621] [INFO] SmartDataManager 初始化完成
+[2026-02-20 17:39:48.621] [INFO] 正在加载DBC文件: D:\SAIEditer\AzerothEditor\AzerothEditor\bin\Debug\net10.0-windows\DBCFiles
+[2026-02-20 17:39:48.857] [INFO] DBC加载完成: 49839 技能, 2307 区域, 46096 物品
+[2026-02-20 17:39:48.858] [INFO] === 运行SAI测试 ===
+[2026-02-20 17:39:48.858] [INFO] Event 0 data: found
+[2026-02-20 17:39:48.858] [INFO]   Name: SMART_EVENT_UPDATE_IC
+[2026-02-20 17:39:48.859] [INFO]   NameReadable: Every X seconds (in combat)
+[2026-02-20 17:39:48.859] [INFO]   Description: When in combat and timer at the beginning between {pram1} and {pram2} ms (and later repeats every {pram3} and {pram4} ms)
+[2026-02-20 17:39:48.861] [INFO] SmartEvent(0) created
+[2026-02-20 17:39:48.861] [INFO]   ReadableHint: 战斗中，初始{pram1}到{pram2}毫秒后触发，之后每{pram3}到{pram4}毫秒重复
+[2026-02-20 17:39:48.881] [INFO]   Readable: Once (IC)
+[2026-02-20 17:39:48.892] [INFO] After setting params, Readable: Every 5.0 seconds (IC)
+[2026-02-20 17:39:48.892] [INFO] === SAI测试结束 ===
+[2026-02-20 17:39:48.893] [INFO] App.OnStartup 基类调用完成
+[2026-02-20 17:39:48.893] [INFO] 事件监听器已注册
+[2026-02-20 17:39:48.893] [INFO] 准备显示主窗口...
+[2026-02-20 17:39:48.913] [INFO] MainWindow 构造函数开始执行...
+[2026-02-20 17:39:48.913] [INFO] 调用 InitializeComponent...
+[2026-02-20 17:39:49.107] [INFO] InitializeComponent 执行完成
+[2026-02-20 17:39:49.108] [INFO] 初始化任务预览窗口...
+[2026-02-20 17:39:49.112] [INFO] 初始化SmartAI预览窗口...
+[2026-02-20 17:39:49.121] [INFO] 调用 UpdateConnectionStatus...
+[2026-02-20 17:39:49.122] [INFO] UpdateConnectionStatus 执行完成
+[2026-02-20 17:39:49.122] [INFO] 显示欢迎页面...
+[2026-02-20 17:39:49.127] [INFO] MainWindow 构造函数执行完成！
+[2026-02-20 17:39:49.427] [INFO] 主窗口已显示！
+[2026-02-20 17:39:52.659] [INFO] 点击数据库连接按钮...
+[2026-02-20 17:40:19.167] [INFO] 数据库连接成功，启用所有编辑器按钮...
+[2026-02-20 17:40:23.219] [INFO] 点击编辑器按钮: Conditions
+[2026-02-20 17:40:27.923] [INFO] 点击编辑器按钮: MailLoot
+[2026-02-20 17:40:34.811] [INFO] 点击编辑器按钮: BroadcastText
+[2026-02-20 17:40:36.727] [INFO] 点击编辑器按钮: NpcText
+[2026-02-20 17:43:40.566] [INFO] 应用程序正在退出...

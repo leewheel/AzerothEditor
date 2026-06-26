@@ -11,9 +11,9 @@ public partial class ReferenceLootControl : UserControl
 {
     private ObservableCollection<ReferenceLootTemplate> _loots = new();
     private ReferenceLootTemplate? _currentLoot;
-    private int _currentPage = 0;
+    private int _currentPage = 1;
+    private int _totalCount = 0;
     private const int PageSize = 100;
-    private bool _hasMoreData = false;
     private string _lastSearchText = "";
     private const string LOCALE = "zhCN";
 
@@ -31,23 +31,45 @@ public partial class ReferenceLootControl : UserControl
 
     private async void BtnSearch_Click(object sender, System.Windows.RoutedEventArgs e)
     {
-        _currentPage = 0;
+        _currentPage = 1;
         _lastSearchText = txtSearch.Text.Trim();
         _loots.Clear();
         await LoadLootsAsync();
     }
 
-    private async void BtnLoadMore_Click(object sender, System.Windows.RoutedEventArgs e)
+    private async void BtnPrevPage_Click(object sender, System.Windows.RoutedEventArgs e)
     {
-        _currentPage++;
-        await LoadLootsAsync();
+        if (_currentPage > 1)
+        {
+            _currentPage--;
+            _loots.Clear();
+            await LoadLootsAsync();
+        }
+    }
+
+    private async void BtnNextPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        var totalPages = (_totalCount + PageSize - 1) / PageSize;
+        if (_currentPage < totalPages)
+        {
+            _currentPage++;
+            _loots.Clear();
+            await LoadLootsAsync();
+        }
     }
 
     private async System.Threading.Tasks.Task LoadLootsAsync()
     {
         try
         {
-            var offset = _currentPage * PageSize;
+            var countQuery = string.IsNullOrEmpty(_lastSearchText)
+                ? "SELECT COUNT(*) FROM reference_loot_template"
+                : "SELECT COUNT(*) FROM reference_loot_template WHERE Entry LIKE @s OR Item LIKE @s";
+            var countParams = string.IsNullOrEmpty(_lastSearchText) ? Array.Empty<MySqlParameter>() : new[] { new MySqlParameter("@s", $"%{_lastSearchText}%") };
+            var countResult = await DatabaseService.ExecuteScalarAsync(countQuery, countParams);
+            _totalCount = Convert.ToInt32(countResult);
+
+            var offset = (_currentPage - 1) * PageSize;
             string query;
 
             if (string.IsNullOrEmpty(_lastSearchText))
@@ -87,8 +109,10 @@ public partial class ReferenceLootControl : UserControl
                 });
             }
 
-            _hasMoreData = dt.Rows.Count == PageSize;
-            btnLoadMore.Visibility = _hasMoreData ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+            var totalPages = (_totalCount + PageSize - 1) / PageSize;
+            txtPageInfo.Text = $"第 {_currentPage}/{totalPages} 页";
+            btnPrevPage.IsEnabled = _currentPage > 1;
+            btnNextPage.IsEnabled = _currentPage < totalPages;
         }
         catch (Exception ex)
         {

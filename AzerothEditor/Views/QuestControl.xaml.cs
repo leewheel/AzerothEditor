@@ -13,7 +13,8 @@ public partial class QuestControl : UserControl
     private ObservableCollection<QuestTemplate> _quests = new();
     private QuestTemplate? _currentQuest;
     private QuestTemplateLocale? _currentQuestLocale;
-    private int _currentOffset = 0;
+    private int _currentPage = 1;
+    private int _totalCount = 0;
     private const int PageSize = 200;
     private bool _isLoading = false;
 
@@ -59,37 +60,51 @@ public partial class QuestControl : UserControl
 
     private async void BtnSearch_Click(object sender, RoutedEventArgs e)
     {
+        _currentPage = 1;
         await LoadQuestsAsync();
     }
     
     private async void BtnLoadMore_Click(object sender, RoutedEventArgs e)
     {
-        await LoadQuestsAsync(true);
+    }
+    
+    private async void BtnPrevPage_Click(object sender, RoutedEventArgs e)
+    {
+        if (_currentPage > 1)
+        {
+            _currentPage--;
+            await LoadQuestsAsync();
+        }
+    }
+    
+    private async void BtnNextPage_Click(object sender, RoutedEventArgs e)
+    {
+        _currentPage++;
+        await LoadQuestsAsync();
     }
 
-    private async System.Threading.Tasks.Task LoadQuestsAsync(bool append = false)
+    private async System.Threading.Tasks.Task LoadQuestsAsync()
     {
         if (_isLoading) return;
         
         try
         {
             _isLoading = true;
+            _quests.Clear();
             var searchText = txtSearch.Text.Trim();
+            var offset = (_currentPage - 1) * PageSize;
             string query;
-            
-            if (!append)
-            {
-                _quests.Clear();
-                _currentOffset = 0;
-            }
+            string countQuery;
             
             if (string.IsNullOrEmpty(searchText))
             {
-                query = $"SELECT * FROM quest_template LIMIT {PageSize} OFFSET {_currentOffset}";
+                countQuery = "SELECT COUNT(*) FROM quest_template";
+                query = $"SELECT * FROM quest_template LIMIT {PageSize} OFFSET {offset}";
             }
             else
             {
-                query = $"SELECT * FROM quest_template WHERE ID LIKE @search OR LogTitle LIKE @search LIMIT {PageSize} OFFSET {_currentOffset}";
+                countQuery = "SELECT COUNT(*) FROM quest_template WHERE ID LIKE @search OR LogTitle LIKE @search";
+                query = $"SELECT * FROM quest_template WHERE ID LIKE @search OR LogTitle LIKE @search LIMIT {PageSize} OFFSET {offset}";
             }
 
             var parameters = string.IsNullOrEmpty(searchText) ? Array.Empty<MySqlParameter>() : new[]
@@ -97,6 +112,9 @@ public partial class QuestControl : UserControl
                 new MySqlParameter("@search", $"%{searchText}%")
             };
 
+            var countResult = await DatabaseService.ExecuteScalarAsync(countQuery, parameters);
+            _totalCount = Convert.ToInt32(countResult);
+            
             var dt = await DatabaseService.ExecuteQueryAsync(query, parameters);
             
             foreach (DataRow row in dt.Rows)
@@ -109,7 +127,10 @@ public partial class QuestControl : UserControl
                 _quests.Add(quest);
             }
             
-            _currentOffset += dt.Rows.Count;
+            var totalPages = (_totalCount + PageSize - 1) / PageSize;
+            txtPageInfo.Text = $"第 {_currentPage}/{totalPages} 页";
+            btnPrevPage.IsEnabled = _currentPage > 1;
+            btnNextPage.IsEnabled = _currentPage < totalPages;
         }
         catch (Exception ex)
         {
@@ -998,6 +1019,15 @@ WHERE ID = {_currentQuest.ID};
                 }
             }
         }
+    }
+
+    private void BtnGreeting_Click(object sender, RoutedEventArgs e)
+    {
+        var window = new QuestGreetingWindow
+        {
+            Owner = Window.GetWindow(this)
+        };
+        window.ShowDialog();
     }
 
     private void BtnSelectRaces_Click(object sender, RoutedEventArgs e)

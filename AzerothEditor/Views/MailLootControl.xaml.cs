@@ -11,30 +11,51 @@ public partial class MailLootControl : UserControl
 {
     private ObservableCollection<MailLootItem> _loots = new();
     private MailLootItem? _currentLoot;
-    private int _currentPage = 0;
+    private int _currentPage = 1;
+    private int _totalCount = 0;
     private const int PageSize = 100;
-    private bool _hasMoreData = false;
     private string _lastSearchText = "";
     private const string LOCALE = "zhCN";
 
     public MailLootControl() { InitializeComponent(); lstLoots.ItemsSource = _loots; }
 
     private void BtnNew_Click(object sender, System.Windows.RoutedEventArgs e) { _currentLoot = new MailLootItem { MinCount = 1, MaxCount = 1, LootMode = 1 }; LoadToUI(); }
-    private async void BtnSearch_Click(object sender, System.Windows.RoutedEventArgs e) { _currentPage = 0; _lastSearchText = txtSearch.Text.Trim(); _loots.Clear(); await LoadAsync(); }
-    private async void BtnLoadMore_Click(object sender, System.Windows.RoutedEventArgs e) { _currentPage++; await LoadAsync(); }
+    private async void BtnSearch_Click(object sender, System.Windows.RoutedEventArgs e) { _currentPage = 1; _lastSearchText = txtSearch.Text.Trim(); _loots.Clear(); await LoadAsync(); }
+
+    private async void BtnPrevPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (_currentPage > 1) { _currentPage--; _loots.Clear(); await LoadAsync(); }
+    }
+
+    private async void BtnNextPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        var totalPages = (_totalCount + PageSize - 1) / PageSize;
+        if (_currentPage < totalPages) { _currentPage++; _loots.Clear(); await LoadAsync(); }
+    }
 
     private async System.Threading.Tasks.Task LoadAsync()
     {
         try
         {
-            var offset = _currentPage * PageSize;
+            var countQuery = string.IsNullOrEmpty(_lastSearchText)
+                ? "SELECT COUNT(*) FROM mail_loot_template"
+                : "SELECT COUNT(*) FROM mail_loot_template WHERE Entry LIKE @s OR Item LIKE @s";
+            var countParams = string.IsNullOrEmpty(_lastSearchText) ? Array.Empty<MySqlParameter>() : new[] { new MySqlParameter("@s", $"%{_lastSearchText}%") };
+            var countResult = await DatabaseService.ExecuteScalarAsync(countQuery, countParams);
+            _totalCount = Convert.ToInt32(countResult);
+
+            var offset = (_currentPage - 1) * PageSize;
             var query = string.IsNullOrEmpty(_lastSearchText)
                 ? $"SELECT m.*, COALESCE(l.Name, i.name) as ItemNameLocale FROM mail_loot_template m LEFT JOIN item_template i ON m.Item = i.entry LEFT JOIN item_template_locale l ON m.Item = l.ID AND l.locale = '{LOCALE}' ORDER BY m.Entry, m.Item LIMIT {PageSize} OFFSET {offset}"
                 : $"SELECT m.*, COALESCE(l.Name, i.name) as ItemNameLocale FROM mail_loot_template m LEFT JOIN item_template i ON m.Item = i.entry LEFT JOIN item_template_locale l ON m.Item = l.ID AND l.locale = '{LOCALE}' WHERE m.Entry LIKE @s OR m.Item LIKE @s ORDER BY m.Entry, m.Item LIMIT {PageSize} OFFSET {offset}";
             var p = string.IsNullOrEmpty(_lastSearchText) ? Array.Empty<MySqlParameter>() : new[] { new MySqlParameter("@s", $"%{_lastSearchText}%") };
             var dt = await DatabaseService.ExecuteQueryAsync(query, p);
             foreach (DataRow r in dt.Rows) _loots.Add(new MailLootItem { Entry = GetInt(r, "Entry"), Item = GetInt(r, "Item"), Reference = GetInt(r, "Reference"), Chance = GetInt(r, "Chance"), QuestRequired = GetInt(r, "QuestRequired"), LootMode = GetInt(r, "LootMode"), GroupId = GetInt(r, "GroupId"), MinCount = GetInt(r, "MinCount"), MaxCount = GetInt(r, "MaxCount"), Comment = GetStr(r, "Comment"), ItemNameLocale = GetStr(r, "ItemNameLocale") });
-            _hasMoreData = dt.Rows.Count == PageSize; btnLoadMore.Visibility = _hasMoreData ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+            
+            var totalPages = (_totalCount + PageSize - 1) / PageSize;
+            txtPageInfo.Text = $"第 {_currentPage}/{totalPages} 页";
+            btnPrevPage.IsEnabled = _currentPage > 1;
+            btnNextPage.IsEnabled = _currentPage < totalPages;
         }
         catch { }
     }

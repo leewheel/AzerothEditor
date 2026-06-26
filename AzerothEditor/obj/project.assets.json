@@ -128,6 +128,22 @@
           }
         }
       },
+      "SmartFormat/3.6.1": {
+        "type": "package",
+        "dependencies": {
+          "ZString": "2.6.0"
+        },
+        "compile": {
+          "lib/net8.0/SmartFormat.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/SmartFormat.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "ZstdSharp.Port/0.8.6": {
         "type": "package",
         "compile": {
@@ -135,6 +151,19 @@
         },
         "runtime": {
           "lib/net9.0/ZstdSharp.dll": {}
+        }
+      },
+      "ZString/2.6.0": {
+        "type": "package",
+        "compile": {
+          "lib/net7.0/ZString.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net7.0/ZString.dll": {
+            "related": ".xml"
+          }
         }
       }
     }
@@ -299,6 +328,29 @@
         "runtimes/win-x64/native/krbcc64.dll"
       ]
     },
+    "SmartFormat/3.6.1": {
+      "sha512": "URa4c3DJcP8B+WNK3jd1AyuBAXmyRKEwTifzJOLeZ9Vud5PcQTGzBG5XkyhebD4tYj+VdyHwwjeBtgwJSIig9A==",
+      "type": "package",
+      "path": "smartformat/3.6.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "PkgReadMe.md",
+        "SmartFormat_365x365.png",
+        "lib/net462/SmartFormat.dll",
+        "lib/net462/SmartFormat.xml",
+        "lib/net6.0/SmartFormat.dll",
+        "lib/net6.0/SmartFormat.xml",
+        "lib/net8.0/SmartFormat.dll",
+        "lib/net8.0/SmartFormat.xml",
+        "lib/netstandard2.0/SmartFormat.dll",
+        "lib/netstandard2.0/SmartFormat.xml",
+        "lib/netstandard2.1/SmartFormat.dll",
+        "lib/netstandard2.1/SmartFormat.xml",
+        "smartformat.3.6.1.nupkg.sha512",
+        "smartformat.nuspec"
+      ]
+    },
     "ZstdSharp.Port/0.8.6": {
       "sha512": "iP4jVLQoQmUjMU88g1WObiNr6YKZGvh4aOXn3yOJsHqZsflwRsxZPcIBvNXgjXO3vQKSLctXGLTpcBPLnWPS8A==",
       "type": "package",
@@ -318,12 +370,33 @@
         "zstdsharp.port.0.8.6.nupkg.sha512",
         "zstdsharp.port.nuspec"
       ]
+    },
+    "ZString/2.6.0": {
+      "sha512": "XE8a+11nZg0LRaf+RGABEWaHIf8yGd5w8v/Ra1iWxMBmAVzwuKbW7G21mS0U7w7sh1lYcgckInWGgnz4qyET8A==",
+      "type": "package",
+      "path": "zstring/2.6.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "lib/net6.0/ZString.dll",
+        "lib/net6.0/ZString.xml",
+        "lib/net7.0/ZString.dll",
+        "lib/net7.0/ZString.xml",
+        "lib/netstandard2.0/ZString.dll",
+        "lib/netstandard2.0/ZString.xml",
+        "lib/netstandard2.1/ZString.dll",
+        "lib/netstandard2.1/ZString.xml",
+        "zstring.2.6.0.nupkg.sha512",
+        "zstring.nuspec"
+      ]
     }
   },
   "projectFileDependencyGroups": {
     "net10.0-windows7.0": [
       "AvalonEdit >= 6.3.1.120",
-      "MySql.Data >= 9.6.0"
+      "MySql.Data >= 9.6.0",
+      "SmartFormat >= 3.6.1"
     ]
   },
   "packageFolders": {
@@ -331,7 +404,7 @@
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
-    "version": "1.0.0",
+    "version": "1.0.0.1",
     "restore": {
       "projectUniqueName": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\AzerothEditor.csproj",
       "projectName": "AzerothEditor",
@@ -384,6 +457,10 @@
           "MySql.Data": {
             "target": "Package",
             "version": "[9.6.0, )"
+          },
+          "SmartFormat": {
+            "target": "Package",
+            "version": "[3.6.1, )"
           }
         },
         "imports": [

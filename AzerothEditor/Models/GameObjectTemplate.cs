@@ -6,6 +6,7 @@ public class GameObjectTemplate
     public int Type { get; set; }
     public int DisplayId { get; set; }
     public string Name { get; set; } = string.Empty;
+    public string DisplayName { get; set; } = string.Empty;
     public string IconName { get; set; } = string.Empty;
     public string CastBarCaption { get; set; } = string.Empty;
     public string Unk1 { get; set; } = string.Empty;

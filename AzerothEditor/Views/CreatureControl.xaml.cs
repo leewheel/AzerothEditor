@@ -13,9 +13,11 @@ public partial class CreatureControl : UserControl, IDisposable
     private CreatureTemplate? _currentCreature;
     private CreatureTemplateLocale? _currentCreatureLocale;
     private bool _disposed;
-    private int _currentOffset = 0;
+    private int _currentPage = 1;
+    private int _totalCount = 0;
     private const int PageSize = 200;
     private bool _isLoading = false;
+    private LootPreviewWindow? _lootWindow;
 
     public CreatureControl()
     {
@@ -83,37 +85,51 @@ public partial class CreatureControl : UserControl, IDisposable
 
     private async void BtnSearch_Click(object sender, System.Windows.RoutedEventArgs e)
     {
+        _currentPage = 1;
         await LoadCreaturesAsync();
     }
     
     private async void BtnLoadMore_Click(object sender, System.Windows.RoutedEventArgs e)
     {
-        await LoadCreaturesAsync(true);
+    }
+    
+    private async void BtnPrevPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (_currentPage > 1)
+        {
+            _currentPage--;
+            await LoadCreaturesAsync();
+        }
+    }
+    
+    private async void BtnNextPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        _currentPage++;
+        await LoadCreaturesAsync();
     }
 
-    private async System.Threading.Tasks.Task LoadCreaturesAsync(bool append = false)
+    private async System.Threading.Tasks.Task LoadCreaturesAsync()
     {
         if (_isLoading) return;
         
         try
         {
             _isLoading = true;
+            _creatures.Clear();
             var searchText = txtSearch.Text.Trim();
+            var offset = (_currentPage - 1) * PageSize;
             string query;
-            
-            if (!append)
-            {
-                _creatures.Clear();
-                _currentOffset = 0;
-            }
+            string countQuery;
             
             if (string.IsNullOrEmpty(searchText))
             {
-                query = $"SELECT entry, name, subname FROM creature_template LIMIT {PageSize} OFFSET {_currentOffset}";
+                countQuery = "SELECT COUNT(*) FROM creature_template";
+                query = $"SELECT entry, name, subname FROM creature_template LIMIT {PageSize} OFFSET {offset}";
             }
             else
             {
-                query = $"SELECT entry, name, subname FROM creature_template WHERE entry LIKE @search OR name LIKE @search OR subname LIKE @search LIMIT {PageSize} OFFSET {_currentOffset}";
+                countQuery = "SELECT COUNT(*) FROM creature_template WHERE entry LIKE @search OR name LIKE @search OR subname LIKE @search";
+                query = $"SELECT entry, name, subname FROM creature_template WHERE entry LIKE @search OR name LIKE @search OR subname LIKE @search LIMIT {PageSize} OFFSET {offset}";
             }
 
             var parameters = string.IsNullOrEmpty(searchText) ? Array.Empty<MySqlParameter>() : new[]
@@ -121,6 +137,9 @@ public partial class CreatureControl : UserControl, IDisposable
                 new MySqlParameter("@search", $"%{searchText}%")
             };
 
+            var countResult = await DatabaseService.ExecuteScalarAsync(countQuery, parameters);
+            _totalCount = Convert.ToInt32(countResult);
+            
             var dt = await DatabaseService.ExecuteQueryAsync(query, parameters);
             
             foreach (DataRow row in dt.Rows)
@@ -134,7 +153,10 @@ public partial class CreatureControl : UserControl, IDisposable
                 _creatures.Add(creature);
             }
             
-            _currentOffset += dt.Rows.Count;
+            var totalPages = (_totalCount + PageSize - 1) / PageSize;
+            txtPageInfo.Text = $"第 {_currentPage}/{totalPages} 页";
+            btnPrevPage.IsEnabled = _currentPage > 1;
+            btnNextPage.IsEnabled = _currentPage < totalPages;
         }
         catch (Exception ex)
         {
@@ -663,5 +685,22 @@ WHERE entry = {_currentCreature.Entry};
         {
             mainWindow.MainContent.Content = new SqlEditorControl(sql);
         }
+    }
+
+    private void BtnLootQuery_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (_currentCreature == null)
+        {
+            System.Windows.MessageBox.Show("请先选择一个生物", "提示", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+            return;
+        }
+        
+        if (_lootWindow == null || !_lootWindow.IsLoaded)
+        {
+            _lootWindow = new LootPreviewWindow(_currentCreature.Entry, LootPreviewWindow.LootType.Creature);
+            _lootWindow.Closed += (s, args) => _lootWindow = null;
+        }
+        _lootWindow.Show();
+        _lootWindow.Activate();
     }
 }

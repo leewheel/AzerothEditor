@@ -1,4 +1,4 @@
-﻿using System.Windows;
+﻿﻿﻿﻿﻿﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Linq;
@@ -109,7 +109,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private void CloseButton_Click(object sender, RoutedEventArgs e)
+    private async void CloseButton_Click(object sender, RoutedEventArgs e)
     {
         if (QuestPreviewWindow != null)
         {
@@ -119,7 +119,24 @@ public partial class MainWindow : Window
         {
             SmartAiPreviewWindow.ForceClose();
         }
+        
+        try
+        {
+            await DatabaseService.DisconnectAsync();
+        }
+        catch { }
+        
         Application.Current.Shutdown();
+        System.Diagnostics.Process.GetCurrentProcess().Kill();
+    }
+
+    private void AboutButton_Click(object sender, RoutedEventArgs e)
+    {
+        var aboutWindow = new AboutWindow
+        {
+            Owner = this
+        };
+        aboutWindow.ShowDialog();
     }
 
     private void BtnConnection_Click(object sender, RoutedEventArgs e)

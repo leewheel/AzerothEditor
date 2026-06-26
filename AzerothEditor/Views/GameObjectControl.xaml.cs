@@ -13,9 +13,11 @@ public partial class GameObjectControl : UserControl
     private ObservableCollection<GameObjectTemplate> _gameObjects = new();
     private GameObjectTemplate? _currentGameObject;
     private GameObjectTemplateLocale? _currentGameObjectLocale;
-    private int _currentOffset = 0;
+    private int _currentPage = 1;
+    private int _totalCount = 0;
     private const int PageSize = 200;
     private bool _isLoading = false;
+    private LootPreviewWindow? _lootWindow;
 
     public GameObjectControl()
     {
@@ -44,37 +46,66 @@ public partial class GameObjectControl : UserControl
 
     private async void BtnSearch_Click(object sender, RoutedEventArgs e)
     {
+        _currentPage = 1;
         await LoadGameObjectsAsync();
     }
     
     private async void BtnLoadMore_Click(object sender, RoutedEventArgs e)
     {
-        await LoadGameObjectsAsync(true);
+    }
+    
+    private async void BtnPrevPage_Click(object sender, RoutedEventArgs e)
+    {
+        if (_currentPage > 1)
+        {
+            _currentPage--;
+            await LoadGameObjectsAsync();
+        }
+    }
+    
+    private async void BtnNextPage_Click(object sender, RoutedEventArgs e)
+    {
+        _currentPage++;
+        await LoadGameObjectsAsync();
     }
 
-    private async System.Threading.Tasks.Task LoadGameObjectsAsync(bool append = false)
+    private async System.Threading.Tasks.Task LoadGameObjectsAsync()
     {
         if (_isLoading) return;
         
         try
         {
             _isLoading = true;
+            _gameObjects.Clear();
             var searchText = txtSearch.Text.Trim();
+            var showEmptyName = chkShowEmptyName.IsChecked == true;
+            var offset = (_currentPage - 1) * PageSize;
             string query;
+            string countQuery;
             
-            if (!append)
-            {
-                _gameObjects.Clear();
-                _currentOffset = 0;
-            }
+            var nameFilter = showEmptyName ? "" : " AND (g.name IS NOT NULL AND g.name != '')";
             
             if (string.IsNullOrEmpty(searchText))
             {
-                query = $"SELECT entry, name FROM gameobject_template LIMIT {PageSize} OFFSET {_currentOffset}";
+                countQuery = $"SELECT COUNT(*) FROM gameobject_template g WHERE 1=1{nameFilter}";
+                query = $@"SELECT g.entry, g.name, COALESCE(l.Name, '') as NameLocale
+                    FROM gameobject_template g
+                    LEFT JOIN gameobject_template_locale l ON l.Entry = g.entry AND l.locale = 'zhCN'
+                    WHERE 1=1{nameFilter}
+                    ORDER BY g.entry
+                    LIMIT {PageSize} OFFSET {offset}";
             }
             else
             {
-                query = $"SELECT entry, name FROM gameobject_template WHERE entry LIKE @search OR name LIKE @search LIMIT {PageSize} OFFSET {_currentOffset}";
+                countQuery = $@"SELECT COUNT(*) FROM gameobject_template g
+                    LEFT JOIN gameobject_template_locale l ON l.Entry = g.entry AND l.locale = 'zhCN'
+                    WHERE (g.entry LIKE @search OR g.name LIKE @search OR l.Name LIKE @search){nameFilter}";
+                query = $@"SELECT g.entry, g.name, COALESCE(l.Name, '') as NameLocale
+                    FROM gameobject_template g
+                    LEFT JOIN gameobject_template_locale l ON l.Entry = g.entry AND l.locale = 'zhCN'
+                    WHERE (g.entry LIKE @search OR g.name LIKE @search OR l.Name LIKE @search){nameFilter}
+                    ORDER BY g.entry
+                    LIMIT {PageSize} OFFSET {offset}";
             }
 
             var parameters = string.IsNullOrEmpty(searchText) ? Array.Empty<MySqlParameter>() : new[]
@@ -82,6 +113,9 @@ public partial class GameObjectControl : UserControl
                 new MySqlParameter("@search", $"%{searchText}%")
             };
 
+            var countResult = await DatabaseService.ExecuteScalarAsync(countQuery, parameters);
+            _totalCount = Convert.ToInt32(countResult);
+            
             var dt = await DatabaseService.ExecuteQueryAsync(query, parameters);
             
             foreach (DataRow row in dt.Rows)
@@ -89,12 +123,16 @@ public partial class GameObjectControl : UserControl
                 var gameObject = new GameObjectTemplate
                 {
                     Entry = Convert.ToInt32(row["entry"]),
-                    Name = row["name"].ToString() ?? string.Empty
+                    Name = row["name"].ToString() ?? string.Empty,
+                    DisplayName = row["NameLocale"].ToString() ?? string.Empty
                 };
                 _gameObjects.Add(gameObject);
             }
             
-            _currentOffset += dt.Rows.Count;
+            var totalPages = (_totalCount + PageSize - 1) / PageSize;
+            txtPageInfo.Text = $"第 {_currentPage}/{totalPages} 页";
+            btnPrevPage.IsEnabled = _currentPage > 1;
+            btnNextPage.IsEnabled = _currentPage < totalPages;
         }
         catch (Exception ex)
         {
@@ -209,7 +247,7 @@ public partial class GameObjectControl : UserControl
     {
         try
         {
-            var query = "SELECT * FROM gameobject_template_locale WHERE entry = @entry AND locale = @locale";
+            var query = "SELECT * FROM gameobject_template_locale WHERE Entry = @entry AND locale = @locale";
             var parameters = new[]
             {
                 new MySqlParameter("@entry", entry),
@@ -221,14 +259,24 @@ public partial class GameObjectControl : UserControl
             if (dt.Rows.Count > 0)
             {
                 var row = dt.Rows[0];
+                string nameValue = "";
+                foreach (System.Data.DataColumn col in dt.Columns)
+                {
+                    if (col.ColumnName.ToLower() == "name")
+                    {
+                        nameValue = row[col].ToString() ?? "";
+                        break;
+                    }
+                }
+                
                 _currentGameObjectLocale = new GameObjectTemplateLocale
                 {
-                    Entry = Convert.ToInt32(row["entry"]),
-                    Locale = row["locale"].ToString() ?? string.Empty,
-                    Name = row["Name"].ToString() ?? string.Empty,
-                    CastBarCaption = row["CastBarCaption"].ToString() ?? string.Empty,
-                    Unk1 = row["Unk1"].ToString() ?? string.Empty,
-                    VerifiedBuild = row["VerifiedBuild"].ToString() ?? string.Empty
+                    Entry = entry,
+                    Locale = "zhCN",
+                    Name = nameValue,
+                    CastBarCaption = GetColumnValueIgnoreCase(row, "CastBarCaption"),
+                    Unk1 = GetColumnValueIgnoreCase(row, "Unk1"),
+                    VerifiedBuild = GetColumnValueIgnoreCase(row, "VerifiedBuild")
                 };
             }
             else
@@ -256,6 +304,18 @@ public partial class GameObjectControl : UserControl
                 VerifiedBuild = string.Empty
             };
         }
+    }
+    
+    private string GetColumnValueIgnoreCase(System.Data.DataRow row, string columnName)
+    {
+        foreach (System.Data.DataColumn col in row.Table.Columns)
+        {
+            if (col.ColumnName.ToLower() == columnName.ToLower())
+            {
+                return row[col].ToString() ?? "";
+            }
+        }
+        return "";
     }
 
     private void LoadGameObjectToUI(GameObjectTemplate gameObject, GameObjectTemplateLocale? gameObjectLocale = null)
@@ -538,5 +598,22 @@ WHERE entry = {_currentGameObject.Entry};
         {
             mainWindow.MainContent.Content = new SqlEditorControl(sql);
         }
+    }
+
+    private void BtnLootQuery_Click(object sender, RoutedEventArgs e)
+    {
+        if (_currentGameObject == null)
+        {
+            MessageBox.Show("请先选择一个游戏对象", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        
+        if (_lootWindow == null || !_lootWindow.IsLoaded)
+        {
+            _lootWindow = new LootPreviewWindow(_currentGameObject.Entry, LootPreviewWindow.LootType.GameObject);
+            _lootWindow.Closed += (s, args) => _lootWindow = null;
+        }
+        _lootWindow.Show();
+        _lootWindow.Activate();
     }
 }

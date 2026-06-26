@@ -12,29 +12,50 @@ public partial class TrainerControl : UserControl
     private ObservableCollection<TrainerSpellItem> _spells = new();
     private TrainerItem? _currentItem;
     private TrainerSpellItem? _currentSpell;
-    private int _currentPage = 0;
+    private int _currentPage = 1;
+    private int _totalCount = 0;
     private const int PageSize = 100;
-    private bool _hasMoreData = false;
     private string _lastSearchText = "";
 
     public TrainerControl() { InitializeComponent(); lstItems.ItemsSource = _items; dgSpells.ItemsSource = _spells; }
 
     private void BtnNew_Click(object sender, System.Windows.RoutedEventArgs e) { _currentItem = new TrainerItem(); _spells.Clear(); _currentSpell = null; LoadToUI(); }
-    private async void BtnSearch_Click(object sender, System.Windows.RoutedEventArgs e) { _currentPage = 0; _lastSearchText = txtSearch.Text.Trim(); _items.Clear(); await LoadAsync(); }
-    private async void BtnLoadMore_Click(object sender, System.Windows.RoutedEventArgs e) { _currentPage++; await LoadAsync(); }
+    private async void BtnSearch_Click(object sender, System.Windows.RoutedEventArgs e) { _currentPage = 1; _lastSearchText = txtSearch.Text.Trim(); _items.Clear(); await LoadAsync(); }
+
+    private async void BtnPrevPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (_currentPage > 1) { _currentPage--; _items.Clear(); await LoadAsync(); }
+    }
+
+    private async void BtnNextPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        var totalPages = (_totalCount + PageSize - 1) / PageSize;
+        if (_currentPage < totalPages) { _currentPage++; _items.Clear(); await LoadAsync(); }
+    }
 
     private async System.Threading.Tasks.Task LoadAsync()
     {
         try
         {
-            var offset = _currentPage * PageSize;
+            var countQuery = string.IsNullOrEmpty(_lastSearchText)
+                ? "SELECT COUNT(*) FROM trainer"
+                : "SELECT COUNT(*) FROM trainer WHERE Id LIKE @s OR Name LIKE @s";
+            var countParams = string.IsNullOrEmpty(_lastSearchText) ? Array.Empty<MySqlParameter>() : new[] { new MySqlParameter("@s", $"%{_lastSearchText}%") };
+            var countResult = await DatabaseService.ExecuteScalarAsync(countQuery, countParams);
+            _totalCount = Convert.ToInt32(countResult);
+
+            var offset = (_currentPage - 1) * PageSize;
             var query = string.IsNullOrEmpty(_lastSearchText)
                 ? $"SELECT * FROM trainer ORDER BY Id LIMIT {PageSize} OFFSET {offset}"
                 : $"SELECT * FROM trainer WHERE Id LIKE @s OR Name LIKE @s ORDER BY Id LIMIT {PageSize} OFFSET {offset}";
             var p = string.IsNullOrEmpty(_lastSearchText) ? Array.Empty<MySqlParameter>() : new[] { new MySqlParameter("@s", $"%{_lastSearchText}%"), new MySqlParameter("@s", $"%{_lastSearchText}%") };
             var dt = await DatabaseService.ExecuteQueryAsync(query, p);
             foreach (DataRow r in dt.Rows) _items.Add(new TrainerItem { Id = GetInt(r, "Id"), Name = GetStr(r, "Name"), TrainerType = GetInt(r, "TrainerType"), GossipMenuId = GetInt(r, "GossipMenuId"), SpellListId = GetInt(r, "SpellListId"), VerifiedBuild = GetInt(r, "VerifiedBuild") });
-            _hasMoreData = dt.Rows.Count == PageSize; btnLoadMore.Visibility = _hasMoreData ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+            
+            var totalPages = (_totalCount + PageSize - 1) / PageSize;
+            txtPageInfo.Text = $"第 {_currentPage}/{totalPages} 页";
+            btnPrevPage.IsEnabled = _currentPage > 1;
+            btnNextPage.IsEnabled = _currentPage < totalPages;
         }
         catch { }
     }

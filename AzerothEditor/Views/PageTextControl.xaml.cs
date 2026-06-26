@@ -10,30 +10,51 @@ public partial class PageTextControl : UserControl
 {
     private ObservableCollection<PageTextItem> _items = new();
     private PageTextItem? _currentItem;
-    private int _currentPage = 0;
+    private int _currentPage = 1;
+    private int _totalCount = 0;
     private const int PageSize = 100;
-    private bool _hasMoreData = false;
     private string _lastSearchText = "";
     private const string LOCALE = "zhCN";
 
     public PageTextControl() { InitializeComponent(); lstItems.ItemsSource = _items; }
 
     private void BtnNew_Click(object sender, System.Windows.RoutedEventArgs e) { _currentItem = new PageTextItem(); LoadToUI(); }
-    private async void BtnSearch_Click(object sender, System.Windows.RoutedEventArgs e) { _currentPage = 0; _lastSearchText = txtSearch.Text.Trim(); _items.Clear(); await LoadAsync(); }
-    private async void BtnLoadMore_Click(object sender, System.Windows.RoutedEventArgs e) { _currentPage++; await LoadAsync(); }
+    private async void BtnSearch_Click(object sender, System.Windows.RoutedEventArgs e) { _currentPage = 1; _lastSearchText = txtSearch.Text.Trim(); _items.Clear(); await LoadAsync(); }
+
+    private async void BtnPrevPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (_currentPage > 1) { _currentPage--; _items.Clear(); await LoadAsync(); }
+    }
+
+    private async void BtnNextPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        var totalPages = (_totalCount + PageSize - 1) / PageSize;
+        if (_currentPage < totalPages) { _currentPage++; _items.Clear(); await LoadAsync(); }
+    }
 
     private async System.Threading.Tasks.Task LoadAsync()
     {
         try
         {
-            var offset = _currentPage * PageSize;
+            var countQuery = string.IsNullOrEmpty(_lastSearchText)
+                ? "SELECT COUNT(*) FROM page_text"
+                : "SELECT COUNT(*) FROM page_text WHERE Id LIKE @s OR Text LIKE @s";
+            var countParams = string.IsNullOrEmpty(_lastSearchText) ? Array.Empty<MySqlParameter>() : new[] { new MySqlParameter("@s", $"%{_lastSearchText}%") };
+            var countResult = await DatabaseService.ExecuteScalarAsync(countQuery, countParams);
+            _totalCount = Convert.ToInt32(countResult);
+
+            var offset = (_currentPage - 1) * PageSize;
             var query = string.IsNullOrEmpty(_lastSearchText)
                 ? $"SELECT * FROM page_text ORDER BY Id LIMIT {PageSize} OFFSET {offset}"
                 : $"SELECT * FROM page_text WHERE Id LIKE @s OR Text LIKE @s ORDER BY Id LIMIT {PageSize} OFFSET {offset}";
             var p = string.IsNullOrEmpty(_lastSearchText) ? Array.Empty<MySqlParameter>() : new[] { new MySqlParameter("@s", $"%{_lastSearchText}%"), new MySqlParameter("@s", $"%{_lastSearchText}%") };
             var dt = await DatabaseService.ExecuteQueryAsync(query, p);
             foreach (DataRow r in dt.Rows) _items.Add(new PageTextItem { Id = GetInt(r, "Id"), Text = GetStr(r, "Text"), NextPageId = GetInt(r, "NextPageId"), VerifiedBuild = GetInt(r, "VerifiedBuild") });
-            _hasMoreData = dt.Rows.Count == PageSize; btnLoadMore.Visibility = _hasMoreData ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+            
+            var totalPages = (_totalCount + PageSize - 1) / PageSize;
+            txtPageInfo.Text = $"第 {_currentPage}/{totalPages} 页";
+            btnPrevPage.IsEnabled = _currentPage > 1;
+            btnNextPage.IsEnabled = _currentPage < totalPages;
         }
         catch { }
     }
@@ -55,8 +76,119 @@ public partial class PageTextControl : UserControl
         catch { _currentItem.TextLocale = ""; }
     }
 
-    private void LoadToUI() { if (_currentItem == null) return; txtId.Text = _currentItem.Id.ToString(); txtText.Text = _currentItem.Text; txtTextLocale.Text = _currentItem.TextLocale; txtNextPageId.Text = _currentItem.NextPageId.ToString(); txtVerifiedBuild.Text = _currentItem.VerifiedBuild.ToString(); }
+    private async void LoadToUI() 
+    { 
+        if (_currentItem == null) return; 
+        txtId.Text = _currentItem.Id.ToString(); 
+        txtText.Text = _currentItem.Text; 
+        txtTextLocale.Text = _currentItem.TextLocale; 
+        txtNextPageId.Text = _currentItem.NextPageId.ToString(); 
+        txtVerifiedBuild.Text = _currentItem.VerifiedBuild.ToString();
+        await UpdateNavigationButtons();
+    }
+    
     private void SaveFromUI() { if (_currentItem == null) return; _currentItem.Id = int.TryParse(txtId.Text, out var id) ? id : 0; _currentItem.Text = txtText.Text; _currentItem.NextPageId = int.TryParse(txtNextPageId.Text, out var n) ? n : 0; _currentItem.VerifiedBuild = int.TryParse(txtVerifiedBuild.Text, out var v) ? v : 0; }
+
+    private void txtNextPageId_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        UpdateNextPageButton();
+    }
+    
+    private async System.Threading.Tasks.Task UpdateNavigationButtons()
+    {
+        UpdateNextPageButton();
+        await UpdatePrevPageButton();
+    }
+    
+    private void UpdateNextPageButton()
+    {
+        if (int.TryParse(txtNextPageId.Text, out int nextId) && nextId > 0)
+        {
+            btnGotoNextPage.Visibility = System.Windows.Visibility.Visible;
+        }
+        else
+        {
+            btnGotoNextPage.Visibility = System.Windows.Visibility.Collapsed;
+        }
+    }
+    
+    private async System.Threading.Tasks.Task UpdatePrevPageButton()
+    {
+        if (_currentItem == null) 
+        {
+            btnGotoPrevPage.Visibility = System.Windows.Visibility.Collapsed;
+            return;
+        }
+        
+        try
+        {
+            var result = await DatabaseService.ExecuteScalarAsync(
+                "SELECT Id FROM page_text WHERE NextPageId = @id LIMIT 1",
+                new[] { new MySqlParameter("@id", _currentItem.Id) });
+            
+            if (result != null && result != DBNull.Value)
+            {
+                btnGotoPrevPage.Visibility = System.Windows.Visibility.Visible;
+                btnGotoPrevPage.Tag = Convert.ToInt32(result);
+            }
+            else
+            {
+                btnGotoPrevPage.Visibility = System.Windows.Visibility.Collapsed;
+            }
+        }
+        catch
+        {
+            btnGotoPrevPage.Visibility = System.Windows.Visibility.Collapsed;
+        }
+    }
+
+    private async void BtnGotoPrevPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (btnGotoPrevPage.Tag is int prevId && prevId > 0)
+        {
+            await GotoPageAsync(prevId);
+        }
+    }
+
+    private async void BtnGotoNextPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (int.TryParse(txtNextPageId.Text, out int nextId) && nextId > 0)
+        {
+            await GotoPageAsync(nextId);
+        }
+    }
+    
+    private async System.Threading.Tasks.Task GotoPageAsync(int pageId)
+    {
+        var dt = await DatabaseService.ExecuteQueryAsync("SELECT * FROM page_text WHERE Id = @id", new[] { new MySqlParameter("@id", pageId) });
+        if (dt.Rows.Count > 0)
+        {
+            var r = dt.Rows[0];
+            _currentItem = new PageTextItem 
+            { 
+                Id = GetInt(r, "Id"), 
+                Text = GetStr(r, "Text"), 
+                NextPageId = GetInt(r, "NextPageId"), 
+                VerifiedBuild = GetInt(r, "VerifiedBuild") 
+            };
+            await LoadLocaleAsync(pageId);
+            LoadToUI();
+            
+            for (int i = 0; i < _items.Count; i++)
+            {
+                if (_items[i].Id == pageId)
+                {
+                    lstItems.SelectedIndex = i;
+                    lstItems.ScrollIntoView(_items[i]);
+                    break;
+                }
+            }
+        }
+        else
+        {
+            System.Windows.MessageBox.Show($"未找到 ID 为 {pageId} 的页面文本");
+        }
+    }
 
     private async void BtnSave_Click(object sender, System.Windows.RoutedEventArgs e)
     {

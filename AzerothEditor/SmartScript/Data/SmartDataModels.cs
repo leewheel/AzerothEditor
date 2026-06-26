@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace AzerothEditor.SmartScript.Data
@@ -54,22 +55,22 @@ namespace AzerothEditor.SmartScript.Data
         [JsonPropertyName("fparameters")] public List<SmartFloatParameterJsonData>? FloatParameters { get; set; }
         [JsonPropertyName("sparameters")] public List<SmartStringParameterJsonData>? StringParameters { get; set; }
         [JsonPropertyName("description")] public string Description { get; set; } = "";
-        [JsonPropertyName("types")] public SmartSourceTargetType RawTypes { get; set; }
+        [JsonPropertyName("types")] public string? Types { get; set; }
         [JsonPropertyName("is_only_target")] public bool IsOnlyTarget { get; set; }
-        [JsonPropertyName("sources")] public SmartSourceTargetType Sources { get; set; }
+        [JsonPropertyName("sources")] public string? Sources { get; set; }
         [JsonPropertyName("tags")] public List<string>? Tags { get; set; }
         [JsonPropertyName("do_not_propose_target")] public bool DoNotProposeTarget { get; set; }
-        [JsonPropertyName("target_types")] public SmartSourceTargetType TargetTypes { get; set; }
+        [JsonPropertyName("target_types")] public string? TargetTypes { get; set; }
         [JsonPropertyName("implicit_source")] public string? ImplicitSource { get; set; }
         [JsonPropertyName("source_in_action")] public bool SourceStoreInAction { get; set; }
         [JsonPropertyName("uses_target_position")] public bool UsesTargetPosition { get; set; }
         [JsonPropertyName("target_is_source")] public bool TargetIsSource { get; set; }
         [JsonPropertyName("is_timed")] public bool IsTimed { get; set; }
         [JsonPropertyName("is_invoker")] public bool IsInvoker { get; set; }
-        [JsonPropertyName("flags")] public ActionFlags Flags { get; set; }
+        [JsonPropertyName("flags")] public string? Flags { get; set; }
         [JsonPropertyName("comment_field")] public string? CommentField { get; set; }
         [JsonPropertyName("replace_with_id")] public int? ReplaceWithId { get; set; }
-        [JsonPropertyName("usable_with_script_types")] public int? UsableWithScriptTypes { get; set; }
+        [JsonPropertyName("usable_with_script_types")] public string? UsableWithScriptTypes { get; set; }
         [JsonPropertyName("usable_with_event_types")] public List<int>? UsableWithEventTypes { get; set; }
         [JsonPropertyName("description_rules")] public List<SmartDescriptionRulesJsonData>? DescriptionRules { get; set; }
         [JsonPropertyName("rules")] public List<SmartRule>? Rules { get; set; }
@@ -86,7 +87,7 @@ namespace AzerothEditor.SmartScript.Data
         [JsonPropertyName("required")] public bool Required { get; set; }
         [JsonPropertyName("defaultVal")] public long DefaultVal { get; set; }
         [JsonPropertyName("enter_to_accept")] public bool EnterToAccept { get; set; }
-        [JsonPropertyName("values")] public Dictionary<long, string>? Values { get; set; }
+        [JsonPropertyName("values")] public Dictionary<string, JsonElement>? Values { get; set; }
     }
 
     public class SmartFloatParameterJsonData

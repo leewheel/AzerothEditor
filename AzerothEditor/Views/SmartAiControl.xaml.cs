@@ -11,9 +11,9 @@ public partial class SmartAiControl : UserControl
 {
     private ObservableCollection<SmartScripts> _smartAis = new();
     private SmartScripts? _currentSmartAi;
-    private int _currentPage = 0;
+    private int _currentPage = 1;
+    private int _totalCount = 0;
     private const int PageSize = 100;
-    private bool _hasMoreData = false;
     private string _lastSearchText = "";
     private const string LOCALE = "zhCN";
 
@@ -118,16 +118,31 @@ public partial class SmartAiControl : UserControl
 
     private async void BtnSearch_Click(object sender, System.Windows.RoutedEventArgs e)
     {
-        _currentPage = 0;
+        _currentPage = 1;
         _lastSearchText = txtSearch.Text.Trim();
         _smartAis.Clear();
         await LoadSmartAisAsync();
     }
 
-    private async void BtnLoadMore_Click(object sender, System.Windows.RoutedEventArgs e)
+    private async void BtnPrevPage_Click(object sender, System.Windows.RoutedEventArgs e)
     {
-        _currentPage++;
-        await LoadSmartAisAsync();
+        if (_currentPage > 1)
+        {
+            _currentPage--;
+            _smartAis.Clear();
+            await LoadSmartAisAsync();
+        }
+    }
+
+    private async void BtnNextPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        var totalPages = (_totalCount + PageSize - 1) / PageSize;
+        if (_currentPage < totalPages)
+        {
+            _currentPage++;
+            _smartAis.Clear();
+            await LoadSmartAisAsync();
+        }
     }
 
     private async System.Threading.Tasks.Task LoadSmartAisAsync()
@@ -135,7 +150,15 @@ public partial class SmartAiControl : UserControl
         try
         {
             var searchText = _lastSearchText;
-            var offset = _currentPage * PageSize;
+            
+            var countQuery = string.IsNullOrEmpty(searchText)
+                ? "SELECT COUNT(*) FROM smart_scripts"
+                : "SELECT COUNT(*) FROM smart_scripts WHERE entryorguid LIKE @search OR comment LIKE @search";
+            var countParams = string.IsNullOrEmpty(searchText) ? Array.Empty<MySqlParameter>() : new[] { new MySqlParameter("@search", $"%{searchText}%") };
+            var countResult = await DatabaseService.ExecuteScalarAsync(countQuery, countParams);
+            _totalCount = Convert.ToInt32(countResult);
+
+            var offset = (_currentPage - 1) * PageSize;
             string query;
 
             if (string.IsNullOrEmpty(searchText))
@@ -199,8 +222,10 @@ public partial class SmartAiControl : UserControl
                 _smartAis.Add(smartAi);
             }
 
-            _hasMoreData = dt.Rows.Count == PageSize;
-            btnLoadMore.Visibility = _hasMoreData ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+            var totalPages = (_totalCount + PageSize - 1) / PageSize;
+            txtPageInfo.Text = $"第 {_currentPage}/{totalPages} 页";
+            btnPrevPage.IsEnabled = _currentPage > 1;
+            btnNextPage.IsEnabled = _currentPage < totalPages;
         }
         catch (Exception ex)
         {

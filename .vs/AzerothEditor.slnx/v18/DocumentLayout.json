@@ -3,6 +3,66 @@
   "WorkspaceRootPath": "D:\\SAIEditer\\AzerothEditor\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\views\\npctextcontrol.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\views\\npctextcontrol.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\views\\pagetextcontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\views\\pagetextcontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\azerotheditor.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\azerotheditor.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\smartdata\\events.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\smartdata\\events.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\azerotheditor.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\azerotheditor.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\smartdata\\actions.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\smartdata\\actions.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\smartdata\\smart_scripts_cn.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\smartdata\\smart_scripts_cn.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\smartdata\\actions_groups.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\smartdata\\actions_groups.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\smartdata\\targets_groups.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\smartdata\\targets_groups.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\smartdata\\targets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\smartdata\\targets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\views\\smartscripteditorwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\views\\smartscripteditorwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\views\\smarteventeditordialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\views\\smarteventeditordialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\views\\smartconditioneditordialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\views\\smartconditioneditordialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\smartscript\\smartscriptmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\smartscript\\smartscriptmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -41,14 +101,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\views\\questcontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\views\\questcontrol.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|d:\\saiediter\\azerotheditor\\azerotheditor\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{2345765C-B6E3-EE3B-7760-A79230F81162}|AzerothEditor\\AzerothEditor.csproj|solutionrelative:azerotheditor\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     }
   ],
   "DocumentGroupContainers": [
@@ -58,24 +110,199 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "NpcTextControl.xaml.cs",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\NpcTextControl.xaml.cs",
+              "RelativeDocumentMoniker": "AzerothEditor\\Views\\NpcTextControl.xaml.cs",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\NpcTextControl.xaml.cs",
+              "RelativeToolTip": "AzerothEditor\\Views\\NpcTextControl.xaml.cs",
+              "ViewState": "AgIAAPcAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-20T11:34:56.832Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AzerothEditor.csproj",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\AzerothEditor.csproj",
+              "RelativeDocumentMoniker": "AzerothEditor\\AzerothEditor.csproj",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\AzerothEditor.csproj",
+              "RelativeToolTip": "AzerothEditor\\AzerothEditor.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-02-20T09:13:19.055Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AzerothEditor",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\AzerothEditor.csproj",
+              "RelativeDocumentMoniker": "AzerothEditor\\AzerothEditor.csproj",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\AzerothEditor.csproj",
+              "RelativeToolTip": "AzerothEditor\\AzerothEditor.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-02-20T09:47:00.171Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "events.json",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\SmartData\\events.json",
+              "RelativeDocumentMoniker": "AzerothEditor\\SmartData\\events.json",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\SmartData\\events.json",
+              "RelativeToolTip": "AzerothEditor\\SmartData\\events.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-20T02:12:20.225Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "actions_groups.json",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\SmartData\\actions_groups.json",
+              "RelativeDocumentMoniker": "AzerothEditor\\SmartData\\actions_groups.json",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\SmartData\\actions_groups.json",
+              "RelativeToolTip": "AzerothEditor\\SmartData\\actions_groups.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-20T02:12:13.849Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "targets_groups.json",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\SmartData\\targets_groups.json",
+              "RelativeDocumentMoniker": "AzerothEditor\\SmartData\\targets_groups.json",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\SmartData\\targets_groups.json",
+              "RelativeToolTip": "AzerothEditor\\SmartData\\targets_groups.json",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-20T02:12:09.178Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "targets.json",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\SmartData\\targets.json",
+              "RelativeDocumentMoniker": "AzerothEditor\\SmartData\\targets.json",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\SmartData\\targets.json",
+              "RelativeToolTip": "AzerothEditor\\SmartData\\targets.json",
+              "ViewState": "AgIAAJ4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-20T02:11:57.641Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "smart_scripts_cn.json",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\SmartData\\smart_scripts_cn.json",
+              "RelativeDocumentMoniker": "AzerothEditor\\SmartData\\smart_scripts_cn.json",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\SmartData\\smart_scripts_cn.json",
+              "RelativeToolTip": "AzerothEditor\\SmartData\\smart_scripts_cn.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-20T02:11:40.209Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "actions.json",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\SmartData\\actions.json",
+              "RelativeDocumentMoniker": "AzerothEditor\\SmartData\\actions.json",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\SmartData\\actions.json",
+              "RelativeToolTip": "AzerothEditor\\SmartData\\actions.json",
+              "ViewState": "AgIAAGgDAAAAAAAAAAASwDQFAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-20T02:09:50.598Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\MainWindow.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\MainWindow.xaml",
+              "RelativeToolTip": "AzerothEditor\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-15T00:48:46.916Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PageTextControl.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\PageTextControl.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\Views\\PageTextControl.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\PageTextControl.xaml",
+              "RelativeToolTip": "AzerothEditor\\Views\\PageTextControl.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-20T11:15:03.354Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "SmartScriptEditorWindow.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\SmartScriptEditorWindow.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\Views\\SmartScriptEditorWindow.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\SmartScriptEditorWindow.xaml",
+              "RelativeToolTip": "AzerothEditor\\Views\\SmartScriptEditorWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-20T01:23:51.604Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "SmartEventEditorDialog.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\SmartEventEditorDialog.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\Views\\SmartEventEditorDialog.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\SmartEventEditorDialog.xaml",
+              "RelativeToolTip": "AzerothEditor\\Views\\SmartEventEditorDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-20T01:23:38.036Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "App.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\App.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\App.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\App.xaml",
+              "RelativeToolTip": "AzerothEditor\\App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-15T00:48:44.086Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "SmartConditionEditorDialog.xaml",
+              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\SmartConditionEditorDialog.xaml",
+              "RelativeDocumentMoniker": "AzerothEditor\\Views\\SmartConditionEditorDialog.xaml",
+              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\SmartConditionEditorDialog.xaml",
+              "RelativeToolTip": "AzerothEditor\\Views\\SmartConditionEditorDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-20T01:23:34.04Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
               "Title": "SmartScriptModel.cs",
               "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\SmartScript\\SmartScriptModel.cs",
               "RelativeDocumentMoniker": "AzerothEditor\\SmartScript\\SmartScriptModel.cs",
               "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\SmartScript\\SmartScriptModel.cs",
               "RelativeToolTip": "AzerothEditor\\SmartScript\\SmartScriptModel.cs",
-              "ViewState": "AgIAABoAAAAAAAAAAAA3wCcAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAABsAAAAAAAAAAAAYwCcAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-16T07:32:49.358Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-16T07:32:49.358Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 16,
               "Title": "GameTeleControl.xaml",
               "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\GameTeleControl.xaml",
               "RelativeDocumentMoniker": "AzerothEditor\\Views\\GameTeleControl.xaml",
@@ -86,7 +313,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 17,
               "Title": "GameObjectControl.xaml",
               "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\GameObjectControl.xaml",
               "RelativeDocumentMoniker": "AzerothEditor\\Views\\GameObjectControl.xaml",
@@ -97,7 +324,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 18,
               "Title": "FlagsSelectorWindow.xaml",
               "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\FlagsSelectorWindow.xaml",
               "RelativeDocumentMoniker": "AzerothEditor\\Views\\FlagsSelectorWindow.xaml",
@@ -108,7 +335,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 19,
               "Title": "CreatureControl.xaml",
               "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\CreatureControl.xaml",
               "RelativeDocumentMoniker": "AzerothEditor\\Views\\CreatureControl.xaml",
@@ -119,7 +346,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 20,
               "Title": "ConnectionWindow.xaml",
               "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\ConnectionWindow.xaml",
               "RelativeDocumentMoniker": "AzerothEditor\\Views\\ConnectionWindow.xaml",
@@ -130,7 +357,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 22,
               "Title": "WelcomeControl.xaml",
               "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\WelcomeControl.xaml",
               "RelativeDocumentMoniker": "AzerothEditor\\Views\\WelcomeControl.xaml",
@@ -141,7 +368,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 23,
               "Title": "QuestPreviewWindow.xaml",
               "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\QuestPreviewWindow.xaml",
               "RelativeDocumentMoniker": "AzerothEditor\\Views\\QuestPreviewWindow.xaml",
@@ -152,7 +379,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 24,
               "Title": "QuestControl.xaml",
               "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\QuestControl.xaml",
               "RelativeDocumentMoniker": "AzerothEditor\\Views\\QuestControl.xaml",
@@ -163,7 +390,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 21,
               "Title": "ConnectionControl.xaml",
               "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\Views\\ConnectionControl.xaml",
               "RelativeDocumentMoniker": "AzerothEditor\\Views\\ConnectionControl.xaml",
@@ -171,28 +398,6 @@
               "RelativeToolTip": "AzerothEditor\\Views\\ConnectionControl.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-02-15T14:58:21.587Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "MainWindow.xaml",
-              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\MainWindow.xaml",
-              "RelativeDocumentMoniker": "AzerothEditor\\MainWindow.xaml",
-              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\MainWindow.xaml",
-              "RelativeToolTip": "AzerothEditor\\MainWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-02-15T00:48:46.916Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "App.xaml",
-              "DocumentMoniker": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\App.xaml",
-              "RelativeDocumentMoniker": "AzerothEditor\\App.xaml",
-              "ToolTip": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\App.xaml",
-              "RelativeToolTip": "AzerothEditor\\App.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-02-15T00:48:44.086Z"
             }
           ]
         }

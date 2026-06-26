@@ -5,7 +5,7 @@
   },
   "projects": {
     "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\AzerothEditor.csproj": {
-      "version": "1.0.0",
+      "version": "1.0.0.1",
       "restore": {
         "projectUniqueName": "D:\\SAIEditer\\AzerothEditor\\AzerothEditor\\AzerothEditor.csproj",
         "projectName": "AzerothEditor",
@@ -58,6 +58,10 @@
             "MySql.Data": {
               "target": "Package",
               "version": "[9.6.0, )"
+            },
+            "SmartFormat": {
+              "target": "Package",
+              "version": "[3.6.1, )"
             }
           },
           "imports": [

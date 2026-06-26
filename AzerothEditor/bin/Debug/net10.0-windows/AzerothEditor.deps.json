@@ -6,10 +6,11 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "AzerothEditor/1.0.0.0": {
+      "AzerothEditor/1.0.0.1": {
         "dependencies": {
           "AvalonEdit": "6.3.1.120",
-          "MySql.Data": "9.6.0"
+          "MySql.Data": "9.6.0",
+          "SmartFormat": "3.6.1"
         },
         "runtime": {
           "AzerothEditor.dll": {}
@@ -108,6 +109,17 @@
           }
         }
       },
+      "SmartFormat/3.6.1": {
+        "dependencies": {
+          "ZString": "2.6.0"
+        },
+        "runtime": {
+          "lib/net8.0/SmartFormat.dll": {
+            "assemblyVersion": "3.0.0.0",
+            "fileVersion": "3.6.1.0"
+          }
+        }
+      },
       "ZstdSharp.Port/0.8.6": {
         "runtime": {
           "lib/net9.0/ZstdSharp.dll": {
@@ -115,11 +127,19 @@
             "fileVersion": "0.8.6.0"
           }
         }
+      },
+      "ZString/2.6.0": {
+        "runtime": {
+          "lib/net7.0/ZString.dll": {
+            "assemblyVersion": "2.6.0.0",
+            "fileVersion": "2.6.0.0"
+          }
+        }
       }
     }
   },
   "libraries": {
-    "AzerothEditor/1.0.0.0": {
+    "AzerothEditor/1.0.0.1": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -173,12 +193,26 @@
       "path": "mysql.data/9.6.0",
       "hashPath": "mysql.data.9.6.0.nupkg.sha512"
     },
+    "SmartFormat/3.6.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-URa4c3DJcP8B+WNK3jd1AyuBAXmyRKEwTifzJOLeZ9Vud5PcQTGzBG5XkyhebD4tYj+VdyHwwjeBtgwJSIig9A==",
+      "path": "smartformat/3.6.1",
+      "hashPath": "smartformat.3.6.1.nupkg.sha512"
+    },
     "ZstdSharp.Port/0.8.6": {
       "type": "package",
       "serviceable": true,
       "sha512": "sha512-iP4jVLQoQmUjMU88g1WObiNr6YKZGvh4aOXn3yOJsHqZsflwRsxZPcIBvNXgjXO3vQKSLctXGLTpcBPLnWPS8A==",
       "path": "zstdsharp.port/0.8.6",
       "hashPath": "zstdsharp.port.0.8.6.nupkg.sha512"
+    },
+    "ZString/2.6.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-XE8a+11nZg0LRaf+RGABEWaHIf8yGd5w8v/Ra1iWxMBmAVzwuKbW7G21mS0U7w7sh1lYcgckInWGgnz4qyET8A==",
+      "path": "zstring/2.6.0",
+      "hashPath": "zstring.2.6.0.nupkg.sha512"
     }
   }
 }

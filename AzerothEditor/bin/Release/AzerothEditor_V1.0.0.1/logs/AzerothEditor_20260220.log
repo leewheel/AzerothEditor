@@ -1,0 +1,56 @@
+[2026-02-20 19:37:51.685] [INFO] ========================================
+[2026-02-20 19:37:51.686] [INFO] 艾泽拉斯编辑器 - App构造函数执行
+[2026-02-20 19:37:51.686] [INFO] 当前目录: D:\SAIEditer\AzerothEditor\AzerothEditor\bin\Release\net10.0-windows\
+[2026-02-20 19:37:51.737] [INFO] ========================================
+[2026-02-20 19:37:51.738] [INFO] 艾泽拉斯编辑器启动中...
+[2026-02-20 19:37:51.738] [INFO] 当前目录: D:\SAIEditer\AzerothEditor\AzerothEditor\bin\Release\net10.0-windows\
+[2026-02-20 19:37:51.739] [INFO] 日志目录: D:\SAIEditer\AzerothEditor\AzerothEditor\bin\Release\net10.0-windows\logs
+[2026-02-20 19:37:51.739] [INFO] 正在初始化 SmartDataManager...
+[2026-02-20 19:37:51.740] [INFO] [SmartDataManager] Available resources: AzerothEditor.g.resources, AzerothEditor.SmartData.actions.json, AzerothEditor.SmartData.actions_groups.json, AzerothEditor.SmartData.events.json, AzerothEditor.SmartData.events_groups.json, AzerothEditor.SmartData.smart_scripts_cn.json, AzerothEditor.SmartData.targets.json, AzerothEditor.SmartData.targets_groups.json, AzerothEditor.Resources.SQL.xshd
+[2026-02-20 19:37:51.742] [INFO] [LoadData] Looking for: SmartData.events.json
+[2026-02-20 19:37:51.745] [INFO] [LoadData] Found: AzerothEditor.SmartData.events.json
+[2026-02-20 19:37:51.746] [INFO] [LoadData] JSON length: 92338 for SmartData.events.json
+[2026-02-20 19:37:51.776] [INFO] [LoadData] Deserialized count: 98 for SmartData.events.json
+[2026-02-20 19:37:51.779] [INFO] [LoadData] Loaded 98 items for SmartEvent, first item Id=0
+[2026-02-20 19:37:51.780] [INFO] [LoadData] Looking for: SmartData.actions.json
+[2026-02-20 19:37:51.781] [INFO] [LoadData] Found: AzerothEditor.SmartData.actions.json
+[2026-02-20 19:37:51.781] [INFO] [LoadData] JSON length: 130092 for SmartData.actions.json
+[2026-02-20 19:37:51.784] [INFO] [LoadData] Deserialized count: 201 for SmartData.actions.json
+[2026-02-20 19:37:51.784] [INFO] [LoadData] Loaded 201 items for SmartAction, first item Id=0
+[2026-02-20 19:37:51.785] [INFO] [LoadData] Looking for: SmartData.targets.json
+[2026-02-20 19:37:51.785] [INFO] [LoadData] Found: AzerothEditor.SmartData.targets.json
+[2026-02-20 19:37:51.785] [INFO] [LoadData] JSON length: 16932 for SmartData.targets.json
+[2026-02-20 19:37:51.787] [INFO] [LoadData] Deserialized count: 34 for SmartData.targets.json
+[2026-02-20 19:37:51.787] [INFO] [LoadData] Loaded 34 items for SmartTarget, first item Id=0
+[2026-02-20 19:37:51.792] [INFO] [SmartDataManager] Events count: 91
+[2026-02-20 19:37:51.793] [INFO] [SmartDataManager] Actions count: 180
+[2026-02-20 19:37:51.793] [INFO] [SmartDataManager] Targets count: 34
+[2026-02-20 19:37:51.793] [INFO] SmartDataManager 初始化完成
+[2026-02-20 19:37:51.793] [INFO] 正在加载DBC文件: D:\SAIEditer\AzerothEditor\AzerothEditor\bin\Release\net10.0-windows\DBCFiles
+[2026-02-20 19:37:52.027] [INFO] DBC加载完成: 49839 技能, 2307 区域, 46096 物品
+[2026-02-20 19:37:52.027] [INFO] === 运行SAI测试 ===
+[2026-02-20 19:37:52.028] [INFO] Event 0 data: found
+[2026-02-20 19:37:52.028] [INFO]   Name: SMART_EVENT_UPDATE_IC
+[2026-02-20 19:37:52.028] [INFO]   NameReadable: Every X seconds (in combat)
+[2026-02-20 19:37:52.028] [INFO]   Description: When in combat and timer at the beginning between {pram1} and {pram2} ms (and later repeats every {pram3} and {pram4} ms)
+[2026-02-20 19:37:52.030] [INFO] SmartEvent(0) created
+[2026-02-20 19:37:52.030] [INFO]   ReadableHint: 战斗中，初始{pram1}到{pram2}毫秒后触发，之后每{pram3}到{pram4}毫秒重复
+[2026-02-20 19:37:52.054] [INFO]   Readable: Once (IC)
+[2026-02-20 19:37:52.065] [INFO] After setting params, Readable: Every 5.0 seconds (IC)
+[2026-02-20 19:37:52.065] [INFO] === SAI测试结束 ===
+[2026-02-20 19:37:52.065] [INFO] App.OnStartup 基类调用完成
+[2026-02-20 19:37:52.066] [INFO] 事件监听器已注册
+[2026-02-20 19:37:52.066] [INFO] 准备显示主窗口...
+[2026-02-20 19:37:52.084] [INFO] MainWindow 构造函数开始执行...
+[2026-02-20 19:37:52.085] [INFO] 调用 InitializeComponent...
+[2026-02-20 19:37:52.265] [INFO] InitializeComponent 执行完成
+[2026-02-20 19:37:52.265] [INFO] 初始化任务预览窗口...
+[2026-02-20 19:37:52.268] [INFO] 初始化SmartAI预览窗口...
+[2026-02-20 19:37:52.274] [INFO] 调用 UpdateConnectionStatus...
+[2026-02-20 19:37:52.275] [INFO] UpdateConnectionStatus 执行完成
+[2026-02-20 19:37:52.275] [INFO] 显示欢迎页面...
+[2026-02-20 19:37:52.279] [INFO] MainWindow 构造函数执行完成！
+[2026-02-20 19:37:52.552] [INFO] 主窗口已显示！
+[2026-02-20 19:37:53.920] [INFO] 点击数据库连接按钮...
+[2026-02-20 19:37:55.067] [INFO] 数据库连接成功，启用所有编辑器按钮...
+[2026-02-20 19:37:58.087] [INFO] 点击编辑器按钮: Quest

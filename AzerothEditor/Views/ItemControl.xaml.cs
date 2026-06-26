@@ -12,11 +12,13 @@ public partial class ItemControl : UserControl
     private ObservableCollection<ItemTemplate> _items = new();
     private ItemTemplate? _currentItem;
     private ItemTemplateLocale? _currentItemLocale;
-    private int _currentPage = 0;
+    private int _currentPage = 1;
+    private int _totalCount = 0;
     private const int PageSize = 100;
-    private bool _hasMoreData = false;
+    private bool _isLoading = false;
     private string _lastSearchText = "";
     private const string LOCALE = "zhCN";
+    private LootPreviewWindow? _lootWindow;
 
     public ItemControl()
     {
@@ -42,9 +44,8 @@ public partial class ItemControl : UserControl
 
     private async void BtnSearch_Click(object sender, System.Windows.RoutedEventArgs e)
     {
-        _currentPage = 0;
+        _currentPage = 1;
         _lastSearchText = txtSearch.Text.Trim();
-        _items.Clear();
         await LoadItemsAsync();
     }
 
@@ -53,17 +54,38 @@ public partial class ItemControl : UserControl
         _currentPage++;
         await LoadItemsAsync();
     }
+    
+    private async void BtnPrevPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (_currentPage > 1)
+        {
+            _currentPage--;
+            await LoadItemsAsync();
+        }
+    }
+    
+    private async void BtnNextPage_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        _currentPage++;
+        await LoadItemsAsync();
+    }
 
     private async System.Threading.Tasks.Task LoadItemsAsync()
     {
+        if (_isLoading) return;
+        
         try
         {
+            _isLoading = true;
+            _items.Clear();
             var searchText = _lastSearchText;
-            var offset = _currentPage * PageSize;
+            var offset = (_currentPage - 1) * PageSize;
             string query;
+            string countQuery;
 
             if (string.IsNullOrEmpty(searchText))
             {
+                countQuery = "SELECT COUNT(*) FROM item_template";
                 query = $@"SELECT i.entry, i.name, i.class, i.subclass, i.quality, i.ItemLevel, i.RequiredLevel,
                     COALESCE(l.Name, '') as NameLocale
                     FROM item_template i
@@ -73,6 +95,9 @@ public partial class ItemControl : UserControl
             }
             else
             {
+                countQuery = $@"SELECT COUNT(*) FROM item_template i
+                    LEFT JOIN item_template_locale l ON i.entry = l.ID AND l.locale = '{LOCALE}'
+                    WHERE i.entry LIKE @search OR i.name LIKE @search OR l.Name LIKE @search";
                 query = $@"SELECT i.entry, i.name, i.class, i.subclass, i.quality, i.ItemLevel, i.RequiredLevel,
                     COALESCE(l.Name, '') as NameLocale
                     FROM item_template i
@@ -86,6 +111,9 @@ public partial class ItemControl : UserControl
             {
                 new MySqlParameter("@search", $"%{searchText}%")
             };
+
+            var countResult = await DatabaseService.ExecuteScalarAsync(countQuery, parameters);
+            _totalCount = Convert.ToInt32(countResult);
 
             var dt = await DatabaseService.ExecuteQueryAsync(query, parameters);
 
@@ -105,12 +133,18 @@ public partial class ItemControl : UserControl
                 _items.Add(item);
             }
 
-            _hasMoreData = dt.Rows.Count == PageSize;
-            btnLoadMore.Visibility = _hasMoreData ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+            var totalPages = (_totalCount + PageSize - 1) / PageSize;
+            txtPageInfo.Text = $"第 {_currentPage}/{totalPages} 页";
+            btnPrevPage.IsEnabled = _currentPage > 1;
+            btnNextPage.IsEnabled = _currentPage < totalPages;
         }
         catch (Exception ex)
         {
             System.Windows.MessageBox.Show($"加载物品列表失败: {ex.Message}", "错误", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+        }
+        finally
+        {
+            _isLoading = false;
         }
     }
 
@@ -534,5 +568,22 @@ WHERE entry = {_currentItem.Entry};
         {
             mainWindow.MainContent.Content = new SqlEditorControl(sql);
         }
+    }
+
+    private void BtnLootQuery_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (_currentItem == null)
+        {
+            System.Windows.MessageBox.Show("请先选择一个物品", "提示", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+            return;
+        }
+        
+        if (_lootWindow == null || !_lootWindow.IsLoaded)
+        {
+            _lootWindow = new LootPreviewWindow(_currentItem.Entry, LootPreviewWindow.LootType.Item);
+            _lootWindow.Closed += (s, args) => _lootWindow = null;
+        }
+        _lootWindow.Show();
+        _lootWindow.Activate();
     }
 }

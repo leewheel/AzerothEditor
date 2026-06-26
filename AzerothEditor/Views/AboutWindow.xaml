@@ -1,0 +1,131 @@
+<Window x:Class="AzerothEditor.Views.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About"
+        Width="450" Height="420"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <Storyboard x:Key="BorderGlow" RepeatBehavior="Forever">
+            <ColorAnimation Storyboard.TargetName="MainBorder"
+                          Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                          From="#00FFFF" To="#9D4EDD" Duration="0:0:2" AutoReverse="True"/>
+        </Storyboard>
+        
+        <Storyboard x:Key="TextGlow" RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetName="GlowEffect"
+                           Storyboard.TargetProperty="Opacity"
+                           From="0.5" To="1.0" Duration="0:0:1.5" AutoReverse="True"/>
+        </Storyboard>
+        
+        <Storyboard x:Key="PlanetRotate" RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetName="PlanetRotateTransform"
+                           Storyboard.TargetProperty="Angle"
+                           From="0" To="360" Duration="0:0:30"/>
+        </Storyboard>
+        
+        <Storyboard x:Key="PlanetGlow" RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetName="PlanetGlowEffect"
+                           Storyboard.TargetProperty="Opacity"
+                           From="0.3" To="0.9" Duration="0:0:2" AutoReverse="True"/>
+        </Storyboard>
+    </Window.Resources>
+
+    <Border x:Name="MainBorder" CornerRadius="15" BorderBrush="#00FFFF" BorderThickness="2" Background="#0A0F23">
+        <Border.Effect>
+            <DropShadowEffect Color="#00FFFF" BlurRadius="25" ShadowDepth="0" Opacity="0.7"/>
+        </Border.Effect>
+        
+        <Grid>
+            <Grid.Triggers>
+                <EventTrigger RoutedEvent="Loaded">
+                    <BeginStoryboard Storyboard="{StaticResource BorderGlow}"/>
+                    <BeginStoryboard Storyboard="{StaticResource TextGlow}"/>
+                    <BeginStoryboard Storyboard="{StaticResource PlanetRotate}"/>
+                    <BeginStoryboard Storyboard="{StaticResource PlanetGlow}"/>
+                </EventTrigger>
+            </Grid.Triggers>
+
+            <Grid Margin="30">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" HorizontalAlignment="Center" Margin="0,10,0,5" Width="100" Height="100">
+                    <Grid.RenderTransform>
+                        <RotateTransform x:Name="PlanetRotateTransform" CenterX="50" CenterY="50"/>
+                    </Grid.RenderTransform>
+                    
+                    <Image Source="pack://application:,,,/Resources/azls1.png" 
+                           Width="100" Height="100" Stretch="UniformToFill">
+                        <Image.Clip>
+                            <EllipseGeometry Center="50,50" RadiusX="50" RadiusY="50"/>
+                        </Image.Clip>
+                    </Image>
+                    
+                    <Ellipse Width="100" Height="100" Stroke="#00FFFF" StrokeThickness="2">
+                        <Ellipse.Effect>
+                            <DropShadowEffect x:Name="PlanetGlowEffect" Color="#00FFFF" BlurRadius="20" ShadowDepth="0" Opacity="0.5"/>
+                        </Ellipse.Effect>
+                    </Ellipse>
+                </Grid>
+
+                <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="AZEROTH EDITOR" FontSize="26" FontWeight="Bold" 
+                              Foreground="#00FFFF" HorizontalAlignment="Center" FontFamily="Consolas">
+                        <TextBlock.Effect>
+                            <DropShadowEffect x:Name="GlowEffect" Color="#00FFFF" BlurRadius="15" ShadowDepth="0" Opacity="0.6"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                    
+                    <TextBlock Text="艾泽拉斯编辑器" FontSize="14" 
+                              Foreground="#888" HorizontalAlignment="Center" Margin="0,5,0,20"/>
+                    
+                    <Border Background="#16213e" CornerRadius="10" Padding="25,15" Margin="0,0">
+                        <StackPanel>
+                            <TextBlock Text="Product By" FontSize="11" Foreground="#666" HorizontalAlignment="Center"/>
+                            <TextBlock Text="LEEWHEEL" FontSize="28" FontWeight="Bold" 
+                                      Foreground="#FFD700" HorizontalAlignment="Center" FontFamily="Consolas">
+                                <TextBlock.Effect>
+                                    <DropShadowEffect Color="#FFD700" BlurRadius="12" ShadowDepth="0" Opacity="0.5"/>
+                                </TextBlock.Effect>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                        <TextBlock Text="Version " FontSize="12" Foreground="#666"/>
+                        <TextBlock x:Name="txtVersion" Text="1.0.0.0" FontSize="12" Foreground="#00FFFF" FontWeight="Bold"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <Button Grid.Row="2" Content="CLOSE" Width="100" Height="32" 
+                       Click="CloseButton_Click" Margin="0,0,0,15"
+                       FontFamily="Consolas" FontWeight="Bold" FontSize="11">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="btnBorder" Background="#16213e" CornerRadius="5" BorderBrush="#00FFFF" BorderThickness="1">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="btnBorder" Property="Background" Value="#1a1a3e"/>
+                                    <Setter TargetName="btnBorder" Property="BorderBrush" Value="#9D4EDD"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <Button.Foreground>
+                        <SolidColorBrush Color="#00FFFF"/>
+                    </Button.Foreground>
+                </Button>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

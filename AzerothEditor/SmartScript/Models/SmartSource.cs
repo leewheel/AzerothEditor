@@ -1,5 +1,6 @@
 using System;
 using AzerothEditor.SmartScript.Data;
+using SmartFormat;
 
 namespace AzerothEditor.SmartScript.Models
 {
@@ -7,7 +8,22 @@ namespace AzerothEditor.SmartScript.Models
     {
         private SmartAction? parent;
 
-        public SmartSource(int id) : base(id, 4, 0, 0) { }
+        public SmartSource(int id) : base(id, 4, 0, 0)
+        {
+            var sourceData = SmartDataManager.Instance.GetById(SmartType.SmartSource, id);
+            if (sourceData != null)
+            {
+                ReadableHint = sourceData.Description;
+                if (sourceData.DescriptionRules != null)
+                {
+                    DescriptionRules = new System.Collections.Generic.List<DescriptionRule>();
+                    foreach (var ruleData in sourceData.DescriptionRules)
+                    {
+                        DescriptionRules.Add(new DescriptionRule(ruleData));
+                    }
+                }
+            }
+        }
 
         public SmartAction? Parent
         {
@@ -20,15 +36,45 @@ namespace AzerothEditor.SmartScript.Models
 
         protected override string GenerateReadable()
         {
-            var data = SmartDataManager.Instance.GetById(SmartType.SmartSource, Id);
-            if (data == null) return $"Source {Id}";
-            var readable = data.Description;
-            if (DescriptionRules != null)
+            string? readable = ReadableHint;
+            
+            if (DescriptionRules != null && DescriptionRules.Count > 0)
             {
                 foreach (var rule in DescriptionRules)
-                    if (!string.IsNullOrEmpty(rule.Description)) { readable = rule.Description; break; }
+                {
+                    if (rule.Matches(this))
+                    {
+                        readable = rule.Description;
+                        break;
+                    }
+                }
             }
-            return FormatReadable(readable);
+            
+            if (string.IsNullOrEmpty(readable))
+            {
+                var cnName = SmartDataManager.Instance.GetCnReadableName(SmartType.SmartSource, Id);
+                return string.IsNullOrEmpty(cnName) ? $"Source {Id}" : cnName;
+            }
+            
+            try
+            {
+                var result = Smart.Format(readable, new
+                {
+                    pram1 = GetParameterText(0),
+                    pram2 = GetParameterText(1),
+                    pram3 = GetParameterText(2),
+                    pram4 = GetParameterText(3),
+                    pram1value = GetParameter(0),
+                    pram2value = GetParameter(1),
+                    pram3value = GetParameter(2),
+                    pram4value = GetParameter(3)
+                });
+                return result;
+            }
+            catch (Exception)
+            {
+                return $"Source {Id}";
+            }
         }
 
         public SmartSource Copy()
